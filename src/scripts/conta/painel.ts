@@ -18,7 +18,7 @@ import { faltaColuna, type Perfil } from "../comentarios/regras";
 import { erroDoRetornoDoLogin, janelaDeLogin, textosDoLogin, type EstadoDoLogin } from "../login/janela";
 import { clienteDoSupabase } from "../supabase/cliente";
 import { ehContaNova, jaRecebida, marcarRecebida, type DatasDaConta } from "./boasVindas";
-import { carregarNovidades, EVENTO_VISTAS } from "./novidades";
+import { carregarNovidades, conferirAparelho, EVENTO_VISTAS } from "./novidades";
 
 export const EVENTO_DA_CONTA = "hc-conta-mudou";
 
@@ -94,6 +94,7 @@ export function ligarPainel(botao: HTMLButtonElement, cfg: ConfiguracaoDosComent
   async function conferirNovidades(eu: string): Promise<void> {
     if (contaDaBolinha === eu) return;
     contaDaBolinha = eu;
+    void conferirAparelho(sb, eu); // 01/12: notificações ligadas neste navegador, mas de outra conta = desliga aqui
     try {
       const { naoVistas } = await carregarNovidades(sb, cfg.lang);
       if (quem && quem.id === eu) mostrarPonto(naoVistas > 0);

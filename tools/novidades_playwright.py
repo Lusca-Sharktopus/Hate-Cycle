@@ -193,6 +193,12 @@ with sync_playwright() as p:
         topo = pg.evaluate("document.querySelector('.hc-comments').getBoundingClientRect().top")
         exige(-5 <= topo <= pg.viewport_size["height"] * 0.5, f"a caixa de comentários na tela depois do clique (top={topo:.0f})")
         foto(pg, f"D-pagina-{largura}.png")
+        # com a página já aberta: um #comentarios novo (o clique numa notificação faz o mesmo pelo /sw.js) recarrega e rola de novo
+        antes = sum(1 for l in f.log if l == "GET /rest/v1/comments")
+        pg.evaluate("window.scrollTo(0, 0); history.replaceState(null, '', location.pathname); location.hash = '#comentarios'")
+        pg.wait_for_timeout(1200)
+        topo = pg.evaluate("document.querySelector('.hc-comments').getBoundingClientRect().top")
+        exige(sum(1 for l in f.log if l == "GET /rest/v1/comments") > antes and -5 <= topo <= pg.viewport_size["height"] * 0.5, f"#comentarios de novo: recarrega e rola (top={topo:.0f})")
         exige(erros == [], f"sem erro de JavaScript {erros}")
         ctx.close()
     b.close()

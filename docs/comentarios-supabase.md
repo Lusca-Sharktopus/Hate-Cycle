@@ -241,13 +241,13 @@ O que muda para quem visita (só no site novo, só com conta): o sino da janela 
 - **"Fulano respondeu seu comentário em <página>"**, quando alguém responde a um comentário seu;
 - só para você (a conta de administrador): **"Fulano comentou em <página>"**, a cada comentário novo no site inteiro (menos os seus).
 
-Cada aviso mostra o começo do comentário e leva direto à caixa de comentários daquela página. A bolinha vermelha acende para eles como para as notícias. Com as notificações ligadas no aparelho, cada aviso também vira notificação do navegador (precisa do segredo `VAPID_PRIVATE_KEY`, o mesmo das novidades). Comentário apagado = o aviso some do sino.
+Cada aviso mostra o começo do comentário e leva direto à caixa de comentários daquela página. A bolinha vermelha acende para eles como para as notícias. Com as notificações ligadas no aparelho, cada aviso também vira notificação do navegador (precisa do segredo `VAPID_PRIVATE_KEY`, o mesmo das novidades; no máximo 30 por pessoa por hora, o resto fica só no sino). Comentário apagado = o aviso some do sino.
 
-Duas tabelas novas: `notifications` (os avisos; cada pessoa só lê os seus) e `comment_notified` (os comentários que já foram avisados, para nada sair repetido). Ninguém escreve nelas pelo site: só a função `avisar-comentario` (seção 7b).
+Uma tabela nova, `notifications` (os avisos; cada pessoa só lê os seus). Quem escreve nela é o **próprio banco**, no instante em que o comentário é salvo (um gatilho): o aviso existe mesmo que a pessoa comente sem passar pelo site. Ninguém do site escreve, muda ou apaga avisos. Avisos com mais de 180 dias são apagados sozinhos.
 
 **Como aplicar (~2 minutos):** SQL Editor → New query → cole **tudo** de `supabase/migrations/20261201000000_avisos_de_comentarios.sql` → **Run** → "Success. No rows returned". Pode rodar de novo sem estragar nada. Enquanto ela não for rodada, o sino continua só com as notícias, sem erro.
 
-**Como foi provado:** `python3 tools/banco_local.py` (casos "avisos:"); `tests/novidades.test.ts` (as regras dos avisos), `tests/comentarios-dom.test.ts` (o aviso no sino, nome e comentário só como texto; a caixa chama a função depois de salvar); a função, num ensaio com login, banco e envio falsos (Deno).
+**Como foi provado:** `python3 tools/banco_local.py` (casos "avisos:": o gatilho, quem lê o quê, uma vez só, o teto por hora, comentário salvo mesmo se o aviso falhar); `tests/novidades.test.ts` (as regras dos avisos), `tests/comentarios-dom.test.ts` (o aviso no sino, nome e comentário só como texto; a caixa chama a função depois de salvar); `tools/novidades_playwright.py`, bloco D (no navegador); a função, num ensaio com login, banco e envio falsos (Deno). Revisão de segurança independente em 01/12 (o desenho do gatilho saiu dela).
 
 ## 7. A função das notificações (28/11/2026)
 
@@ -269,13 +269,15 @@ Antes desses passos o site funciona normalmente: o passo "Avisar as novidades" s
 
 ### 7b. A função dos avisos de comentário (01/12/2026)
 
-`avisar-comentario` (código em `supabase/functions/avisar-comentario/`) é chamada pelo navegador de quem **acabou de comentar**, logo depois que o comentário foi salvo. Quem chama só diz a página; a função confere sozinha quem é a pessoa (pelo login dela), procura os comentários **dela** naquela página feitos nos últimos 3 minutos e ainda não avisados, e avisa: o dono do comentário respondido e você (administrador), nunca a própria pessoa. Cada comentário é avisado uma vez só. O título da página vem do `/<idioma>/paginas.json` do site no ar.
+`avisar-comentario` (código em `supabase/functions/avisar-comentario/`) manda as **notificações do navegador** dos avisos (os avisos do sino o banco já escreveu). O site a chama logo depois de salvar um comentário; ela pega **todos** os avisos ainda não mandados, de qualquer pessoa, e manda cada um uma vez só, para os aparelhos de quem recebe. Se alguém comentar sem passar pelo site, a notificação daquele aviso sai na próxima chamada (o próximo comentário de qualquer pessoa no site). Ela só aceita quem está logado e não lê nada do pedido. Página que não existe no site no ar não vira notificação (o aviso fica no sino). O título da página vem do `/<idioma>/paginas.json` do site no ar.
 
 **Como publicar (uma vez, ~5 minutos):**
 1. Rode a migração de 01/12 (acima).
 2. Edge Functions → **Deploy a new function** → **Via Editor**. Nome: `avisar-comentario`. Apague o exemplo, cole o `index.ts` e acrescente o `regras.ts` (os dois de `supabase/functions/avisar-comentario/`). **Deploy**.
 3. Na função → **Details** (ou Settings): **desligue** o "Verify JWT with legacy secret" / "Enforce JWT verification". É de propósito: a função confere o login sozinha (com qualquer tipo de chave do projeto) e responde 401 a quem não está logado.
 4. O segredo `VAPID_PRIVATE_KEY` é o mesmo da seção 7 (os segredos valem para todas as funções). Sem ele, os avisos aparecem no sino, só não viram notificação do navegador.
+
+O que a função fez fica em Edge Functions → `avisar-comentario` → **Logs** (`avisar-comentario: N avisos, N notificações, N inscrições removidas`); a resposta para o navegador é sempre só `{"ok":true}`, de propósito.
 
 Enquanto a função não existir, comentar continua funcionando normalmente: o aviso só não sai.
 

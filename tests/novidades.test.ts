@@ -35,19 +35,30 @@ describe("a função do Supabase usa as MESMAS regras", () => {
     const original = readFileSync(join(RAIZ, "src/scripts/conta/regrasDasNovidades.ts"), "utf8");
     for (const f of ["avisar-novidades", "avisar-comentario"]) expect(readFileSync(join(RAIZ, `supabase/functions/${f}/regras.ts`), "utf8"), f).toBe(original);
   });
-  test("a função dos avisos de comentário confere o login, a página e o dono, e avisa cada comentário uma vez", () => {
+  test("a função dos avisos de comentário: só para quem está logado, não lê nada do pedido, manda só os avisos que o banco escreveu", () => {
     const f = readFileSync(join(RAIZ, "supabase/functions/avisar-comentario/index.ts"), "utf8");
     expect(f).toMatch(/import webpush from "npm:web-push@\d+\.\d+\.\d+";/);
     expect(f).toMatch(/import \{ createClient \} from "npm:@supabase\/supabase-js@\d+\.\d+\.\d+";/);
-    expect(f).toMatch(/await sb\.auth\.getUser\(token\)/);
-    expect(f).toMatch(/if \(!eu\) return resposta\(\{ erro: "login" \}, 401\);/);
-    expect(f).toMatch(/idDeConversaValido\(corpo\.page_id\)/);
-    expect(f).toMatch(/\.eq\("user_id", eu\)/);
-    expect(f).toMatch(/from\("comment_notified"\)\.upsert\(candidatos\.map\(\(c\) => \(\{ comment_id: c\.id \}\)\), \{ onConflict: "comment_id", ignoreDuplicates: true \}\)\.select\("comment_id"\)/);
-    // do corpo do pedido só sai a página
-    expect([...f.matchAll(/corpo\.(\w+)/g)].map((m) => m[1])).toEqual(["page_id", "page_id"]);
+    expect(f).toMatch(/if \(!TOKEN\.test\(token\)\) return resposta\(401/);
+    expect(f).toMatch(/const quem = await sb\.auth\.getUser\(token\);\s+if \(quem\.error \|\| !quem\.data\.user\?\.id\) return resposta\(401/);
+    // do pedido não sai nada (nem o corpo é lido)
+    expect(f).not.toMatch(/pedido\.(json|text|formData|arrayBuffer|blob)\(/);
+    // os avisos vêm só do banco, cada um uma vez (claim_comment_notifications)
+    expect(f).toMatch(/sb\.rpc\("claim_comment_notifications"/);
+    expect(f).not.toMatch(/from\("notifications"\)/);
+    // a resposta não conta nada (quantos aparelhos, erros do banco)
+    expect([...new Set([...f.matchAll(/resposta\((\d+)(, [^)]*)?\)/g)].map((m) => m[0]))].sort()).toEqual(
+      ["resposta(200)", "resposta(204)", "resposta(401, { ok: false })", "resposta(405, { ok: false })", "resposta(500, { ok: false })"].sort(),
+    );
     expect(f).toMatch(/enderecoDeNotificacaoPermitido\(s\.endpoint\)/);
     expect(f).toMatch(/"Access-Control-Allow-Origin": "https:\/\/hatecycle\.com"/);
+    expect(f).toMatch(/AbortSignal\.timeout\(/);
+  });
+  test("as duas funções só apagam uma inscrição quando o serviço diz que ela não existe mais (404/410), nunca por 400/401/403", () => {
+    for (const nome of ["avisar-novidades", "avisar-comentario"]) {
+      const f = readFileSync(join(RAIZ, `supabase/functions/${nome}/index.ts`), "utf8");
+      expect(f, nome).toMatch(/const RECUSA_DE_VEZ = new Set\(\[404, 410\]\);/);
+    }
   });
   test("a função só lê o site no ar e manda notificação com as regras (sem ler o que vem no pedido além da versão)", () => {
     const f = readFileSync(join(RAIZ, "supabase/functions/avisar-novidades/index.ts"), "utf8");
@@ -161,8 +172,9 @@ describe("as notificações do navegador", () => {
 
 describe("os avisos de comentário (01/12)", () => {
   test("ID de conversa: works/<obra>/<capítulo>, news/<pasta>, blog/<pasta>", () => {
-    for (const ok of ["works/firestriker/01", "works/light-and-blood/02", "news/2026-11-26-otto-rent-free", "blog/primeiro-post"]) expect(idDeConversaValido(ok), ok).toBe(true);
-    for (const nao of ["works/x", "news/../x", "outra/coisa", "news/A", "", 42]) expect(idDeConversaValido(nao), String(nao)).toBe(false);
+    // tudo o que o banco aceita (comments_page_id_formato), inclusive "--"
+    for (const ok of ["works/firestriker/01", "works/light-and-blood/02", "news/2026-11-26-otto-rent-free", "blog/primeiro-post", "works/a--b/01"]) expect(idDeConversaValido(ok), ok).toBe(true);
+    for (const nao of ["works/x", "news/../x", "works/../01", "outra/coisa", "news/A", "news/a b", "", 42]) expect(idDeConversaValido(nao), String(nao)).toBe(false);
   });
   test("lerPaginas: só ID e endereço do site no formato; o endereço do aviso leva aos comentários", () => {
     const p = lerPaginas({
@@ -182,6 +194,10 @@ describe("os avisos de comentário (01/12)", () => {
     expect(resumoDoComentario("**Que** *capítulo*! __uau__ ~~não~~", "pt")).toBe("Que capítulo! uau não");
     expect(resumoDoComentario("> citação\nresposta", "pt")).toBe("citação resposta");
     expect(resumoDoComentario("O vilão é ||o Harry||!", "pt")).toBe("O vilão é [spoiler]!");
+    // spoiler com "|" dentro (o formato.ts aceita) também fica escondido
+    expect(resumoDoComentario("Fim: ||a|b|| e ||c||", "pt")).toBe("Fim: [spoiler] e [spoiler]");
+    // caracteres de controle e de direção do texto saem
+    expect(resumoDoComentario("oi\u202Eetnemlaer\u0007", "pt")).toBe("oietnemlaer");
     expect(resumoDoComentario("{gif:https://static.klipy.com/x.gif}", "pt")).toBe("[GIF]");
     expect(resumoDoComentario("olha\n{img:abc/def.webp}", "en")).toBe("olha [image]");
     expect(resumoDoComentario("<b>oi</b>", "pt")).toBe("<b>oi</b>"); // nunca vira HTML: quem mostra usa texto
@@ -193,6 +209,7 @@ describe("os avisos de comentário (01/12)", () => {
     expect(textoDoAviso("reply", "pt", "Bia", "Pederneira", "oi")).toEqual({ titulo: "Bia respondeu seu comentário em Pederneira", corpo: "oi" });
     expect(textoDoAviso("comment", "en", "Bia", "Pederneira", "hi")).toEqual({ titulo: "Bia commented on Pederneira", corpo: "hi" });
     expect(textoDoAviso("reply", "pt", "", "", "")).toEqual({ titulo: "Alguém respondeu seu comentário", corpo: "" });
+    expect(textoDoAviso("comment", "pt", "Bia\u202E", "Pederneira", "").titulo).toBe("Bia comentou em Pederneira");
   });
   test("entradasDoSino: novidades e avisos juntos, mais recente primeiro, com 'nova' para o que veio depois da última visita", () => {
     const novidades = [item("news/a", { data: "2026-11-28" }), item("news/b", { data: "2026-11-01" })];

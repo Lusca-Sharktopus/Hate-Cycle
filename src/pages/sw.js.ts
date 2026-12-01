@@ -2,8 +2,8 @@
 // pessoa liga as notificações no sino da janela da conta (src/scripts/conta/novidades.ts) e que acorda sozinho, mesmo com o site
 // fechado, quando a função do Supabase manda uma novidade (supabase/functions/avisar-novidades/). Só faz duas coisas:
 //   - push: mostra a notificação (título, resumo, ícone do site); o conteúdo é o de regrasDasNovidades.ts → ConteudoDaNotificacao;
-//   - clique: abre (ou traz para a frente) a página da novidade (ou, desde 01/12, a do comentário, com #comentarios), e só se o link
-//     for deste site.
+//   - clique: abre (ou traz para a frente) a página da novidade (ou, desde 01/12, a do comentário, com #comentarios; com a página já
+//     aberta, avisa a caixa de comentários para recarregar e rolar até ela), e só se o link for deste site.
 // Nada de cache nem de interceptar páginas: o site continua funcionando exatamente como antes para quem nunca ligou as notificações.
 // Mora na raiz (/sw.js) porque um service worker só cuida do que está abaixo do endereço dele.
 import type { APIRoute } from "astro";
@@ -35,8 +35,8 @@ self.addEventListener("notificationclick", (e) => {
     for (const c of abertas) {
       if (new URL(c.url).pathname === alvo.pathname && "focus" in c) {
         const aberta = await c.focus();
-        // aviso de comentário com a página já aberta: recarrega com #comentarios, para a caixa mostrar o comentário novo e rolar até ela
-        if (alvo.hash && aberta && "navigate" in aberta) return aberta.navigate(alvo.href);
+        // aviso de comentário com a página já aberta: a caixa de comentários recarrega e rola até ela (src/scripts/comentarios/caixa.ts)
+        if (alvo.hash) (aberta || c).postMessage({ tipo: "hc-comentarios" });
         return aberta;
       }
     }

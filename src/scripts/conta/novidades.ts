@@ -89,13 +89,16 @@ export async function carregarNovidades(sb: SupabaseClient, lang: string): Promi
   return { entradas, naoVistas: entradas.filter((e) => e.nova).length };
 }
 
-/** Acabou de comentar (comentário novo ou resposta): a função do Supabase confere tudo e avisa quem deve ser avisado. Nunca atrapalha. */
-export function avisarDoComentario(sb: SupabaseClient, pagina: string): void {
+/**
+ * Acabou de comentar (comentário novo ou resposta): os avisos o banco já escreveu (o sino já mostra); aqui só se pede à função do
+ * Supabase para mandar as notificações do navegador que estiverem pendentes (de qualquer pessoa). Não manda dado nenhum. Nunca atrapalha.
+ */
+export function avisarDoComentario(sb: SupabaseClient): void {
   try {
-    if (!idDeConversaValido(pagina) || !sb.functions) return;
-    void sb.functions.invoke("avisar-comentario", { body: { page_id: pagina } }).catch(() => undefined);
+    if (!sb.functions) return;
+    void sb.functions.invoke("avisar-comentario", { body: {} }).catch(() => undefined);
   } catch {
-    /* sem a função: o comentário já foi salvo, o aviso só não sai */
+    /* sem a função: o comentário já foi salvo, a notificação só não sai */
   }
 }
 
@@ -169,6 +172,39 @@ export async function ligarNotificacoes(sb: SupabaseClient, lang: string): Promi
 }
 
 /** Desliga neste aparelho: tira do banco e cancela a inscrição do navegador. */
+/**
+ * 01/12 (revisão): este navegador recebe notificações, mas a inscrição não é da conta que está aqui (outra pessoa entrou no mesmo
+ * navegador, ou a conta antiga saiu sem passar pelo "Sair"): cancela a inscrição NESTE aparelho, para os avisos pessoais de uma conta
+ * (e, se for a do administrador, os de todo comentário) não aparecerem para outra pessoa. O serviço do navegador passa a responder
+ * "não existe mais" e a função apaga a inscrição velha do banco. Uma conferência por conta e por aba.
+ */
+export async function conferirAparelho(sb: SupabaseClient, eu: string): Promise<void> {
+  try {
+    if (!temSuporte() || Notification.permission !== "granted") return;
+    const chave = "hc-aparelho-conferido";
+    try {
+      if (sessionStorage.getItem(chave) === eu) return;
+    } catch {
+      /* sem sessionStorage: confere de novo a cada página */
+    }
+    const inscricao = await inscricaoAtual();
+    if (!inscricao) return;
+    const r = await sb.rpc("has_push_subscription", { endereco: inscricao.endpoint });
+    if (r.error) return;
+    if (r.data === true) {
+      try {
+        sessionStorage.setItem(chave, eu);
+      } catch {
+        /* idem */
+      }
+      return;
+    }
+    await inscricao.unsubscribe();
+  } catch {
+    /* nada aqui atrapalha a página */
+  }
+}
+
 export async function desligarNotificacoes(sb: SupabaseClient): Promise<EstadoDoAparelho> {
   const inscricao = temSuporte() ? await inscricaoAtual().catch(() => null) : null;
   if (inscricao) {

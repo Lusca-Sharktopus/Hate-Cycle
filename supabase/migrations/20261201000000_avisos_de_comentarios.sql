@@ -3,9 +3,11 @@
 --   - o administrador (profiles.is_admin) recebe um aviso de TODO comentário novo no site, menos os dele.
 -- O aviso aparece no sino da janela da conta (com a bolinha) e, com as notificações ligadas, vira notificação do navegador.
 --
--- Quem escreve os avisos é só a função do Supabase avisar-comentario (supabase/functions/), chamada pelo navegador de quem acabou de
--- comentar: ela confere, com a chave de serviço, que o comentário existe, é de quem chamou, é de agora há pouco e ainda não foi avisado
--- (public.comment_notified), e só então escreve e manda. Nenhum aviso entra por outro caminho.
+-- Quem escreve os avisos é o PRÓPRIO BANCO, no mesmo instante em que o comentário é salvo (gatilho notify_new_comment, abaixo): não
+-- depende de ninguém chamar nada (revisão de 01/12: quem comenta direto pela API, sem passar pelo site, também gera o aviso). A
+-- notificação do navegador sai depois, pela função do Supabase avisar-comentario (supabase/functions/), que o site chama logo depois
+-- de salvar um comentário e que manda TODOS os avisos pendentes (de qualquer pessoa), cada um uma vez só
+-- (claim_comment_notifications, só para a chave de serviço).
 --
 -- Pode ser rodado mais de uma vez sem estragar nada (idempotente). Depende de 20261128000000_notificacoes.sql.
 -- Como aplicar: docs/comentarios-supabase.md, seção da migração de 01/12. Prova: tools/banco_local.py (casos "avisos:").
@@ -18,19 +20,98 @@ create table if not exists public.notifications (
   comment_id bigint not null references public.comments(id) on delete cascade,
   page_id text not null check (char_length(page_id) between 1 and 200),
   created_at timestamptz not null default now(),
+  -- quando a função avisar-comentario pegou o aviso para mandar ao navegador (nulo = ainda não)
+  pushed_at timestamptz,
   unique (user_id, comment_id)
 );
 create index if not exists notifications_user_created on public.notifications (user_id, created_at desc);
+create index if not exists notifications_comment on public.notifications (comment_id);
+create index if not exists notifications_pendentes on public.notifications (id) where pushed_at is null;
 alter table public.notifications enable row level security;
 drop policy if exists "avisos: cada um lê os seus" on public.notifications;
 create policy "avisos: cada um lê os seus" on public.notifications for select to authenticated using (auth.uid() = user_id);
 revoke all on public.notifications from anon, authenticated;
 grant select on public.notifications to authenticated;
+revoke all on sequence public.notifications_id_seq from anon, authenticated;
 
--- ───── os comentários que já foram avisados (só a função mexe) ─────
-create table if not exists public.comment_notified (
-  comment_id bigint primary key references public.comments(id) on delete cascade,
-  notified_at timestamptz not null default now()
-);
-alter table public.comment_notified enable row level security;
-revoke all on public.comment_notified from anon, authenticated;
+-- ───── o gatilho: comentário novo = avisos (no mesmo instante, no banco) ─────
+create or replace function public.notify_new_comment()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  dono uuid;
+begin
+  if new.user_id is null then
+    return null;
+  end if;
+  begin
+    -- resposta: o dono do comentário respondido (se ele ainda existe e não é a própria pessoa)
+    if new.parent_id is not null then
+      select c.user_id into dono from public.comments c where c.id = new.parent_id and c.deleted_at is null;
+      if dono is not null and dono <> new.user_id then
+        insert into public.notifications (user_id, kind, comment_id, page_id)
+        values (dono, 'reply', new.id, new.page_id)
+        on conflict (user_id, comment_id) do nothing;
+      end if;
+    end if;
+    -- todo administrador, menos a própria pessoa (o admin que é dono do comentário respondido já ficou com o "respondeu")
+    insert into public.notifications (user_id, kind, comment_id, page_id)
+    select p.id, 'comment', new.id, new.page_id from public.profiles p where p.is_admin and p.id <> new.user_id
+    on conflict (user_id, comment_id) do nothing;
+  exception when others then
+    -- um aviso que falhou nunca impede o comentário de ser salvo
+    raise warning 'notify_new_comment: %', sqlerrm;
+  end;
+  return null;
+end;
+$$;
+revoke all on function public.notify_new_comment() from public, anon, authenticated;
+drop trigger if exists notify_new_comment on public.comments;
+create trigger notify_new_comment after insert on public.comments for each row execute function public.notify_new_comment();
+
+-- ───── a função avisar-comentario pega os avisos pendentes (cada um uma vez só) ─────
+-- Devolve o que ela precisa para montar a notificação: quem recebe, o tipo, a página, o texto do comentário e o nome de quem comentou
+-- (comentário já apagado = não volta, e o aviso fica como enviado). can_push = falso a partir do 30º aviso da mesma pessoa na mesma
+-- hora (o sino mostra todos; o aparelho não toca mais que isso). Aviso com mais de um dia sem ter sido mandado não é mais mandado.
+-- Também apaga os avisos com mais de 180 dias.
+create or replace function public.claim_comment_notifications(limite integer default 50)
+returns table (user_id uuid, kind text, comment_id bigint, page_id text, body text, author_name text, can_push boolean)
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  delete from public.notifications n where n.created_at < now() - interval '180 days';
+  return query
+  with alvo as (
+    select n.id from public.notifications n
+    where n.pushed_at is null and n.created_at > now() - interval '1 day'
+    order by n.id
+    limit greatest(1, least(coalesce(limite, 50), 200))
+    for update skip locked
+  ),
+  marcados as (
+    update public.notifications n set pushed_at = now()
+    from alvo
+    where n.id = alvo.id
+    returning n.id, n.user_id, n.kind, n.comment_id, n.page_id
+  ),
+  na_hora as (
+    select x.user_id, count(*) as quantos from public.notifications x
+    where x.pushed_at > now() - interval '1 hour' and x.user_id in (select m.user_id from marcados m)
+    group by x.user_id
+  )
+  select m.user_id, m.kind, m.comment_id, m.page_id, c.body, p.display_name,
+         coalesce(h.quantos, 0) + row_number() over (partition by m.user_id order by m.id) <= 30
+  from marcados m
+  join public.comments c on c.id = m.comment_id and c.deleted_at is null
+  left join public.profiles p on p.id = c.user_id
+  left join na_hora h on h.user_id = m.user_id
+  order by m.id;
+end;
+$$;
+-- só a chave de serviço da função chama (ela continua podendo pelo privilégio padrão do Supabase); o site, não
+revoke all on function public.claim_comment_notifications(integer) from public, anon, authenticated;

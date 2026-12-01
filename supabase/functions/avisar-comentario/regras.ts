@@ -34,8 +34,11 @@ const ID = /^(news|blog)\/[a-z0-9]+(-[a-z0-9]+)*$/;
 const URL_DO_SITE = /^\/(pt|en)\/(news|blog)\/[a-z0-9]+(-[a-z0-9]+)*\/$/;
 const DATA = /^\d{4}-\d{2}-\d{2}$/;
 
+/** Caracteres de controle e os que invertem a direção do texto (‮ e parecidos): nunca entram num título ou resumo. */
+const INVISIVEIS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
+
 function texto(valor: unknown, limite: number): string {
-  return typeof valor === "string" ? valor.replace(/\s+/g, " ").trim().slice(0, limite) : "";
+  return typeof valor === "string" ? valor.replace(INVISIVEIS, "").replace(/\s+/g, " ").trim().slice(0, limite) : "";
 }
 
 /** Lê o novidades.json com desconfiança: só passa o que tem a forma certa (o resto é descartado em silêncio). */
@@ -139,8 +142,8 @@ export function horaDeAntes(data: string): string {
 
 // ───────────── os avisos de comentário (01/12/2026, pedido do autor) ─────────────
 // Quando alguém responde um comentário, o dono dele recebe um aviso; o administrador recebe um aviso de TODO comentário novo (menos os
-// dele). Cada aviso é uma linha de public.notifications (só o dono lê), escrita pela função do Supabase avisar-comentario, que também
-// manda a notificação do navegador. O título e o endereço da página saem de /<idioma>/paginas.json (src/pages/[lang]/paginas.json.ts).
+// dele). Cada aviso é uma linha de public.notifications (só o dono lê), escrita pelo próprio banco quando o comentário é salvo; a
+// notificação do navegador sai pela função do Supabase avisar-comentario. O título e o endereço da página saem de /<idioma>/paginas.json (src/pages/[lang]/paginas.json.ts).
 
 /** Uma página com comentários, em /<idioma>/paginas.json (a chave é o ID da conversa). */
 export interface PaginaComComentarios {
@@ -148,7 +151,8 @@ export interface PaginaComComentarios {
   url: string;
 }
 
-const ID_DA_CONVERSA = /^(works\/[a-z0-9]+(-[a-z0-9]+)*\/[a-z0-9]+(-[a-z0-9]+)*|news\/[a-z0-9]+(-[a-z0-9]+)*|blog\/[a-z0-9]+(-[a-z0-9]+)*)$/;
+// tudo o que o banco aceita (comments_page_id_formato) passa; só letras minúsculas, números e "-" em cada pedaço (nada de "..")
+const ID_DA_CONVERSA = /^(works\/[a-z0-9-]+\/[a-z0-9-]+|(news|blog)\/[a-z0-9-]+)$/;
 const URL_DE_PAGINA = /^\/(pt|en)\/[a-z0-9]+(-[a-z0-9]+)*(\/[a-z0-9]+(-[a-z0-9]+)*){0,3}\/$/;
 
 /** O ID de conversa tem a forma certa? (works/<obra>/<capítulo>, news/<pasta>, blog/<pasta>) */
@@ -191,7 +195,8 @@ export function resumoDoComentario(corpo: string, lang: string, limite = 140): s
     });
   let s = linhas
     .join(" ")
-    .replace(/\|\|[^|]*\|\|/g, "[spoiler]")
+    .replace(INVISIVEIS, "")
+    .replace(/\|\|(?:(?!\|\|)[\s\S])+?\|\|/g, "[spoiler]")
     .replace(/\*\*|__|~~/g, "")
     .replace(/(^|[^*])\*(?!\*)/g, "$1")
     .replace(/\s+/g, " ")

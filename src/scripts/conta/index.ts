@@ -36,15 +36,33 @@ export function chaveDaSessao(url: string): string {
   }
 }
 
+/**
+ * 01/12 (revisão): ninguém logado neste navegador, mas as notificações continuam ligadas nele (a conta saiu sem o "Sair", a sessão
+ * acabou): cancela a inscrição neste aparelho, para os avisos pessoais da conta antiga não aparecerem para quem usa o navegador depois.
+ */
+async function cancelarInscricaoSemConta(): Promise<void> {
+  try {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
+    const registro = await navigator.serviceWorker.getRegistration("/");
+    const inscricao = registro ? await registro.pushManager.getSubscription() : null;
+    if (inscricao) await inscricao.unsubscribe();
+  } catch {
+    /* nada aqui atrapalha a página */
+  }
+}
+
 if (cfg && botao) {
   botao.hidden = false;
   let temSessao = false;
+  let leuASessao = false;
   try {
     temSessao = Boolean(localStorage.getItem(chaveDaSessao(cfg.url)));
+    leuASessao = true;
   } catch {
     /* sem localStorage: decide no clique */
   }
   const voltandoDoLogin = /access_token=|error_description=|[?&]code=/.test(location.hash + location.search);
+  if (leuASessao && !temSessao && !voltandoDoLogin) void cancelarInscricaoSemConta();
   let painel: Promise<{ clicar(): void }> | null = null;
   const carregar = () => (painel ??= import("./painel").then((m) => m.ligarPainel(botao, cfg)));
   if (temSessao || voltandoDoLogin) void carregar();

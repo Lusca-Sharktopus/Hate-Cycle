@@ -292,7 +292,7 @@ export function iniciarComentarios(raiz: HTMLElement, cfg: ConfiguracaoDosComent
         editor,
         (corpo) => sb.from("comments").insert({ page_id: pagina, body: corpo }),
         () => {
-          avisarDoComentario(sb, pagina as string);
+          avisarDoComentario(sb);
           campoDeTexto.value = "";
           campoDeTexto.style.height = "";
           void carregarComentarios();
@@ -324,7 +324,7 @@ export function iniciarComentarios(raiz: HTMLElement, cfg: ConfiguracaoDosComent
           return sb.from("comments").insert(nova);
         },
         () => {
-          avisarDoComentario(sb, pagina as string);
+          avisarDoComentario(sb);
           void carregarComentarios();
           if (aoTerminar) aoTerminar();
           else campoDeTexto.value = "";
@@ -337,6 +337,24 @@ export function iniciarComentarios(raiz: HTMLElement, cfg: ConfiguracaoDosComent
   // ───────────── lista de comentários ─────────────
 
   let rolouAteAqui = false;
+  // 01/12: com a página já aberta, o clique na notificação de um aviso (o /sw.js manda {tipo: "hc-comentarios"}) ou um #comentarios
+  // novo no endereço recarregam a lista (o comentário novo aparece) e rolam até a caixa de novo. A mensagem não traz dado nenhum.
+  const voltarAosComentarios = () => {
+    rolouAteAqui = false;
+    void carregarComentarios();
+  };
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#comentarios") voltarAosComentarios();
+  });
+  try {
+    const sw = "serviceWorker" in navigator ? navigator.serviceWorker : null;
+    sw?.addEventListener("message", (e: MessageEvent) => {
+      if (e.data && typeof e.data === "object" && (e.data as { tipo?: unknown }).tipo === "hc-comentarios") voltarAosComentarios();
+    });
+    sw?.startMessages?.();
+  } catch {
+    /* navegador sem service worker: só o hashchange */
+  }
   function carregarComentarios(): Promise<void> {
     lista.textContent = t("c_loading");
     const consulta = (colunas: string) => sb.from("comments").select(colunas).eq("page_id", pagina as string).order("created_at", { ascending: true });

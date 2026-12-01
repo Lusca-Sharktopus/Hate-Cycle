@@ -441,7 +441,7 @@ describe("a janela da conta (03/11; redesenhada em 09/11): foto, nome, favoritos
     expect(itens.map((a) => a.getAttribute("href"))).toEqual(["/pt/works/firestriker/01/#comentarios", "/pt/news/teste/#comentarios"]);
     expect(itens.map((a) => Boolean(a.querySelector(".c-novidade-nova")))).toEqual([true, false]);
     expect(itens[0]?.querySelector(".c-novidade-resumo")?.textContent).toBe(RESPOSTA_ATAQUE.replace(/\s+/g, " "));
-    expect(globalThis.hcXss).toBeUndefined();
+    expect((globalThis as { hcXss?: unknown }).hcXss).toBeUndefined();
     conferirSoElementosDoCodigo();
     expect(RPCS_DO_SINO).toContain("mark_notifications_seen");
   });
@@ -673,8 +673,8 @@ describe("comentários formatados (10/11): marcas viram elementos do código; HT
     document.querySelector<HTMLFormElement>(".c-bar")?.requestSubmit();
     await esperar();
     expect(GRAVACOES).toEqual([{ tabela: "comments", acao: "insert", v: { page_id: "news/teste", body: "olá mundo😀✝" } }]);
-    // 01/12: depois de salvar, a caixa pede à função para avisar (quem foi respondido; o administrador), só com a página
-    expect(INVOCACOES).toEqual([{ nome: "avisar-comentario", corpo: { page_id: "news/teste" } }]);
+    // 01/12: depois de salvar, a caixa pede à função para mandar as notificações pendentes (os avisos o banco já escreveu), sem dado nenhum
+    expect(INVOCACOES).toEqual([{ nome: "avisar-comentario", corpo: {} }]);
   });
 
   test("com a chave do KLIPY: botão GIF; a busca só aceita GIFs do KLIPY; o escolhido vai para a bandeja e para o fim do comentário", async () => {

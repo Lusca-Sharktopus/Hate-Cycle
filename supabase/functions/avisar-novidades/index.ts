@@ -35,8 +35,12 @@ const SEM_RESUMO: Record<string, string> = { pt: "Novidade em Hᴀᴛᴇ Cʏᴄ�
 /** Quanto tempo uma execução manda antes de devolver "pendente" (o Supabase corta bem depois disso). */
 const TEMPO_DE_ENVIO_MS = 20_000;
 const LOTE = 50;
-/** Respostas do serviço do navegador que querem dizer "esta inscrição não serve mais". */
-const RECUSA_DE_VEZ = new Set([400, 401, 403, 404, 410]);
+/**
+ * Respostas do serviço do navegador que querem dizer "esta inscrição não existe mais". Só 404/410 (revisão de 01/12): 400, 401 e 403
+ * também aparecem quando a NOSSA chave está errada (segredo colado errado), e aí apagar as inscrições faria todo mundo perder as
+ * notificações.
+ */
+const RECUSA_DE_VEZ = new Set([404, 410]);
 
 function resposta(corpo: unknown, status = 200): Response {
   return new Response(JSON.stringify(corpo), { status, headers: { "Content-Type": "application/json" } });
@@ -156,7 +160,10 @@ Deno.serve(async (pedido) => {
               // com status de recusa = o serviço não quer mais esta inscrição; sem status, um erro de rede (ECONNRESET, ETIMEDOUT, ENOTFOUND…)
               // fica para a próxima vez, e qualquer outro (sem código, ou ERR_… da criptografia) = a chave dela nem serve para cifrar
               const deRede = typeof codigo === "string" && /^E[A-Z_]+$/.test(codigo) && !codigo.startsWith("ERR_");
-              if (typeof status === "number" ? RECUSA_DE_VEZ.has(status) : !deRede) removidas.add(s.endpoint);
+              if (typeof status === "number") {
+                if (RECUSA_DE_VEZ.has(status)) removidas.add(s.endpoint);
+                else console.warn("avisar-novidades: o serviço do navegador recusou com", status);
+              } else if (!deRede) removidas.add(s.endpoint);
             }
           }),
         );
