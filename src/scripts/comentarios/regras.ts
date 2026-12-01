@@ -86,6 +86,22 @@ export const COLUNAS_COM_EDICAO = COLUNAS.replace("created_at,", "created_at, ed
 export const COLUNAS_COMPLETAS = COLUNAS_COM_EDICAO.replace("parent_id,", "parent_id, deleted_at,");
 /** Com a foto de perfil de quem comentou (migração 20261110000000, só no site novo). Sem a coluna, recua para COLUNAS_COMPLETAS. */
 export const COLUNAS_COM_FOTO = COLUNAS_COMPLETAS.replace("is_admin)", "is_admin, avatar_path)");
+/** Com o selo de quem comentou (migração 20261201200000_selos.sql). Sem a coluna, recua para COLUNAS_COM_FOTO. */
+export const COLUNAS_COM_SELO = COLUNAS_COM_FOTO.replace("avatar_path)", "avatar_path, badge)");
+
+/**
+ * 01/12/2026 (pedido do autor): os selos ao lado do nome nos comentários. O banco guarda o NOME (profiles.badge, só o autor muda, no
+ * SQL Editor); aqui o nome vira o símbolo. 🜄 = a Primeira Runa d'A Lua (a do administrador, desde 05/11); ☼ = a Primeira Runa d'O Sol
+ * (desenho próprio, fonte "Hate Cycle Runas"). Nome que não está aqui não vira selo nenhum.
+ */
+export const SELOS: Readonly<Record<string, string>> = { lua: "🜄", sol: "☼" };
+
+/** O selo de quem comentou: o da coluna badge; sem ele, 🜄 para o administrador; senão nenhum. */
+export function seloDoAutor(perfil: { is_admin?: boolean | null; badge?: string | null } | null | undefined): string | null {
+  const nome = perfil?.badge;
+  if (typeof nome === "string" && Object.prototype.hasOwnProperty.call(SELOS, nome)) return SELOS[nome] ?? null;
+  return perfil?.is_admin ? (SELOS["lua"] ?? null) : null;
+}
 
 /** Uma linha de public.comments como o select acima a devolve (o perfil vem embutido). */
 export interface Comentario {
@@ -97,7 +113,7 @@ export interface Comentario {
   deleted_at?: string | null;
   user_id: string | null;
   parent_id: number | string | null;
-  profiles: { display_name?: string | null; is_admin?: boolean | null; avatar_path?: string | null } | null;
+  profiles: { display_name?: string | null; is_admin?: boolean | null; avatar_path?: string | null; badge?: string | null } | null;
 }
 
 /** Quem está conectado (o que importa dele). */

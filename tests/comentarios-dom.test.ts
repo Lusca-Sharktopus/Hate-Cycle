@@ -203,6 +203,23 @@ describe("a caixa de comentários num DOM simulado, com HTML no comentário, na 
     conferirSoElementosDoCodigo();
   });
 
+  test("selos (01/12): o da coluna badge (☼ = a Primeira Runa d'O Sol), 🜄 para o admin sem selo, nome desconhecido = nenhum", async () => {
+    const antes = { ...PERFIS };
+    try {
+      PERFIS["u-ataque"] = { display_name: NOME_ATAQUE, is_admin: false, badge: "sol" } as never;
+      PERFIS["u-eu"] = { display_name: NOME_ATAQUE, is_admin: false, badge: "<img src=x onerror=hcXss()>" } as never;
+      const raiz = montarPagina();
+      iniciarComentarios(raiz, CFG, clienteFalso(null));
+      await esperar();
+      const cabecas = [...document.querySelectorAll(".c-item .c-head")].map((h) => h.querySelector(".c-badge")?.textContent ?? null);
+      expect(cabecas).toEqual(["☼", "🜄", null]);
+      expect((globalThis as { hcXss?: unknown }).hcXss).toBeUndefined();
+      conferirSoElementosDoCodigo();
+    } finally {
+      Object.assign(PERFIS, antes);
+    }
+  });
+
   test("deslogado, janela de login aberta: só elementos do código", async () => {
     const raiz = montarPagina();
     iniciarComentarios(raiz, CFG, clienteFalso(null));
@@ -667,12 +684,17 @@ describe("comentários formatados (10/11): marcas viram elementos do código; HT
     // a aba das runas
     [...document.querySelectorAll<HTMLButtonElement>(".c-painel-emojis .c-aba")].find((b) => b.dataset["grupo"] === "runas")?.click();
     expect(document.querySelector(".c-grade-emojis")?.classList.contains("c-runas")).toBe(true);
+    // 01/12: em ordem de presença, com o nome da runa no título e uma linha entre as presenças (✡︎ | ᛁ)
+    const botoesDeRunas = [...document.querySelectorAll<HTMLButtonElement>(".c-grade-emojis .c-emoji")];
+    expect(botoesDeRunas[0]?.title).toMatch(/^(Primeira Runa d'A Sacerdotisa|First Rune of The High Priestess)$/);
+    expect(botoesDeRunas[1]?.nextElementSibling?.classList.contains("c-divisa")).toBe(true);
+    expect(botoesDeRunas[0]?.nextElementSibling?.classList.contains("c-divisa")).toBe(false);
     document.querySelector<HTMLButtonElement>(".c-grade-emojis .c-emoji")?.click();
-    expect(campo.value).toBe("olá mundo😀✝");
+    expect(campo.value).toBe("olá mundo😀✝\uFE0E");
     conferirSoElementosDoCodigo();
     document.querySelector<HTMLFormElement>(".c-bar")?.requestSubmit();
     await esperar();
-    expect(GRAVACOES).toEqual([{ tabela: "comments", acao: "insert", v: { page_id: "news/teste", body: "olá mundo😀✝" } }]);
+    expect(GRAVACOES).toEqual([{ tabela: "comments", acao: "insert", v: { page_id: "news/teste", body: "olá mundo😀✝\uFE0E" } }]);
     // 01/12: depois de salvar, a caixa pede à função para mandar as notificações pendentes (os avisos o banco já escreveu), sem dado nenhum
     expect(INVOCACOES).toEqual([{ nome: "avisar-comentario", corpo: {} }]);
   });

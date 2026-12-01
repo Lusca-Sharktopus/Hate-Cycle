@@ -176,7 +176,7 @@ describe("as contas do editor", () => {
   });
   test("emojis: recentes sem repetir e só os que existem nos grupos; a última aba são as runas", () => {
     expect(recentesDepoisDe(["😀", "😂"], "😂")).toEqual(["😂", "😀"]);
-    expect(recentesValidos(["😀", "<script>", 3, "✝"])).toEqual(["😀", "✝"]);
+    expect(recentesValidos(["😀", "<script>", 3, "✝\uFE0E", "ᛁ"])).toEqual(["😀", "✝\uFE0E", "ᛁ"]);
     expect(GRUPOS_DE_EMOJIS.map((g) => g.id)).toEqual(["rostos", "gestos", "coracoes", "animais", "comida", "coisas", "simbolos", "runas"]);
     for (const g of GRUPOS_DE_EMOJIS) expect(new Set(g.lista).size, g.id).toBe(g.lista.length);
   });

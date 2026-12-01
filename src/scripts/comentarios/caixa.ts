@@ -36,8 +36,10 @@ import {
   COLUNAS_COM_EDICAO,
   COLUNAS_COMPLETAS,
   COLUNAS_COM_FOTO,
+  COLUNAS_COM_SELO,
   comentarioApagado,
   faltaColuna,
+  seloDoAutor,
   alturaDoCampo,
   dataDaEdicao,
   dataDoComentario,
@@ -363,7 +365,8 @@ export function iniciarComentarios(raiz: HTMLElement, cfg: ConfiguracaoDosComent
   function carregarComentarios(): Promise<void> {
     lista.textContent = t("c_loading");
     const consulta = (colunas: string) => sb.from("comments").select(colunas).eq("page_id", pagina as string).order("created_at", { ascending: true });
-    return Promise.resolve(consulta(COLUNAS_COM_FOTO))
+    return Promise.resolve(consulta(COLUNAS_COM_SELO))
+      .then((r) => (faltaColuna(r.error) ? consulta(COLUNAS_COM_FOTO) : r)) // 01/12: coluna badge ainda não existe (migração dos selos)
       .then((r) => (faltaColuna(r.error) ? consulta(COLUNAS_COMPLETAS) : r)) // 09/11: coluna avatar_path ainda não existe (migração das fotos)
       .then((r) => (faltaColuna(r.error) ? consulta(COLUNAS_COM_EDICAO) : r)) // coluna deleted_at ainda não existe (migração de 03/11 não rodada)
       .then((r) => (r.error ? consulta(COLUNAS) : r)) // coluna edited_at ainda não existe: segue sem ela
@@ -451,7 +454,8 @@ export function iniciarComentarios(raiz: HTMLElement, cfg: ConfiguracaoDosComent
       // 05/11/2026 (pedido do autor): o selo da conta de ADM é 🜄 (no comments.js do site antigo continua ✦)
       // 09/11/2026 (pedido do autor): a foto de perfil (ou a runa de quem não tem foto), antes do nome (./foto.ts)
       c.user_id ? circuloDaFoto(cfg.url, c.user_id, autor.avatar_path) : null,
-      autor.is_admin ? el("span", { attrs: { class: "c-badge" }, texto: "🜄" }) : null,
+      // 01/12/2026 (pedido do autor): o selo vem da coluna badge (🜄, ☼…; ./regras.ts → seloDoAutor); sem ela, 🜄 para o admin
+      ((selo) => (selo ? el("span", { attrs: { class: "c-badge" }, texto: selo }) : null))(seloDoAutor(autor)),
       el("strong", { texto: nomeDoAutor(c) }),
       c.edited_at ? el("span", { attrs: { class: "c-edited", title: dataDaEdicao(c.edited_at, cfg.lang) }, texto: `(${t("c_edited")})` }) : null,
       el("time", { attrs: { datetime: String(c.created_at) }, texto: dataDoComentario(c.created_at, cfg.lang) }),

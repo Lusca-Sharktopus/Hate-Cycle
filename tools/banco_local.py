@@ -624,6 +624,16 @@ def casos(q, paralelo=None) -> int:
                 "where comment_id = (select id from public.comments where body = 'Hana sozinha'))", espera="1|0")
     q("alter table public.notifications drop constraint teste_sempre_falha")
 
+    # ── selos (01/12/2026, migração 20261201200000_selos.sql) ──
+    caso("selo: ninguém escolhe o próprio selo pelo site", f"update public.profiles set badge = 'sol' where id = '{H}'",
+         papel="authenticated", sub=H, erro="permission denied")
+    caso("selo: nem pelo cadastro de nome (change_my_name só mexe no nome)", "select 1",
+         depois=f"select coalesce(badge, 'nenhum') from public.profiles where id = '{H}'", espera="nenhum")
+    caso("selo: só nomes conhecidos", f"update public.profiles set badge = '☼' where id = '{H}'", erro="profiles_badge_check")
+    caso("selo: o autor dá o selo pelo SQL Editor", f"update public.profiles set badge = 'sol' where id = '{H}'",
+         depois=f"select badge from public.profiles where id = '{H}'", espera="sol")
+    caso("selo: todo mundo vê (como o nome)", f"select badge from public.profiles where id = '{H}'", papel="anon", espera="sol")
+
     falhas = [n for ok, n in resultados if not ok]
     print(f"\n{len(resultados) - len(falhas)}/{len(resultados)} casos certos" + (f"; FALHARAM: {falhas}" if falhas else ""))
     return 1 if falhas else 0

@@ -222,12 +222,12 @@ class SupabaseFalso:
         # 09/11 (só no Astro): a foto de perfil pede a coluna avatar_path (com recuo quando ela falta). Sem ela, o pedido é o do Python; o
         # recuo que só tirou a avatar_path vira o mesmo pedido de novo e não conta
         if "select" in pedido["q"]:
-            pedido["q"]["select"] = [v.replace(",avatar_path", "") for v in pedido["q"]["select"]]
+            pedido["q"]["select"] = [v.replace(",avatar_path", "").replace(",badge", "") for v in pedido["q"]["select"]]
         repetido = bool(self.log) and self.log[-1] == pedido and getattr(self, "_faltou_coluna", False)
         if not repetido:
             self.log.append(pedido)
         status, dados = self.tratar(req, u.path, q, corpo)
-        self._faltou_coluna = "avatar_path" in req.url and isinstance(dados, dict) and dados.get("code") == "42703"
+        self._faltou_coluna = ("avatar_path" in req.url or "badge" in req.url) and isinstance(dados, dict) and dados.get("code") == "42703"
         texto = "" if dados is None else json.dumps(dados)
         return route.fulfill(status=status, headers={**cors, "content-type": "application/json"}, body=texto)
 

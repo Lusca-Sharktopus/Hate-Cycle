@@ -249,6 +249,16 @@ Uma tabela nova, `notifications` (os avisos; cada pessoa só lê os seus). Quem 
 
 **Como foi provado:** `python3 tools/banco_local.py` (casos "avisos:": o gatilho, quem lê o quê, uma vez só, o teto por hora de cada pessoa, comentário salvo mesmo se o aviso falhar); `tests/novidades.test.ts` (as regras dos avisos), `tests/comentarios-dom.test.ts` (o aviso no sino, nome e comentário só como texto; a caixa chama a função depois de salvar); `tools/novidades_playwright.py`, bloco D (no navegador); a função, num ensaio com login, banco e envio falsos (Deno). Revisão de segurança independente em 01/12 (o desenho do gatilho saiu dela).
 
+### Migração de 01/12/2026: selos ao lado do nome
+
+Arquivo: `supabase/migrations/20261201200000_selos.sql`. **Rodada no projeto do ar em 01/12/2026.** Cria a coluna `profiles.badge`: o selo que aparece ao lado do nome nos comentários. Hoje existem `lua` (🜄, a Primeira Runa d'A Lua, a do administrador) e `sol` (☼, a Primeira Runa d'O Sol). Ninguém escolhe o próprio selo pelo site; quem dá é você, no SQL Editor:
+
+```sql
+update public.profiles set badge = 'sol' where id = (select id from auth.users where email = '<e-mail da conta>') returning display_name, badge;
+```
+
+Para tirar: `set badge = null`. Selo novo (outra runa) = me peça: entra no código e numa migração nova.
+
 ## 7. A função das notificações (28/11/2026)
 
 Quem manda as notificações é uma **Edge Function** do Supabase chamada `avisar-novidades` (o código está em `supabase/functions/avisar-novidades/`). Depois de cada publicação, o GitHub Actions espera o site novo entrar no ar e chama a função (passo **Avisar as novidades** do deploy, `tools/avisar_novidades.mjs`). A função lê as notícias que estão no ar (`/pt/novidades.json` e `/en/novidades.json`), anota as novas e manda uma notificação para cada aparelho ligado, no idioma em que a pessoa ligou (se a notícia só existe no outro idioma, vai a do outro). Só notícias dos últimos 7 dias viram notificação; chamar a função de novo não repete nada. Na **primeira vez** que ela roda, só anota o que já está no site, sem mandar nada.

@@ -101,7 +101,8 @@ const UMA_RUNA = /^[^\s<>&"']{1,4}$/u;
 /**
  * star_runes do work.json (03/11/2026, só no Astro): as runas que a estrela dos favoritos sorteia ao aparecer na capa, e a runa final
  * logo antes da estrela. Ex.: {"list": ["ᚠ", "ᚢ", "ᚦ"], "final": "ᛟ"}. A final pode ser uma lista (até 3, mostradas em ordem), como em
- * Luz & Sangue: {"final": ["✝︎", "a"]}. "a" e "b" são as runas próprias (fonte "Hate Cycle Runas"). Ver src/scripts/favoritos/.
+ * Luz & Sangue: {"final": ["✝︎", "\ue000"]}. U+E000 (A Morte 5) e 𐤚 (Os Amantes 5) são desenhos do autor (fonte "Hate Cycle Runas";
+ * desde 01/12, antes "a" e "b"). Ver src/scripts/favoritos/ e src/scripts/comentarios/presencas.ts.
  */
 const FINAL_ERRADA = (v: unknown) =>
   `a runa final tem de ser UM símbolo (ex.: "ᛟ") ou uma lista de até 3 (ex.: ["✝︎", "a"]), sem espaços, mas veio ${descrever(v)}.`;

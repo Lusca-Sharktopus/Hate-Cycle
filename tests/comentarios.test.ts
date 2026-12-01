@@ -234,17 +234,17 @@ describe("segurança: o código que vai para o navegador", () => {
       .split("\n")
       .filter((l) => !/^\s*\/\//.test(l)) // comentários podem citar as palavras proibidas
       .join("\n");
-  test("os onze arquivos existem (conta.ts = a janela da conta, 03/11; foto.ts e recorte.ts = a foto de perfil, 09/11; editor.ts, emojis.ts, formato.ts e midia.ts = a formatação, os emojis, os GIFs e as imagens, 10/11)", () => {
-    expect(arquivos.sort()).toEqual(["caixa.ts", "conta.ts", "dom.ts", "editor.ts", "emojis.ts", "formato.ts", "foto.ts", "index.ts", "midia.ts", "recorte.ts", "regras.ts"]);
+  test("os doze arquivos existem (presencas.ts = as runas por presença, 01/12) (conta.ts = a janela da conta, 03/11; foto.ts e recorte.ts = a foto de perfil, 09/11; editor.ts, emojis.ts, formato.ts e midia.ts = a formatação, os emojis, os GIFs e as imagens, 10/11)", () => {
+    expect(arquivos.sort()).toEqual(["caixa.ts", "conta.ts", "dom.ts", "editor.ts", "emojis.ts", "formato.ts", "foto.ts", "index.ts", "midia.ts", "presencas.ts", "recorte.ts", "regras.ts"]);
   });
-  test.each(["caixa.ts", "conta.ts", "dom.ts", "editor.ts", "emojis.ts", "formato.ts", "foto.ts", "index.ts", "midia.ts", "recorte.ts", "regras.ts"])("%s não usa innerHTML, outerHTML, insertAdjacentHTML, document.write, DOMParser, createContextualFragment, eval nem new Function (só no texto do código; a prova pelo resultado é tests/comentarios-dom.test.ts)", (a) => {
+  test.each(["caixa.ts", "conta.ts", "dom.ts", "editor.ts", "emojis.ts", "formato.ts", "foto.ts", "index.ts", "midia.ts", "presencas.ts", "recorte.ts", "regras.ts"])("%s não usa innerHTML, outerHTML, insertAdjacentHTML, document.write, DOMParser, createContextualFragment, eval nem new Function (só no texto do código; a prova pelo resultado é tests/comentarios-dom.test.ts)", (a) => {
     // (srcdoc não entra aqui: ele aparece de propósito na lista ATRIBUTOS_RECUSADOS de dom.ts, e a trava é testada acima)
     expect(codigo(a)).not.toMatch(/innerHTML|outerHTML|insertAdjacentHTML|document\.write|DOMParser|createContextualFragment|\beval\s*\(|new\s+Function\b/);
   });
   test("ninguém daqui importa src/lib/ nem o config.json (as chaves só chegam pelo window.HC da página)", () => {
     for (const a of arquivos) {
       const imports = [...codigo(a).matchAll(/\bimport\b[^"']*["']([^"']+)["']/g)].map((m) => m[1]);
-      for (const i of imports) expect(i, a).toMatch(/^(\.\/(dom|regras|caixa|conta|foto|recorte|editor|emojis|formato|midia)|\.\.\/supabase\/cliente|\.\.\/login\/janela|\.\.\/conta\/(novidades|regrasDasNovidades)|@supabase\/supabase-js)$/);
+      for (const i of imports) expect(i, a).toMatch(/^(\.\/(dom|regras|caixa|conta|foto|recorte|editor|emojis|formato|midia|presencas)|\.\.\/supabase\/cliente|\.\.\/login\/janela|\.\.\/conta\/(novidades|regrasDasNovidades)|@supabase\/supabase-js)$/);
     }
   });
   // 05/11: a janela de login saiu da caixa para src/scripts/login/ (a mesma janela abre pelos favoritos): as mesmas travas valem lá

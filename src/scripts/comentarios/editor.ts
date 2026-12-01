@@ -15,6 +15,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { el } from "./dom";
 import { CHAVE_DOS_RECENTES, GRUPOS_DE_EMOJIS, recentesDepoisDe, recentesValidos, type GrupoDeEmojis } from "./emojis";
+import { nomeDaRuna, runaPorSimbolo } from "./presencas";
+
+/** As runas da aba de runas (para o título com o nome delas também nos recentes). */
+const RUNAS_DO_PAINEL = new Set(GRUPOS_DE_EMOJIS.find((g) => g.id === "runas")?.lista ?? []);
 import {
   alternarCitacao,
   alternarEstilo,
@@ -330,19 +334,23 @@ export function montarEditor(campo: HTMLTextAreaElement, o: OpcoesDoEditor): Edi
     const abas = el("div", { attrs: { class: "c-abas", role: "tablist" } });
     const grade = el("div", { attrs: { class: "c-grade-emojis", role: "tabpanel" } });
     const recentes = lerRecentes();
-    const grupos: { id: string; icone: string; lista: readonly string[] }[] = [
+    const grupos: { id: string; icone: string; lista: readonly string[]; blocos?: GrupoDeEmojis["blocos"] }[] = [
       ...(recentes.length ? [{ id: "recentes", icone: "🕘", lista: recentes }] : []),
       ...GRUPOS_DE_EMOJIS,
     ];
-    function mostrar(g: { id: string; lista: readonly string[] }): void {
+    function mostrar(g: { id: string; lista: readonly string[]; blocos?: GrupoDeEmojis["blocos"] }): void {
       grade.textContent = "";
       grade.classList.toggle("c-runas", g.id === "runas");
       grade.setAttribute("aria-label", T[g.id as GrupoDeEmojis["id"] | "recentes"]);
       for (const b of abas.children) b.setAttribute("aria-selected", String((b as HTMLElement).dataset["grupo"] === g.id));
+      // 01/12: na aba de runas, uma linha fina em pé entre as runas de uma presença e as da próxima (ver presencas.ts)
+      const fimDeBloco = new Set((g.blocos ?? []).slice(0, -1).map((b) => b.runas[b.runas.length - 1]?.simbolo));
       for (const e of g.lista) {
+        // runa: o nome dela no título ("Segunda Runa d'O Hierofante"); emoji: o próprio emoji
+        const runa = RUNAS_DO_PAINEL.has(e) ? runaPorSimbolo(e) : null;
         grade.appendChild(
           el("button", {
-            attrs: { type: "button", class: "c-emoji", title: e },
+            attrs: { type: "button", class: "c-emoji", title: runa ? nomeDaRuna(runa.presenca, runa.numero, o.lang) : e },
             texto: e,
             ao: {
               mousedown: (ev) => ev.preventDefault(),
@@ -353,6 +361,7 @@ export function montarEditor(campo: HTMLTextAreaElement, o: OpcoesDoEditor): Edi
             },
           }),
         );
+        if (fimDeBloco.has(e)) grade.appendChild(el("span", { attrs: { class: "c-divisa", "aria-hidden": "true" } }));
       }
     }
     for (const g of grupos) {

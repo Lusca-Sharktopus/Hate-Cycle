@@ -33,8 +33,8 @@ FONTE_PROPRIA = os.path.join(RAIZ, "src", "assets", "fontes", "runas-proprias", 
 
 # A ordem do `font-family` de `.runes i` (Runas.astro): a primeira família que tem o glifo o desenha.
 FAMILIAS = [
-    # 03/11/2026: as runas PRÓPRIAS (a = sangue, b = Os Amantes), desenhadas por tools/gerar_fonte_das_runas_proprias.py. Primeira da
-    # lista: só ela tem "a" e "b" (unicode-range U+61-62), então nenhuma outra letra muda.
+    # 03/11/2026: as runas PRÓPRIAS (desenhos do autor), de tools/gerar_fonte_das_runas_proprias.py. Primeira da lista; desde 01/12 o
+    # unicode-range dela é só U+E000 (A Morte 5), U+1091A 𐤚 (Os Amantes 5) e U+263C ☼ (O Sol 1): nenhuma letra muda.
     ("Hate Cycle Runas", PROPRIA),
     ("Noto Sans", "noto-sans"), ("Noto Sans Runic", "noto-sans-runic"), ("Noto Sans Symbols", "noto-sans-symbols"),
     ("Noto Sans Symbols 2", "noto-sans-symbols-2"), ("Noto Sans Math", "noto-sans-math"), ("Noto Sans Cherokee", "noto-sans-cherokee"),

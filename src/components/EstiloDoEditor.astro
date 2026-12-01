@@ -5,7 +5,11 @@
 //
 // Os ícones da barra são máscaras SVG desenhadas aqui (a cor vem do background, como os ícones da janela da conta). As runas no texto
 // do comentário usam as fontes das runas do fundo do site (src/styles/fontes-das-runas.css), DEPOIS da fonte do texto: só os
-// caracteres que a Lexend não tem caem nelas ("Hate Cycle Runas", que troca o a e o b, fica de fora).
+// caracteres que a Lexend não tem caem nelas. Antes de tudo, "Hate Cycle Runas" (os desenhos do autor: só U+E000, 𐤚 e ☼, desde 01/12;
+// nenhuma letra muda).
+//
+// A aba de runas do painel (01/12/2026, pedido do autor): as runas do site em ordem de presença (src/scripts/comentarios/presencas.ts),
+// com uma linha fina em pé separando uma presença da outra (span.c-divisa).
 ---
 
 <style is:global>
@@ -48,10 +52,13 @@
     .c-emoji { border: 0; background: none; border-radius: .35rem; height: 2.1rem; font-size: 1.3rem; line-height: 1; cursor: pointer; padding: 0; }
     .c-emoji:hover, .c-emoji:focus-visible { background: #0000000f; }
     .c-aba.c-runas, .c-grade-emojis.c-runas .c-emoji {
-      font-family: "Noto Sans","Noto Sans Runic","Noto Sans Symbols","Noto Sans Symbols 2","Noto Sans Math","Noto Sans Cherokee","Noto Sans Yi","Noto Sans Phoenician","Noto Sans Glagolitic","Noto Sans Tifinagh","Noto Sans Balinese","Noto Sans Canadian Aboriginal","Noto Sans Old Turkic","Noto Sans Old Italic","Noto Sans Lycian","Noto Sans Linear A","Noto Sans Old South Arabian","Noto Sans Warang Citi","Noto Sans Brahmi","Noto Music","Noto Sans Bamum","Noto Sans Elbasan","Noto Sans KR","Noto Sans JP",sans-serif;
+      font-family: "Hate Cycle Runas","Noto Sans","Noto Sans Runic","Noto Sans Symbols","Noto Sans Symbols 2","Noto Sans Math","Noto Sans Cherokee","Noto Sans Yi","Noto Sans Phoenician","Noto Sans Glagolitic","Noto Sans Tifinagh","Noto Sans Balinese","Noto Sans Canadian Aboriginal","Noto Sans Old Turkic","Noto Sans Old Italic","Noto Sans Lycian","Noto Sans Linear A","Noto Sans Old South Arabian","Noto Sans Warang Citi","Noto Sans Brahmi","Noto Music","Noto Sans Bamum","Noto Sans Elbasan","Noto Sans KR","Noto Sans JP",sans-serif;
       color: var(--night);
     }
-    .c-grade-emojis.c-runas .c-emoji { font-size: 1.15rem; }
+    .c-grade-emojis.c-runas { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; }
+    .c-grade-emojis.c-runas .c-emoji { font-size: 1.15rem; width: 2.1rem; flex: none; }
+    /* entre uma presença e a próxima: linha fina em pé */
+    .c-divisa { flex: none; width: 1px; height: 1.4rem; margin: 0 .2rem; background: #14101c26; }
     .c-grade-emojis.c-runas .c-emoji:hover { color: var(--teal); text-shadow: 0 0 6px #00e9fd99; }
 
     .c-busca-gif { box-sizing: border-box; width: 100%; font: inherit; padding: .45rem .7rem; border: 2px solid #0003; border-radius: .4rem; background: #fff; margin-bottom: .4rem; }
@@ -76,7 +83,7 @@
 
     /* ── o comentário formatado ── */
     .c-body, .c-bar textarea, .c-reply-form textarea {
-      font-family: var(--font-text),"Noto Sans","Noto Sans Runic","Noto Sans Symbols","Noto Sans Symbols 2","Noto Sans Math","Noto Sans Cherokee","Noto Sans Yi","Noto Sans Phoenician","Noto Sans Glagolitic","Noto Sans Tifinagh","Noto Sans Balinese","Noto Sans Canadian Aboriginal","Noto Sans Old Turkic","Noto Sans Old Italic","Noto Sans Lycian","Noto Sans Linear A","Noto Sans Old South Arabian","Noto Sans Warang Citi","Noto Sans Brahmi","Noto Music","Noto Sans Bamum","Noto Sans Elbasan","Noto Sans KR","Noto Sans JP",sans-serif;
+      font-family: "Hate Cycle Runas",var(--font-text),"Noto Sans","Noto Sans Runic","Noto Sans Symbols","Noto Sans Symbols 2","Noto Sans Math","Noto Sans Cherokee","Noto Sans Yi","Noto Sans Phoenician","Noto Sans Glagolitic","Noto Sans Tifinagh","Noto Sans Balinese","Noto Sans Canadian Aboriginal","Noto Sans Old Turkic","Noto Sans Old Italic","Noto Sans Lycian","Noto Sans Linear A","Noto Sans Old South Arabian","Noto Sans Warang Citi","Noto Sans Brahmi","Noto Music","Noto Sans Bamum","Noto Sans Elbasan","Noto Sans KR","Noto Sans JP",sans-serif;
     }
     .c-formatado > p { margin: 0; }
     .c-formatado > * + * { margin-top: .45rem; }

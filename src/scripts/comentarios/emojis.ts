@@ -1,10 +1,11 @@
 // Os EMOJIS do seletor dos comentários (10/11/2026, pedido do autor: "comuns + runas do universo"). Emojis Unicode comuns, por grupo,
-// desenhados pela fonte de emoji do próprio aparelho; a última aba são as runas do fundo do site (as mesmas da foto de perfil, ./foto.ts),
-// que no comentário aparecem com as fontes das runas do site (EstiloDoEditor.astro).
+// desenhados pela fonte de emoji do próprio aparelho; a última aba são as runas do site, que no comentário aparecem com as fontes das
+// runas do site (EstiloDoEditor.astro). Desde 01/12/2026 (pedido do autor) a aba de runas segue a ordem das PRESENÇAS (a planilha "Runas"
+// do autor, ./presencas.ts), em blocos, com os desenhos próprios (A Morte 5, Os Amantes 5, O Sol 1).
 //
-// ⚠ Vai para o navegador: só importa ./foto.
+// ⚠ Vai para o navegador: só importa ./presencas.
 
-import { RUNAS_DA_FOTO } from "./foto";
+import { blocosDeRunas, type Presenca } from "./presencas";
 
 export interface GrupoDeEmojis {
   /** A chave do texto do nome do grupo (TEXTOS_DO_EDITOR). */
@@ -12,7 +13,11 @@ export interface GrupoDeEmojis {
   /** O emoji do botão da aba. */
   icone: string;
   lista: readonly string[];
+  /** Só a aba de runas: os blocos de cada presença (o painel separa um bloco do outro com uma linha em pé). */
+  blocos?: readonly { presenca: Presenca; runas: readonly { simbolo: string; numero: number }[] }[];
 }
+
+const BLOCOS_DE_RUNAS = blocosDeRunas();
 
 const separar = (s: string): string[] => s.split(" ").filter(Boolean);
 
@@ -64,7 +69,7 @@ export const GRUPOS_DE_EMOJIS: readonly GrupoDeEmojis[] = [
       "✅ ☑️ ✔️ ❌ ❎ ➕ ➖ ➗ ✖️ ♾️ ‼️ ⁉️ ❓ ❔ ❕ ❗ 〰️ ⚠️ 🚫 ⛔ 📛 🔞 ♻️ ⚜️ 🔱 ⭕ 🆗 🆒 🆕 🆓 🆙 🆘 🔝 🔜 🔚 🔙 ▶️ ⏸️ ⏹️ ⏺️ ⏭️ ⏮️ ⏩ ⏪ 🔀 🔁 🔂 ⬆️ ⬇️ ⬅️ ➡️ ↗️ ↘️ ↙️ ↖️ ↕️ ↔️ 🔄 🎵 🎶 ™️ ©️ ®️ 🔴 🟠 🟡 🟢 🔵 🟣 🟤 ⚫ ⚪ 🟥 🟧 🟨 🟩 🟦 🟪 🟫 ⬛ ⬜ 🔶 🔷 🔸 🔹 🔺 🔻 💠 🔘 🔳 🔲 🏁 🚩 🏴 🏳️ 🏳️‍🌈 🏳️‍⚧️ 🏴‍☠️ 🇧🇷 🇵🇹 🇺🇸 🇬🇧 ☮️ ✝️ ☪️ 🕉️ ☸️ ✡️ 🔯 ☯️ ☦️ ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ ⛎ ⚛️ ☢️ ☣️ 🔅 🔆",
     ),
   },
-  { id: "runas", icone: "🝪", lista: RUNAS_DA_FOTO },
+  { id: "runas", icone: "🝪", lista: BLOCOS_DE_RUNAS.flatMap((b) => b.runas.map((r) => r.simbolo)), blocos: BLOCOS_DE_RUNAS },
 ];
 
 /** Onde ficam os emojis usados por último (só neste navegador). */

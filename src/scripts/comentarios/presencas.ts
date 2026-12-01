@@ -1,0 +1,113 @@
+// As PRESENÇAS e as runas de cada uma (01/12/2026, pedido do autor): a planilha "Runas" do autor (conta sistemahatecycle), copiada aqui.
+// Cada linha é uma presença, de O Louco (nº 0) a O Mundo (nº 21); cada runa tem o número da coluna, da esquerda para a direita: o "҂"
+// é a 2ª coluna da linha d'O Hierofante, então é a Segunda Runa d'O Hierofante. Casa vazia = runa que ainda não existe ou que é só
+// desenho e ainda não entrou na fonte (no site, "" aqui).
+//
+// Runas que são DESENHOS do autor (não existem no Unicode, ou existem com outro desenho) moram na fonte "Hate Cycle Runas"
+// (tools/gerar_fonte_das_runas_proprias.py, desenhos em guardados/runas-proprias/):
+//   - Quinta Runa d'A Morte: só desenho → U+E000 (área de uso privado do Unicode: nenhum outro texto usa);
+//   - Quinta Runa d'Os Amantes: 𐤚 (U+1091A), com o desenho do autor;
+//   - Primeira Runa d'O Sol: ☼ (U+263C), o desenho do autor só com linhas retas.
+// Runa nova da planilha (ou desenho novo, zip "Ninth Rune of The Star.png"…): skill hc-runas.
+//
+// O "⬡" está em duas presenças (Décima Primeira Runa d'A Temperança e, por enquanto, Sexta Runa d'A Torre): a do site é a d'A Temperança
+// (a primeira que aparece, que é a que runaPorSimbolo() devolve).
+//
+// ⚠ Vai para o navegador (painel de emojis dos comentários): sem imports.
+
+export interface Presenca {
+  numero: number;
+  en: string;
+  pt: string;
+  /** runas[0] = a Primeira Runa; "" = casa vazia da planilha. */
+  runas: readonly string[];
+}
+
+export const PRESENCAS: readonly Presenca[] = [
+  { numero: 0, en: "The Fool", pt: "O Louco", runas: [] },
+  { numero: 1, en: "The Mage", pt: "O Mago", runas: ["🜾"] },
+  { numero: 2, en: "The High Priestess", pt: "A Sacerdotisa", runas: ["✝", "✡"] },
+  { numero: 3, en: "The Empress", pt: "A Imperatriz", runas: ["ᛁ", "⚴", "ᚻ"] },
+  { numero: 4, en: "The Emperor", pt: "O Imperador", runas: ["ᚦ", "♂", "ᛗ", "ᛋ"] },
+  { numero: 5, en: "The Hierophant", pt: "O Hierofante", runas: ["ᚩ", "҂", "𐦝", "✓", "ᛟ"] },
+  { numero: 6, en: "The Lovers", pt: "Os Amantes", runas: ["心", "♡", "ᛃ", "𐤉", "𐤚", "₪"] },
+  { numero: 7, en: "The Chariot", pt: "O Carro", runas: ["⚷", "Т", "¥", "𑢫", "く", "모", "ᗐ"] },
+  { numero: 8, en: "The Strength", pt: "A Força", runas: ["ᚣ", "弓", "♐", "ᚸ", "エ", "ꑭ", "⼒", "Ⱝ"] },
+  { numero: 9, en: "The Hermit", pt: "O Eremita", runas: ["🜁", "⍾", "虫", "⍕", "Κ", "U", "ᛏ", "ᚱ", "♅"] },
+  { numero: 10, en: "The Wheel of Fortune", pt: "A Roda da Fortuna", runas: ["Ω", "𝈒", "🜤", "۞", "ᚹ", "𒇫", "𐅜", "Ⱋ", "𐋄", "ਲ"] },
+  { numero: 11, en: "The Justice", pt: "A Justiça", runas: ["Γ", "⌗", "J", "♎", "⋋", "◫", "𐦚", "⑁", "𖩐", "⏃", "ⵇ"] },
+  { numero: 12, en: "The Hanged Man", pt: "O Enforcado", runas: ["𑢾", "🝀", "🝂", "Ꮦ", "Ю", "Υ", "♇", "Ж", "ʔ", "⍽", "𐰤", "И"] },
+  { numero: 13, en: "The Death", pt: "A Morte", runas: ["🜂", "火", "ᚳ", "Σ", "\uE000", "𐌄", "Ξ", "F", "ᛠ", "⧮", "🝃", "🝘", "ᛈ"] },
+  { numero: 14, en: "The Temperance", pt: "A Temperança", runas: ["ᚫ", "平", "☮", "V", "ᛝ", "𐌎", "Ֆ", "ㄘ", "ⵎ", "𑢬", "⬡", "ᱵ", "ʒ", "Ⱊ"] },
+  { numero: 15, en: "The Devil", pt: "O Diabo", runas: ["🜍", "⛧", "卍", "⊥", "🝪", "ᛣ", "П", "Ł", "ᔨ", "⸸", "𐩼", "𑫋", "𐅥", "𐘲", "ᚾ"] },
+  { numero: 16, en: "The Tower", pt: "A Torre", runas: ["☐", "Η", "⋉", "🝧", "Ѧ", "⬡", "ᛤ", "⛉", "𐌇", "ᛄ", "᭻", "𐌙", "⛩", "ᚬ", "𐅰", "⎍"] },
+  { numero: 17, en: "The Star", pt: "A Estrela", runas: ["⧰", "✧", "🜨", "√", "⊹", "𐌌", "⚼", "Z", "夕", "‡", "𑫐", "🜎", "Ⰾ", "𐘇", "𐰭", "𐰰", "𐅦"] },
+  { numero: 18, en: "The Moon", pt: "A Lua", runas: ["🜄", "♆", "ட", "ᛖ", "ᛡ", "𐰢", "水", "ᛒ", "ᛇ", "世", "ᚠ", "Ꭲ", "♮", "ᛚ", "♊", "⚺", "☽", "月"] },
+  { numero: 19, en: "The Sun", pt: "O Sol", runas: ["☼", "ᚿ", "ꮤ", "ᛞ", "☉", "🜶", "ፔ", "P", "ⵅ", "Ꮨ", "Ⰱ", "𐊙", "光", "⌥", "𐰔", "ｻ", "𐅉", "𐩹", "𑢴"] },
+  { numero: 20, en: "The Judgement", pt: "O Julgamento", runas: ["Λ", "🜙", "D", "𑢶", "꓀", "𐱃", "Ϝ", "⌤", "𐙎", "𐅲", "🜏", "𐤎", "𑢥", "𑫏", "Ⴇ", "Ⴤ", "Ꮵ", "Ꮻ", "Ꭽ", "𑢿"] },
+  { numero: 21, en: "The World", pt: "O Mundo", runas: ["🜃", "🜲", "◇", "ᛥ", "土", "山", "ᚷ", "⩜", "♁", "⑄", "ク", "𖦐", "ᛮ", "Ⱌ", "𐔙", "", "Ⱅ", "𑀒", "∞", "𝆦", "⧖"] },
+];
+
+/**
+ * As runas que o site JÁ usa: as do fundo (RUNES de src/lib/runas.ts, na mesma ordem) e as das estrelas dos favoritos (star_runes dos
+ * work.json). O painel de runas dos comentários mostra só estas, na ordem das presenças. tests/presencas.test.ts confere que esta lista
+ * é exatamente a do site (runa nova no fundo ou numa estrela = acrescentar aqui também).
+ */
+export const RUNAS_DO_SITE = "✝✡ᛁ⚴ᚻᛗᛋᛟᚩ҂ᛃ𐤉Т모ᗐᚣ♐ᚸエꑭⰝ🜁Γᚱᛏ🜂⬡🜄🜃Λᛖ⧮⧰ᛚ𐩹ᛮ𐱃Ⰱ𐊙𑢶⚼ПŁᔨᚫΥ🝂🝘🝃FΣ𐌄Κ𐰤⌗🝧Ѧᛤ⛉𐌇ᛄ𐌙᭻⛩ᚬ⎍ᛇᛒⵅᛞꮤ𐘇𐰭𐤎꓀土◇⧖ᚷ🜲ᛡ⊥‡◫⋋⏃Иᚳ𐰔⌥ᛝᚹ𝈒𐙎⌤𑀒𝆦山ᛥ🜙√⊹𐌌⋉𐌎🜍ᛠ虫弓⼒Ⱝ心🝪𐘲ᚾ𖦐𐔙ᛈ\uE000𐤚☼⛧";
+
+/** Símbolos que o navegador desenharia como emoji colorido: no painel e no comentário vão com o seletor de texto U+FE0E (RUNES_TEXT_PRES). */
+export const RUNAS_COM_SELETOR_DE_TEXTO = "✝✡♐⚴⚼⛉⛩⬡◇⌗";
+
+/**
+ * As runas do painel, em blocos (um por presença, na ordem: a Sacerdotisa, a Imperatriz…), cada runa já com o U+FE0E quando precisa.
+ * Só as do site que estão na planilha; runa repetida na planilha (⬡) fica só na primeira presença.
+ */
+export function blocosDeRunas(): { presenca: Presenca; runas: { simbolo: string; numero: number }[] }[] {
+  const noSite = new Set(Array.from(RUNAS_DO_SITE));
+  const ja = new Set<string>();
+  const saida: { presenca: Presenca; runas: { simbolo: string; numero: number }[] }[] = [];
+  for (const presenca of PRESENCAS) {
+    const runas: { simbolo: string; numero: number }[] = [];
+    presenca.runas.forEach((r, i) => {
+      if (!r || !noSite.has(r) || ja.has(r)) return;
+      ja.add(r);
+      runas.push({ simbolo: RUNAS_COM_SELETOR_DE_TEXTO.includes(r) ? r + "\uFE0E" : r, numero: i + 1 });
+    });
+    if (runas.length) saida.push({ presenca, runas });
+  }
+  return saida;
+}
+
+/** A primeira presença e o número de uma runa (pelo símbolo, sem o seletor U+FE0E); null se ela não está na planilha. */
+export function runaPorSimbolo(simbolo: string): { presenca: Presenca; numero: number } | null {
+  const s = simbolo.replace(/[\uFE0E\uFE0F]/g, "");
+  for (const p of PRESENCAS) {
+    const i = p.runas.indexOf(s);
+    if (i >= 0) return { presenca: p, numero: i + 1 };
+  }
+  return null;
+}
+
+const ORDINAIS_EN = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth", "Eleventh", "Twelfth",
+  "Thirteenth", "Fourteenth", "Fifteenth", "Sixteenth", "Seventeenth", "Eighteenth", "Nineteenth", "Twentieth", "Twenty-first"];
+const ORDINAIS_PT = ["Primeira", "Segunda", "Terceira", "Quarta", "Quinta", "Sexta", "Sétima", "Oitava", "Nona", "Décima", "Décima Primeira",
+  "Décima Segunda", "Décima Terceira", "Décima Quarta", "Décima Quinta", "Décima Sexta", "Décima Sétima", "Décima Oitava", "Décima Nona",
+  "Vigésima", "Vigésima Primeira"];
+
+/** O nome de uma runa: "Second Rune of The Hierophant" / "Segunda Runa d'O Hierofante". */
+export function nomeDaRuna(presenca: Presenca, numero: number, lang: string): string {
+  if (lang === "pt") {
+    const [artigo, ...resto] = presenca.pt.split(" ");
+    return `${ORDINAIS_PT[numero - 1] ?? numero} Runa d'${artigo} ${resto.join(" ")}`;
+  }
+  return `${ORDINAIS_EN[numero - 1] ?? numero} Rune of ${presenca.en}`;
+}
+
+/** A runa pelo nome do arquivo do autor: "Ninth Rune of The Star.png" → { presença, número } (para a skill hc-runas). */
+export function runaPeloNome(nome: string): { presenca: Presenca; numero: number } | null {
+  const m = nome.replace(/\.[a-z]+$/i, "").trim().match(/^([A-Za-z-]+) Rune of (.+)$/);
+  if (!m) return null;
+  const numero = ORDINAIS_EN.findIndex((o) => o.toLowerCase() === (m[1] ?? "").toLowerCase()) + 1;
+  const presenca = PRESENCAS.find((p) => p.en.toLowerCase() === (m[2] ?? "").trim().toLowerCase());
+  return numero > 0 && presenca ? { presenca, numero } : null;
+}
