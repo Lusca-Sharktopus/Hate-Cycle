@@ -10,6 +10,8 @@
 //   - Primeira Runa d'O Sol: ☼ (U+263C), o desenho do autor só com linhas retas.
 // Runa nova da planilha (ou desenho novo, zip "Ninth Rune of The Star.png"…): skill hc-runas.
 //
+// A Décima Sexta Runa d'O Mundo é o Ⱍ (U+2C1D), a pedido do autor em 01/12 (na planilha a casa ainda estava vazia).
+//
 // O "⬡" está em duas presenças (Décima Primeira Runa d'A Temperança e, por enquanto, Sexta Runa d'A Torre): a do site é a d'A Temperança
 // (a primeira que aparece, que é a que runaPorSimbolo() devolve).
 //
@@ -45,7 +47,7 @@ export const PRESENCAS: readonly Presenca[] = [
   { numero: 18, en: "The Moon", pt: "A Lua", runas: ["🜄", "♆", "ட", "ᛖ", "ᛡ", "𐰢", "水", "ᛒ", "ᛇ", "世", "ᚠ", "Ꭲ", "♮", "ᛚ", "♊", "⚺", "☽", "月"] },
   { numero: 19, en: "The Sun", pt: "O Sol", runas: ["☼", "ᚿ", "ꮤ", "ᛞ", "☉", "🜶", "ፔ", "P", "ⵅ", "Ꮨ", "Ⰱ", "𐊙", "光", "⌥", "𐰔", "ｻ", "𐅉", "𐩹", "𑢴"] },
   { numero: 20, en: "The Judgement", pt: "O Julgamento", runas: ["Λ", "🜙", "D", "𑢶", "꓀", "𐱃", "Ϝ", "⌤", "𐙎", "𐅲", "🜏", "𐤎", "𑢥", "𑫏", "Ⴇ", "Ⴤ", "Ꮵ", "Ꮻ", "Ꭽ", "𑢿"] },
-  { numero: 21, en: "The World", pt: "O Mundo", runas: ["🜃", "🜲", "◇", "ᛥ", "土", "山", "ᚷ", "⩜", "♁", "⑄", "ク", "𖦐", "ᛮ", "Ⱌ", "𐔙", "", "Ⱅ", "𑀒", "∞", "𝆦", "⧖"] },
+  { numero: 21, en: "The World", pt: "O Mundo", runas: ["🜃", "🜲", "◇", "ᛥ", "土", "山", "ᚷ", "⩜", "♁", "⑄", "ク", "𖦐", "ᛮ", "Ⱌ", "𐔙", "Ⱍ", "Ⱅ", "𑀒", "∞", "𝆦", "⧖"] },
 ];
 
 /**

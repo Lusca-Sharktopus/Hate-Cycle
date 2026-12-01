@@ -92,10 +92,12 @@ describe("a aba de runas do painel de emojis", () => {
     const todas = aba?.lista.map(semSeletor) ?? [];
     expect(new Set(todas).size).toBe(todas.length);
   });
-  test("todas as runas do site que estão na planilha (só o Ⱍ, U+2C1D, ainda não está nela)", () => {
+  test("todas as runas do site estão na tabela (o Ⱍ, U+2C1D, é a Décima Sexta Runa d'O Mundo, 01/12)", () => {
     const naPlanilha = new Set(PRESENCAS.flatMap((p) => p.runas));
     const fora = Array.from(RUNAS_DO_SITE).filter((r) => !naPlanilha.has(r));
-    expect(fora).toEqual(["Ⱍ"]);
+    expect(fora).toEqual([]);
+    const mundo = runaPorSimbolo("Ⱍ");
+    expect(mundo && nomeDaRuna(mundo.presenca, mundo.numero, "pt")).toBe("Décima Sexta Runa d'O Mundo");
     expect(new Set(aba?.lista.map(semSeletor))).toEqual(new Set(Array.from(RUNAS_DO_SITE).filter((r) => naPlanilha.has(r))));
   });
   test("os três desenhos próprios estão na aba", () => {
