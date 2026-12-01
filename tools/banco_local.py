@@ -539,6 +539,39 @@ def casos(q, paralelo=None) -> int:
          depois="select count(*) from pg_proc where proname in ('my_notifications_seen','mark_notifications_seen','save_push_subscription','remove_push_subscription','has_push_subscription')"
                 " and (proconfig is null or not ('search_path=\"\"' = any(proconfig)))", espera="0")
 
+    # ── avisos de comentário (01/12/2026, migração 20261201000000_avisos_de_comentarios.sql) ──
+    G = "00000000-0000-0000-0000-000000000011"
+    H = "00000000-0000-0000-0000-000000000012"
+    q(f"insert into auth.users (id, email, raw_user_meta_data) values ('{G}', 'g@x', '{{\"display_name\":\"Gil\"}}'), ('{H}', 'h@x', '{{\"display_name\":\"Hana\"}}')")
+    # os avisos usam contas novas, Gil e Hana (o Caio e a D já foram apagados em casos anteriores)
+    envelhecer()
+    ok_, _, err_ = q(f"set local role authenticated; set local request.jwt.claim.sub = '{G}'; " + ins("comentário do Caio para avisar", CAPITULO))
+    if not ok_: print("   (comentário do Gil:", err_, ")")
+    cid = f"(select id from public.comments where body = 'comentário do Caio para avisar')"
+    caso("avisos: a função (service_role) grava o aviso do admin", f"insert into public.notifications (user_id, kind, comment_id, page_id) values ('{A}', 'comment', {cid}, '{CAPITULO}')",
+         papel="service_role", depois=f"select count(*) from public.notifications where user_id = '{A}'", espera="1")
+    caso("avisos: o mesmo aviso duas vezes é recusado", f"insert into public.notifications (user_id, kind, comment_id, page_id) values ('{A}', 'comment', {cid}, '{CAPITULO}')",
+         papel="service_role", erro="duplicate key")
+    caso("avisos: tipo fora de reply/comment é recusado", f"insert into public.notifications (user_id, kind, comment_id, page_id) values ('{H}', 'outro', {cid}, '{CAPITULO}')",
+         papel="service_role", erro="check")
+    caso("avisos: o admin lê os dele", "select count(*) from public.notifications", papel="authenticated", sub=A)
+    q_ok, saida_, _ = q("select count(*) from public.notifications", "authenticated", C)
+    certo = q_ok and saida_ == "0"
+    resultados.append((certo, "avisos: o Gil não vê os avisos do admin"))
+    print(("✔ " if certo else "✗ ") + "avisos: o Gil não vê os avisos do admin" + ("" if certo else f" (veio {saida_!r})"))
+    caso("avisos: visitante sem conta não lê nada", "select * from public.notifications", papel="anon", erro="permission denied")
+    caso("avisos: ninguém do site grava aviso", f"insert into public.notifications (user_id, kind, comment_id, page_id) values ('{G}', 'reply', {cid}, '{CAPITULO}')",
+         papel="authenticated", sub=C, erro="permission denied")
+    caso("avisos: nem apaga o dos outros", "delete from public.notifications", papel="authenticated", sub=A, erro="permission denied")
+    caso("avisos: ninguém do site mexe na lista de comentários já avisados", "select * from public.comment_notified", papel="authenticated", sub=C, erro="permission denied")
+    caso("avisos: a função reserva o comentário", f"insert into public.comment_notified (comment_id) {cid[1:-1]}", papel="service_role",
+         depois="select count(*) from public.comment_notified", espera="1")
+    caso("avisos: a segunda reserva do mesmo comentário não passa (aviso uma vez só)", f"insert into public.comment_notified (comment_id) {cid[1:-1]} on conflict do nothing returning comment_id",
+         papel="service_role", depois="select count(*) from public.comment_notified", espera="1")
+    q(f"insert into public.notifications (user_id, kind, comment_id, page_id) values ('{H}', 'reply', {cid}, '{CAPITULO}')")
+    caso("avisos: somem junto com a conta de quem recebeu", f"delete from auth.users where id = '{H}'",
+         depois=f"select count(*) from public.notifications where user_id = '{H}'", espera="0")
+
     falhas = [n for ok, n in resultados if not ok]
     print(f"\n{len(resultados) - len(falhas)}/{len(resultados)} casos certos" + (f"; FALHARAM: {falhas}" if falhas else ""))
     return 1 if falhas else 0

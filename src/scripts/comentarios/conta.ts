@@ -47,7 +47,8 @@ export const TEXTOS_DA_CONTA = {
     semNovidades: "Ainda não há novidades por aqui.",
     nova: "Nova",
     receber: "Receber notificações neste aparelho",
-    receberDica: "Quando sair uma notícia nova no site, o seu navegador avisa, mesmo com o site fechado.",
+    receberDica: "Quando sair uma notícia nova no site ou alguém responder um comentário seu, o seu navegador avisa, mesmo com o site fechado.",
+    receberDicaAdmin: "Como administrador, você também recebe um aviso de cada comentário novo no site.",
     ligado: "Ligadas neste aparelho.",
     desligado: "Desligadas neste aparelho.",
     bloqueado: "As notificações deste site estão bloqueadas no navegador. Para ligar, libere nas configurações do navegador (no cadeado ao lado do endereço) e tente de novo.",
@@ -109,7 +110,8 @@ export const TEXTOS_DA_CONTA = {
     semNovidades: "There's no news here yet.",
     nova: "New",
     receber: "Get notifications on this device",
-    receberDica: "When a new post comes out on the site, your browser lets you know, even with the site closed.",
+    receberDica: "When a new post comes out on the site or someone replies to your comment, your browser lets you know, even with the site closed.",
+    receberDicaAdmin: "As an administrator, you also get a notice for every new comment on the site.",
     ligado: "On for this device.",
     desligado: "Off for this device.",
     bloqueado: "Notifications from this site are blocked in your browser. To turn them on, allow them in the browser settings (the lock next to the address) and try again.",
@@ -212,7 +214,7 @@ export function capaSegura(valor: unknown): string | null {
 /** Link da história: uma página do próprio site em /en/ ou /pt/, ou um endereço https (link externo do cartão, como o do YouTube). */
 export function linkSeguro(valor: unknown): string | null {
   if (typeof valor !== "string") return null;
-  if (/^\/(en|pt)\/[a-z0-9/._-]*$/.test(valor) && !valor.includes("//") && !valor.includes("..")) return valor;
+  if (/^\/(en|pt)\/[a-z0-9/._-]*(#comentarios)?$/.test(valor) && !valor.includes("//") && !valor.includes("..")) return valor; // 01/12: #comentarios = aviso de comentário
   if (/^https:\/\/[a-z0-9.-]+(\/[^\s"'<>\\]*)?$/i.test(valor)) return valor;
   return null;
 }
@@ -478,7 +480,7 @@ export function abrirJanelaDaConta(o: OpcoesDaConta): () => void {
   async function marcarSino(sino: HTMLElement): Promise<void> {
     try {
       const { naoVistas } = await carregarNovidades(o.sb, lang);
-      if (!naoVistas.size || !sino.isConnected) return;
+      if (!naoVistas || !sino.isConnected) return;
       sino.appendChild(el("span", { attrs: { class: "c-ponto", "aria-hidden": "true" } }));
       sino.setAttribute("aria-label", T.sinoNovo);
       sino.title = T.sinoNovo;
@@ -505,7 +507,7 @@ export function abrirJanelaDaConta(o: OpcoesDaConta): () => void {
     caixa.append(
       el("div", { attrs: { class: "c-perfil-acoes" } }, [fecharAqui]),
       el("h3", { attrs: { id: "c-conta-titulo", class: "c-novidades-titulo" }, texto: T.novidades }),
-      el("div", { attrs: { class: "c-notificacoes" } }, [botao, el("p", { attrs: { class: "c-chave-dica" }, texto: T.receberDica }), estado]),
+      el("div", { attrs: { class: "c-notificacoes" } }, [botao, el("p", { attrs: { class: "c-chave-dica" }, texto: o.admin ? `${T.receberDica} ${T.receberDicaAdmin}` : T.receberDica }), estado]),
       lista,
       msg,
       voltar,
@@ -544,25 +546,26 @@ export function abrirJanelaDaConta(o: OpcoesDaConta): () => void {
     });
 
     try {
-      const { itens, naoVistas } = await carregarNovidades(o.sb, lang);
+      const { entradas, naoVistas } = await carregarNovidades(o.sb, lang);
       if (!lista.isConnected) return;
       lista.removeAttribute("aria-busy");
-      if (!itens.length) {
+      if (!entradas.length) {
         lista.replaceWith(el("p", { attrs: { class: "c-perfil-vazio" }, texto: T.semNovidades }));
         return;
       }
-      for (const n of itens.slice(0, NOVIDADES_NO_SINO)) {
-        const link = el("a", { attrs: { class: "c-novidade" } }, [
+      // novidades do site e (01/12) avisos de comentário, do mais recente para o mais antigo
+      for (const n of entradas.slice(0, NOVIDADES_NO_SINO)) {
+        const link = el("a", { attrs: { class: n.tipo === "novidade" ? "c-novidade" : "c-novidade c-novidade-aviso" } }, [
           el("span", { attrs: { class: "c-novidade-titulo" }, texto: n.titulo }),
-          ...(naoVistas.has(n.id) ? [el("span", { attrs: { class: "c-novidade-nova" }, texto: T.nova })] : []),
-          ...(n.resumo ? [el("span", { attrs: { class: "c-novidade-resumo" }, texto: n.resumo })] : []),
+          ...(n.nova ? [el("span", { attrs: { class: "c-novidade-nova" }, texto: T.nova })] : []),
+          ...(n.texto ? [el("span", { attrs: { class: "c-novidade-resumo" }, texto: n.texto })] : []),
         ]);
         const href = linkSeguro(n.url);
-        if (href && link instanceof HTMLAnchorElement) link.href = href; // só /pt/… ou /en/… (lerNovidades já conferiu; linkSeguro de novo)
+        if (href && link instanceof HTMLAnchorElement) link.href = href; // só /pt/… ou /en/… (lerNovidades/lerPaginas já conferiram; linkSeguro de novo)
         lista.appendChild(el("li", {}, [link]));
       }
       // abriu o sino: tudo conta como visto (a bolinha some aqui e no botão da conta do cabeçalho)
-      if (naoVistas.size) await marcarVistas(o.sb);
+      if (naoVistas) await marcarVistas(o.sb);
     } catch {
       if (lista.isConnected) lista.replaceWith(el("p", { attrs: { class: "c-perfil-vazio" }, texto: T.semNovidades }));
     }

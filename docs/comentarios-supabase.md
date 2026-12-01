@@ -233,6 +233,22 @@ Três tabelas novas: `site_updates` (o que já saiu no site e a hora em que apar
 
 **Como foi provado:** `python3 tools/banco_local.py` (casos "novidades:" e "notificações:"); no site, `tests/novidades.test.ts`, `tests/comentarios-dom.test.ts` (a tela do sino) e `tests/conta-dom.test.ts` (a bolinha); no navegador, `python3 tools/novidades_playwright.py`.
 
+### Migração de 01/12/2026: avisos de comentário
+
+Arquivo: `supabase/migrations/20261201000000_avisos_de_comentarios.sql`. Depende da migração de 28/11.
+
+O que muda para quem visita (só no site novo, só com conta): o sino da janela da conta passa a mostrar também **avisos de comentário**, misturados com as novidades, do mais recente para o mais antigo:
+- **"Fulano respondeu seu comentário em <página>"**, quando alguém responde a um comentário seu;
+- só para você (a conta de administrador): **"Fulano comentou em <página>"**, a cada comentário novo no site inteiro (menos os seus).
+
+Cada aviso mostra o começo do comentário e leva direto à caixa de comentários daquela página. A bolinha vermelha acende para eles como para as notícias. Com as notificações ligadas no aparelho, cada aviso também vira notificação do navegador (precisa do segredo `VAPID_PRIVATE_KEY`, o mesmo das novidades). Comentário apagado = o aviso some do sino.
+
+Duas tabelas novas: `notifications` (os avisos; cada pessoa só lê os seus) e `comment_notified` (os comentários que já foram avisados, para nada sair repetido). Ninguém escreve nelas pelo site: só a função `avisar-comentario` (seção 7b).
+
+**Como aplicar (~2 minutos):** SQL Editor → New query → cole **tudo** de `supabase/migrations/20261201000000_avisos_de_comentarios.sql` → **Run** → "Success. No rows returned". Pode rodar de novo sem estragar nada. Enquanto ela não for rodada, o sino continua só com as notícias, sem erro.
+
+**Como foi provado:** `python3 tools/banco_local.py` (casos "avisos:"); `tests/novidades.test.ts` (as regras dos avisos), `tests/comentarios-dom.test.ts` (o aviso no sino, nome e comentário só como texto; a caixa chama a função depois de salvar); a função, num ensaio com login, banco e envio falsos (Deno).
+
 ## 7. A função das notificações (28/11/2026)
 
 Quem manda as notificações é uma **Edge Function** do Supabase chamada `avisar-novidades` (o código está em `supabase/functions/avisar-novidades/`). Depois de cada publicação, o GitHub Actions espera o site novo entrar no ar e chama a função (passo **Avisar as novidades** do deploy, `tools/avisar_novidades.mjs`). A função lê as notícias que estão no ar (`/pt/novidades.json` e `/en/novidades.json`), anota as novas e manda uma notificação para cada aparelho ligado, no idioma em que a pessoa ligou (se a notícia só existe no outro idioma, vai a do outro). Só notícias dos últimos 7 dias viram notificação; chamar a função de novo não repete nada. Na **primeira vez** que ela roda, só anota o que já está no site, sem mandar nada.
@@ -250,6 +266,18 @@ Ela precisa de uma **chave privada** (o par da chave pública que está no códi
 Antes desses passos o site funciona normalmente: o passo "Avisar as novidades" só mostra um aviso amarelo e o deploy continua verde.
 
 **Trocar a chave** (se ela vazar): gere um par novo, troque a pública em `regrasDasNovidades.ts` (e na cópia `supabase/functions/avisar-novidades/regras.ts`) e a privada no segredo. Todo mundo que tinha ligado as notificações precisa ligar de novo.
+
+### 7b. A função dos avisos de comentário (01/12/2026)
+
+`avisar-comentario` (código em `supabase/functions/avisar-comentario/`) é chamada pelo navegador de quem **acabou de comentar**, logo depois que o comentário foi salvo. Quem chama só diz a página; a função confere sozinha quem é a pessoa (pelo login dela), procura os comentários **dela** naquela página feitos nos últimos 3 minutos e ainda não avisados, e avisa: o dono do comentário respondido e você (administrador), nunca a própria pessoa. Cada comentário é avisado uma vez só. O título da página vem do `/<idioma>/paginas.json` do site no ar.
+
+**Como publicar (uma vez, ~5 minutos):**
+1. Rode a migração de 01/12 (acima).
+2. Edge Functions → **Deploy a new function** → **Via Editor**. Nome: `avisar-comentario`. Apague o exemplo, cole o `index.ts` e acrescente o `regras.ts` (os dois de `supabase/functions/avisar-comentario/`). **Deploy**.
+3. Na função → **Details** (ou Settings): **desligue** o "Verify JWT with legacy secret" / "Enforce JWT verification". É de propósito: a função confere o login sozinha (com qualquer tipo de chave do projeto) e responde 401 a quem não está logado.
+4. O segredo `VAPID_PRIVATE_KEY` é o mesmo da seção 7 (os segredos valem para todas as funções). Sem ele, os avisos aparecem no sino, só não viram notificação do navegador.
+
+Enquanto a função não existir, comentar continua funcionando normalmente: o aviso só não sai.
 
 **Privacidade:** quem liga as notificações recebe os avisos pelo serviço do próprio navegador (Google no Chrome/Edge/Opera, Mozilla no Firefox, Apple no Safari); o site guarda só o endereço que o navegador dá e as duas chaves dele, ligados à conta. **Vale uma linha na Política de Privacidade**; o texto é seu, eu não mexi.
 

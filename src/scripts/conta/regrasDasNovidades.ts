@@ -136,3 +136,132 @@ export function novaDemaisParaAvisar(data: string, agora: number): boolean {
 export function horaDeAntes(data: string): string {
   return DATA.test(data) ? `${data}T12:00:00-03:00` : "2020-01-01T12:00:00-03:00";
 }
+
+// ───────────── os avisos de comentário (01/12/2026, pedido do autor) ─────────────
+// Quando alguém responde um comentário, o dono dele recebe um aviso; o administrador recebe um aviso de TODO comentário novo (menos os
+// dele). Cada aviso é uma linha de public.notifications (só o dono lê), escrita pela função do Supabase avisar-comentario, que também
+// manda a notificação do navegador. O título e o endereço da página saem de /<idioma>/paginas.json (src/pages/[lang]/paginas.json.ts).
+
+/** Uma página com comentários, em /<idioma>/paginas.json (a chave é o ID da conversa). */
+export interface PaginaComComentarios {
+  titulo: string;
+  url: string;
+}
+
+const ID_DA_CONVERSA = /^(works\/[a-z0-9]+(-[a-z0-9]+)*\/[a-z0-9]+(-[a-z0-9]+)*|news\/[a-z0-9]+(-[a-z0-9]+)*|blog\/[a-z0-9]+(-[a-z0-9]+)*)$/;
+const URL_DE_PAGINA = /^\/(pt|en)\/[a-z0-9]+(-[a-z0-9]+)*(\/[a-z0-9]+(-[a-z0-9]+)*){0,3}\/$/;
+
+/** O ID de conversa tem a forma certa? (works/<obra>/<capítulo>, news/<pasta>, blog/<pasta>) */
+export function idDeConversaValido(id: unknown): id is string {
+  return typeof id === "string" && id.length <= 200 && ID_DA_CONVERSA.test(id);
+}
+
+/** Lê o paginas.json com desconfiança. */
+export function lerPaginas(json: unknown): Map<string, PaginaComComentarios> {
+  const saida = new Map<string, PaginaComComentarios>();
+  if (!json || typeof json !== "object" || Array.isArray(json)) return saida;
+  for (const [id, valor] of Object.entries(json as Record<string, unknown>)) {
+    const v = (valor && typeof valor === "object" ? valor : {}) as Record<string, unknown>;
+    const titulo = texto(v["titulo"], 200);
+    const url = typeof v["url"] === "string" ? v["url"] : "";
+    if (idDeConversaValido(id) && titulo && URL_DE_PAGINA.test(url)) saida.set(id, { titulo, url });
+  }
+  return saida;
+}
+
+/** O endereço que o aviso abre: a página, com #comentarios (a caixa rola até os comentários). */
+export function enderecoDoAviso(lang: string, idDaConversa: string, paginas: ReadonlyMap<string, PaginaComComentarios>): string {
+  const p = paginas.get(idDaConversa);
+  return `${p ? p.url : `/${lang}/${idDaConversa}/`}#comentarios`;
+}
+
+/**
+ * O comentário em texto simples, curto, para o aviso: sem as marcas de formatação (**, *, __, ~~, > ), spoiler escondido, GIF e
+ * imagem viram uma palavra. Nunca HTML: quem mostra usa sempre texto.
+ */
+export function resumoDoComentario(corpo: string, lang: string, limite = 140): string {
+  const pt = lang === "pt";
+  const linhas = String(corpo ?? "")
+    .split("\n")
+    .map((l) => {
+      const t = l.trim();
+      if (/^\{gif:[^}]*\}$/.test(t)) return pt ? "[GIF]" : "[GIF]";
+      if (/^\{img:[^}]*\}$/.test(t)) return pt ? "[imagem]" : "[image]";
+      return t.replace(/^>\s?/, "");
+    });
+  let s = linhas
+    .join(" ")
+    .replace(/\|\|[^|]*\|\|/g, "[spoiler]")
+    .replace(/\*\*|__|~~/g, "")
+    .replace(/(^|[^*])\*(?!\*)/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (s.length > limite) s = s.slice(0, limite - 1).trimEnd() + "…";
+  return s;
+}
+
+export type TipoDeAviso = "reply" | "comment";
+
+export const TEXTOS_DOS_AVISOS = {
+  pt: { reply: "{nome} respondeu seu comentário", comment: "{nome} comentou", em: "em {pagina}", alguem: "Alguém" },
+  en: { reply: "{nome} replied to your comment", comment: "{nome} commented", em: "on {pagina}", alguem: "Someone" },
+} as const;
+
+/** A linha de título e a de texto de um aviso de comentário (iguais no sino e na notificação do navegador). */
+export function textoDoAviso(tipo: TipoDeAviso, lang: string, nome: string, pagina: string, resumo: string): { titulo: string; corpo: string } {
+  const T = lang === "pt" ? TEXTOS_DOS_AVISOS.pt : TEXTOS_DOS_AVISOS.en;
+  const quem = texto(nome, 30) || T.alguem;
+  const onde = pagina ? T.em.replace("{pagina}", pagina) : "";
+  return { titulo: `${T[tipo].replace("{nome}", quem)}${onde ? ` ${onde}` : ""}`, corpo: resumo };
+}
+
+/** Uma linha do sino: uma novidade do site ou um aviso de comentário. */
+export interface EntradaDoSino {
+  /** news/<pasta> (novidade) ou c/<id do comentário> (aviso). */
+  chave: string;
+  tipo: "novidade" | TipoDeAviso;
+  titulo: string;
+  texto: string;
+  url: string;
+  /** Quando apareceu (ms): a hora anotada pela função; para a novidade que ela ainda não anotou, meio-dia do dia da notícia. */
+  quando: number;
+  nova: boolean;
+}
+
+/** Um aviso já resolvido (com o nome de quem comentou, o título da página e o resumo do comentário). */
+export interface AvisoResolvido {
+  comentario: number;
+  tipo: TipoDeAviso;
+  titulo: string;
+  texto: string;
+  url: string;
+  criadoEm: string;
+}
+
+/** As linhas do sino: novidades e avisos juntos, do mais recente para o mais antigo, no máximo `limite`. */
+export function entradasDoSino(
+  novidades: readonly Novidade[],
+  anotadas: ReadonlyMap<string, string>,
+  avisos: readonly AvisoResolvido[],
+  vistoEm: string | null,
+  limite: number = NOVIDADES_NO_SINO,
+): EntradaDoSino[] {
+  const naoVistas = idsNaoVistos(novidades, anotadas, vistoEm);
+  const limiteVisto = vistoEm ? Date.parse(vistoEm) : NaN;
+  const saida: EntradaDoSino[] = [];
+  for (const n of novidades) {
+    const quando = Date.parse(anotadas.get(n.id) ?? horaDeAntes(n.data));
+    saida.push({ chave: n.id, tipo: "novidade", titulo: n.titulo, texto: n.resumo, url: n.url, quando: Number.isNaN(quando) ? 0 : quando, nova: naoVistas.has(n.id) });
+  }
+  for (const a of avisos) {
+    const quando = Date.parse(a.criadoEm);
+    if (Number.isNaN(quando)) continue;
+    saida.push({ chave: `c/${a.comentario}`, tipo: a.tipo, titulo: a.titulo, texto: a.texto, url: a.url, quando, nova: !Number.isNaN(limiteVisto) && quando > limiteVisto });
+  }
+  // mais recente primeiro; empate = a ordem de chegada (novidades na ordem do arquivo)
+  return saida
+    .map((e, i) => ({ e, i }))
+    .sort((x, y) => y.e.quando - x.e.quando || x.i - y.i)
+    .map(({ e }) => e)
+    .slice(0, limite);
+}

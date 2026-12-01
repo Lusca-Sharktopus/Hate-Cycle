@@ -8,6 +8,8 @@ servido faz o papel da "notícia nova" (anotada pela função depois da última 
   B. "Receber notificações": o navegador pede a permissão (dada pelo teste), o /sw.js registra; a inscrição no serviço do navegador
      não sai daqui (sem rede), e a tela mostra o erro sem quebrar nada;
   C. conta sem nada novo: sem bolinha.
+  D. (01/12) aviso de comentário: "Fulano respondeu seu comentário em <página>" acende a bolinha, aparece no sino com "Nova" e o
+     começo do comentário; o clique leva à página com #comentarios e a caixa de comentários fica na tela.
 
 Uso (servidor sempre sob timeout; nunca pkill):
   pnpm build
@@ -32,7 +34,7 @@ def b64(d): return base64.urlsafe_b64encode(json.dumps(d).encode()).decode().rst
 def iso(seg): return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(seconds=seg)).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
 
 class Falso:
-    def __init__(self): self.contas = {}; self.log = []; self.visto = "2026-11-20T00:00:00+00:00"; self.anotadas = []
+    def __init__(self): self.contas = {}; self.log = []; self.visto = "2026-11-20T00:00:00+00:00"; self.anotadas = []; self.avisos = []; self.comentarios = []
     def conta(self, uid, email, nome, criada, confirmada, login):
         self.contas[uid] = {"id": uid, "aud": "authenticated", "role": "authenticated", "email": email, "email_confirmed_at": confirmada, "confirmed_at": confirmada,
                             "last_sign_in_at": login, "created_at": criada, "updated_at": login, "phone": "", "app_metadata": {"provider": "email", "providers": ["email"]},
@@ -70,6 +72,13 @@ class Falso:
         elif u.path == "/rest/v1/rpc/has_push_subscription": d = False
         elif u.path == "/rest/v1/site_updates": d = self.anotadas
         elif u.path == "/rest/v1/favorites": d = []
+        elif u.path == "/rest/v1/notifications": d = self.avisos
+        elif u.path == "/rest/v1/comments":
+            ids = (q.get("id") or [""])[0]; pagina = (q.get("page_id") or [""])[0].removeprefix("eq.")
+            if ids.startswith("in."): d = [c for c in self.comentarios if str(c["id"]) in ids[4:-1].split(",")]
+            else: d = [{**c, "profiles": {"display_name": self.contas[c["user_id"]]["_nome"], "is_admin": False, "avatar_path": None}} for c in self.comentarios if c["page_id"] == pagina]
+        elif u.path == "/rest/v1/profiles" and (q.get("id") or [""])[0].startswith("in."):
+            d = [{"id": c["id"], "display_name": c["_nome"]} for c in self.contas.values() if c["id"] in q["id"][0][4:-1].split(",")]
         elif u.path == "/rest/v1/profiles":
             uid = (q.get("id") or ["eq."])[0].removeprefix("eq."); c = self.contas.get(uid)
             d = {"display_name": c["_nome"], "is_admin": False, "avatar_path": None} if c else None
@@ -155,6 +164,37 @@ with sync_playwright() as p:
     pg.wait_for_selector("button.hc-conta .c-foto", timeout=8000); pg.wait_for_timeout(1500)
     exige(pg.locator("button.hc-conta .hc-conta-ponto").count() == 0, "sem bolinha")
     ctx.close()
+    print("D. aviso de comentário (01/12)")
+    UID2 = "22222222-2222-4222-8222-222222222222"
+    f = Falso(); f.conta(UID, "a@teste.test", "Fulana", "2026-11-01T12:00:00Z", "2026-11-01T12:00:00Z", "2026-11-01T12:00:00Z")
+    f.conta(UID2, "b@teste.test", "Beltrano <b>", "2026-11-01T12:00:00Z", "2026-11-01T12:00:00Z", "2026-11-01T12:00:00Z")
+    f.anotadas = [{"item_id": n["id"], "first_seen_at": "2026-11-01T10:00:00+00:00"} for n in novidades]
+    paginas = json.loads(urllib.request.urlopen(f"http://localhost:{PORTA}/pt/paginas.json").read())
+    alvo = "works/firestriker/01"
+    f.comentarios = [
+        {"id": 7, "page_id": alvo, "user_id": UID, "parent_id": None, "body": "Que capítulo!", "created_at": "2026-11-30T09:00:00+00:00", "edited_at": None, "deleted_at": None},
+        {"id": 8, "page_id": alvo, "user_id": UID2, "parent_id": 7, "body": "Também achei. <img src=x onerror=alert(1)> O final da luta com o dragão foi incrível, " * 3, "created_at": "2026-11-30T10:00:00+00:00", "edited_at": None, "deleted_at": None},
+    ]
+    f.avisos = [{"kind": "reply", "comment_id": 8, "page_id": alvo, "created_at": "2026-11-30T10:00:01+00:00"}]
+    for largura in (1100, 390):
+        f.visto = "2026-11-20T00:00:00+00:00"
+        ctx, pg, erros = pagina(b, f, "/pt/" + f.hash(UID), largura)
+        pg.wait_for_selector("button.hc-conta .hc-conta-ponto", timeout=8000)
+        exige(True, f"bolinha no cabeçalho pelo aviso ({largura}px)")
+        pg.click("button.hc-conta"); pg.wait_for_selector(".c-perfil-sino .c-ponto", timeout=8000); pg.click(".c-perfil-sino")
+        pg.wait_for_selector(".c-novidades-lista a.c-novidade-aviso", timeout=8000); pg.wait_for_timeout(500)
+        aviso = pg.locator("a.c-novidade-aviso").first
+        titulo = aviso.locator(".c-novidade-titulo").inner_text()
+        exige(titulo.startswith(f"Beltrano <b> respondeu seu comentário em {paginas[alvo]['titulo']}"), f"título do aviso ({titulo!r})")
+        exige(aviso.locator(".c-novidade-nova").count() == 1, "o aviso marcado como Nova")
+        exige(aviso.get_attribute("href") == paginas[alvo]["url"] + "#comentarios", f"link para os comentários ({aviso.get_attribute('href')})")
+        foto(pg, f"D-sino-{largura}.png")
+        aviso.click(); pg.wait_for_url("**#comentarios", timeout=8000); pg.wait_for_selector(".hc-comments .c-body", timeout=8000); pg.wait_for_timeout(1200)
+        topo = pg.evaluate("document.querySelector('.hc-comments').getBoundingClientRect().top")
+        exige(-5 <= topo <= pg.viewport_size["height"] * 0.5, f"a caixa de comentários na tela depois do clique (top={topo:.0f})")
+        foto(pg, f"D-pagina-{largura}.png")
+        exige(erros == [], f"sem erro de JavaScript {erros}")
+        ctx.close()
     b.close()
 print("FALHAS:", len(falhas))
 sys.exit(1 if falhas else 0)

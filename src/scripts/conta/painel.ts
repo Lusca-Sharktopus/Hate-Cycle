@@ -96,7 +96,7 @@ export function ligarPainel(botao: HTMLButtonElement, cfg: ConfiguracaoDosComent
     contaDaBolinha = eu;
     try {
       const { naoVistas } = await carregarNovidades(sb, cfg.lang);
-      if (quem && quem.id === eu) mostrarPonto(naoVistas.size > 0);
+      if (quem && quem.id === eu) mostrarPonto(naoVistas > 0);
     } catch {
       /* sem as novidades (ou sem a migração): sem bolinha */
     }

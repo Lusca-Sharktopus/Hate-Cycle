@@ -55,6 +55,10 @@ let NOVIDADES_JSON: unknown = null;
 let ANOTADAS: { item_id: string; first_seen_at: string }[] = [];
 let VISTO_EM = "2026-11-20T00:00:00+00:00";
 const RPCS_DO_SINO: string[] = [];
+/** 01/12: os avisos de comentário da pessoa (tabela notifications), o paginas.json e as chamadas à função avisar-comentario. */
+let AVISOS: { kind: string; comment_id: number; page_id: string; created_at: string }[] = [];
+let PAGINAS_JSON: unknown = {};
+const INVOCACOES: { nome: string; corpo: unknown }[] = [];
 /** 10/11: o que a caixa gravou (insert/update), na ordem. */
 const GRAVACOES: { tabela: string; acao: string; v: unknown }[] = [];
 
@@ -67,6 +71,7 @@ function clienteFalso(sessao: { user: { id: string; email: string } } | null, li
       eq: (k: string, v: unknown) => ((filtros[k] = v), b),
       in: (k: string, v: unknown) => ((filtros[k] = v), b),
       order: () => b,
+      limit: () => b,
       single: () => ((unico = true), b),
       insert: (v: unknown) => (GRAVACOES.push({ tabela, acao: "insert", v }), b),
       update: (v: unknown) => (GRAVACOES.push({ tabela, acao: "update", v }), b),
@@ -76,6 +81,8 @@ function clienteFalso(sessao: { user: { id: string; email: string } } | null, li
         if (tabela === "comments") data = linhas.map((l) => ({ ...l, profiles: (l.user_id && PERFIS[l.user_id]) || null }));
         if (tabela === "profiles" && unico) data = PERFIS[String(filtros["id"])] ?? null;
         if (tabela === "favorites") data = FAVORITOS.map((work_id) => ({ work_id, created_at: "2026-11-01T00:00:00+00:00" }));
+        if (tabela === "notifications") data = AVISOS;
+        if (tabela === "profiles" && !unico) data = Object.entries(PERFIS).map(([id, p]) => ({ id, display_name: p.display_name }));
         if (tabela === "site_updates") data = ANOTADAS.filter((a) => (filtros["item_id"] as string[] | undefined)?.includes(a.item_id) ?? true);
         return Promise.resolve({ data, error: null }).then(ok, falha);
       },
@@ -103,7 +110,8 @@ function clienteFalso(sessao: { user: { id: string; email: string } } | null, li
       list: (pasta: string) => (BALDE.push({ acao: "list", balde, pasta }), Promise.resolve({ data: ARQUIVOS_NO_BALDE.map((name) => ({ name })), error: null })),
     }),
   };
-  return { from: consulta, auth, rpc, storage } as unknown as SupabaseClient;
+  const functions = { invoke: (nome: string, o: { body?: unknown }) => (INVOCACOES.push({ nome, corpo: o?.body ?? null }), Promise.resolve({ data: null, error: null })) };
+  return { from: consulta, auth, rpc, storage, functions } as unknown as SupabaseClient;
 }
 
 const CFG_BRUTA = { url: "https://supabase-falso.test", key: "__CHAVE_FALSA__", lang: "pt", ui: { c_reply: "Responder", c_edit: "Editar", c_delete: "Apagar", c_write: "Escreva", c_hello: "Conectado como" } };
@@ -175,6 +183,9 @@ afterEach(() => {
   BALDE.length = 0;
   ARQUIVOS_NO_BALDE = [];
   GRAVACOES.length = 0;
+  AVISOS = [];
+  PAGINAS_JSON = {};
+  INVOCACOES.length = 0;
   document.body.replaceChildren();
   delete (globalThis as { hcXss?: unknown }).hcXss;
 });
@@ -299,7 +310,7 @@ describe("a janela da conta (03/11; redesenhada em 09/11): foto, nome, favoritos
     RPCS_DO_SINO.length = 0;
     globalThis.fetch = ((url: string) => {
       PEDIDOS.push(String(url));
-      const corpo = String(url).includes("novidades.json") ? (NOVIDADES_JSON ?? { versao: "", itens: [] }) : INDICE;
+      const corpo = String(url).includes("novidades.json") ? (NOVIDADES_JSON ?? { versao: "", itens: [] }) : String(url).includes("paginas.json") ? PAGINAS_JSON : INDICE;
       return Promise.resolve(new Response(JSON.stringify(corpo), { headers: { "Content-Type": "application/json" } }));
     }) as typeof fetch;
   });
@@ -394,8 +405,9 @@ describe("a janela da conta (03/11; redesenhada em 09/11): foto, nome, favoritos
     await esperar();
     const itens = [...j.querySelectorAll<HTMLAnchorElement>(".c-novidades-lista a.c-novidade")];
     // o item com link de fora foi descartado (lerNovidades); a ordem é a do arquivo
-    expect(itens.map((a) => a.querySelector(".c-novidade-titulo")?.textContent)).toEqual(["Nova <img src=x onerror=hcXss()>", "Velha", "Ainda não anotada"]);
-    expect(itens.map((a) => a.getAttribute("href"))).toEqual(["/pt/news/2026-11-28-nova/", "/pt/news/2026-11-10-velha/", "/pt/news/2026-11-27-nao-anotada/"]);
+    // mais recente primeiro (a não anotada conta pelo meio-dia do dia dela)
+    expect(itens.map((a) => a.querySelector(".c-novidade-titulo")?.textContent)).toEqual(["Nova <img src=x onerror=hcXss()>", "Ainda não anotada", "Velha"]);
+    expect(itens.map((a) => a.getAttribute("href"))).toEqual(["/pt/news/2026-11-28-nova/", "/pt/news/2026-11-27-nao-anotada/", "/pt/news/2026-11-10-velha/"]);
     // "Nova" só na que a função anotou depois da última visita ao sino (a não anotada ainda não conta)
     expect(itens.map((a) => Boolean(a.querySelector(".c-novidade-nova")))).toEqual([true, false, false]);
     expect(itens[0]?.querySelector(".c-novidade-resumo")?.textContent).toBe("O resumo <b>dela</b>");
@@ -408,6 +420,30 @@ describe("a janela da conta (03/11; redesenhada em 09/11): foto, nome, favoritos
     expect(j.querySelector(".c-perfil-topo")).not.toBeNull();
     expect(document.activeElement?.classList.contains("c-perfil-sino")).toBe(true);
     document.removeEventListener("hc-novidades-vistas", ouvir);
+  });
+
+  test("avisos de comentário no sino (01/12): quem respondeu (nome só como texto), a página, o resumo e o link para os comentários", async () => {
+    AVISOS = [
+      { kind: "reply", comment_id: 2, page_id: "works/firestriker/01", created_at: "2026-11-30T10:00:00+00:00" },
+      { kind: "comment", comment_id: 1, page_id: "news/teste", created_at: "2026-11-10T10:00:00+00:00" },
+      { kind: "reply", comment_id: 99, page_id: "news/teste", created_at: "2026-11-29T10:00:00+00:00" }, // comentário que não existe mais: some
+      { kind: "outro", comment_id: 3, page_id: "news/teste", created_at: "2026-11-29T10:00:00+00:00" }, // tipo torto: some
+    ];
+    PAGINAS_JSON = { "works/firestriker/01": { titulo: "Pederneira", url: "/pt/works/firestriker/01/" } };
+    const j = await abrir();
+    await esperar();
+    expect(j.querySelector(".c-perfil-sino .c-ponto")).not.toBeNull();
+    j.querySelector<HTMLButtonElement>(".c-perfil-sino")?.click();
+    await esperar();
+    const itens = [...j.querySelectorAll<HTMLAnchorElement>(".c-novidades-lista a.c-novidade-aviso")];
+    expect(itens.map((a) => a.querySelector(".c-novidade-titulo")?.textContent)).toEqual(["Admin respondeu seu comentário em Pederneira", `${NOME_ATAQUE.slice(0, 30)} comentou`]);
+    // (o nome entra cortado em 30 caracteres, o máximo do banco; a página sem título no paginas.json fica sem o "em …")
+    expect(itens.map((a) => a.getAttribute("href"))).toEqual(["/pt/works/firestriker/01/#comentarios", "/pt/news/teste/#comentarios"]);
+    expect(itens.map((a) => Boolean(a.querySelector(".c-novidade-nova")))).toEqual([true, false]);
+    expect(itens[0]?.querySelector(".c-novidade-resumo")?.textContent).toBe(RESPOSTA_ATAQUE.replace(/\s+/g, " "));
+    expect(globalThis.hcXss).toBeUndefined();
+    conferirSoElementosDoCodigo();
+    expect(RPCS_DO_SINO).toContain("mark_notifications_seen");
   });
 
   test("tudo já visto: nada de 'Nova' e o banco não é chamado para marcar de novo", async () => {
@@ -637,6 +673,8 @@ describe("comentários formatados (10/11): marcas viram elementos do código; HT
     document.querySelector<HTMLFormElement>(".c-bar")?.requestSubmit();
     await esperar();
     expect(GRAVACOES).toEqual([{ tabela: "comments", acao: "insert", v: { page_id: "news/teste", body: "olá mundo😀✝" } }]);
+    // 01/12: depois de salvar, a caixa pede à função para avisar (quem foi respondido; o administrador), só com a página
+    expect(INVOCACOES).toEqual([{ nome: "avisar-comentario", corpo: { page_id: "news/teste" } }]);
   });
 
   test("com a chave do KLIPY: botão GIF; a busca só aceita GIFs do KLIPY; o escolhido vai para a bandeja e para o fim do comentário", async () => {

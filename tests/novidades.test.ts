@@ -7,6 +7,12 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import {
   bytesDaChave,
+  enderecoDoAviso,
+  entradasDoSino,
+  idDeConversaValido,
+  lerPaginas,
+  resumoDoComentario,
+  textoDoAviso,
   CHAVE_PUBLICA_DAS_NOTIFICACOES,
   chavesDaInscricaoValidas,
   enderecoDeNotificacaoPermitido,
@@ -25,8 +31,23 @@ const DIST = join(RAIZ, process.env["HC_DIST"] ?? "dist");
 const item = (id: string, extra: Partial<Novidade> = {}): Novidade => ({ id, titulo: id, url: `/pt/${id}/`, data: "2026-11-28", resumo: "", ...extra });
 
 describe("a função do Supabase usa as MESMAS regras", () => {
-  test("supabase/functions/avisar-novidades/regras.ts é cópia byte a byte de src/scripts/conta/regrasDasNovidades.ts", () => {
-    expect(readFileSync(join(RAIZ, "supabase/functions/avisar-novidades/regras.ts"), "utf8")).toBe(readFileSync(join(RAIZ, "src/scripts/conta/regrasDasNovidades.ts"), "utf8"));
+  test("o regras.ts das duas funções é cópia byte a byte de src/scripts/conta/regrasDasNovidades.ts", () => {
+    const original = readFileSync(join(RAIZ, "src/scripts/conta/regrasDasNovidades.ts"), "utf8");
+    for (const f of ["avisar-novidades", "avisar-comentario"]) expect(readFileSync(join(RAIZ, `supabase/functions/${f}/regras.ts`), "utf8"), f).toBe(original);
+  });
+  test("a função dos avisos de comentário confere o login, a página e o dono, e avisa cada comentário uma vez", () => {
+    const f = readFileSync(join(RAIZ, "supabase/functions/avisar-comentario/index.ts"), "utf8");
+    expect(f).toMatch(/import webpush from "npm:web-push@\d+\.\d+\.\d+";/);
+    expect(f).toMatch(/import \{ createClient \} from "npm:@supabase\/supabase-js@\d+\.\d+\.\d+";/);
+    expect(f).toMatch(/await sb\.auth\.getUser\(token\)/);
+    expect(f).toMatch(/if \(!eu\) return resposta\(\{ erro: "login" \}, 401\);/);
+    expect(f).toMatch(/idDeConversaValido\(corpo\.page_id\)/);
+    expect(f).toMatch(/\.eq\("user_id", eu\)/);
+    expect(f).toMatch(/from\("comment_notified"\)\.upsert\(candidatos\.map\(\(c\) => \(\{ comment_id: c\.id \}\)\), \{ onConflict: "comment_id", ignoreDuplicates: true \}\)\.select\("comment_id"\)/);
+    // do corpo do pedido só sai a página
+    expect([...f.matchAll(/corpo\.(\w+)/g)].map((m) => m[1])).toEqual(["page_id", "page_id"]);
+    expect(f).toMatch(/enderecoDeNotificacaoPermitido\(s\.endpoint\)/);
+    expect(f).toMatch(/"Access-Control-Allow-Origin": "https:\/\/hatecycle\.com"/);
   });
   test("a função só lê o site no ar e manda notificação com as regras (sem ler o que vem no pedido além da versão)", () => {
     const f = readFileSync(join(RAIZ, "supabase/functions/avisar-novidades/index.ts"), "utf8");
@@ -138,6 +159,61 @@ describe("as notificações do navegador", () => {
   });
 });
 
+describe("os avisos de comentário (01/12)", () => {
+  test("ID de conversa: works/<obra>/<capítulo>, news/<pasta>, blog/<pasta>", () => {
+    for (const ok of ["works/firestriker/01", "works/light-and-blood/02", "news/2026-11-26-otto-rent-free", "blog/primeiro-post"]) expect(idDeConversaValido(ok), ok).toBe(true);
+    for (const nao of ["works/x", "news/../x", "outra/coisa", "news/A", "", 42]) expect(idDeConversaValido(nao), String(nao)).toBe(false);
+  });
+  test("lerPaginas: só ID e endereço do site no formato; o endereço do aviso leva aos comentários", () => {
+    const p = lerPaginas({
+      "works/firestriker/01": { titulo: "Pederneira", url: "/pt/works/firestriker/01/" },
+      "news/a": { titulo: "Notícia", url: "/pt/news/a/" },
+      "news/fora": { titulo: "Fora", url: "https://exemplo.com/" },
+      "../x": { titulo: "x", url: "/pt/x/" },
+      "news/sem-titulo": { titulo: "", url: "/pt/news/sem-titulo/" },
+    });
+    expect([...p.keys()]).toEqual(["works/firestriker/01", "news/a"]);
+    expect(enderecoDoAviso("pt", "works/firestriker/01", p)).toBe("/pt/works/firestriker/01/#comentarios");
+    expect(enderecoDoAviso("en", "news/b", p)).toBe("/en/news/b/#comentarios");
+    expect(lerPaginas(null).size).toBe(0);
+    expect(lerPaginas([1, 2]).size).toBe(0);
+  });
+  test("resumoDoComentario: texto simples, sem marcas, spoiler escondido, GIF/imagem viram palavra, cortado", () => {
+    expect(resumoDoComentario("**Que** *capítulo*! __uau__ ~~não~~", "pt")).toBe("Que capítulo! uau não");
+    expect(resumoDoComentario("> citação\nresposta", "pt")).toBe("citação resposta");
+    expect(resumoDoComentario("O vilão é ||o Harry||!", "pt")).toBe("O vilão é [spoiler]!");
+    expect(resumoDoComentario("{gif:https://static.klipy.com/x.gif}", "pt")).toBe("[GIF]");
+    expect(resumoDoComentario("olha\n{img:abc/def.webp}", "en")).toBe("olha [image]");
+    expect(resumoDoComentario("<b>oi</b>", "pt")).toBe("<b>oi</b>"); // nunca vira HTML: quem mostra usa texto
+    const longo = resumoDoComentario("a".repeat(300), "pt");
+    expect(longo).toHaveLength(140);
+    expect(longo.endsWith("…")).toBe(true);
+  });
+  test("textoDoAviso: resposta, comentário (admin), sem nome e sem página", () => {
+    expect(textoDoAviso("reply", "pt", "Bia", "Pederneira", "oi")).toEqual({ titulo: "Bia respondeu seu comentário em Pederneira", corpo: "oi" });
+    expect(textoDoAviso("comment", "en", "Bia", "Pederneira", "hi")).toEqual({ titulo: "Bia commented on Pederneira", corpo: "hi" });
+    expect(textoDoAviso("reply", "pt", "", "", "")).toEqual({ titulo: "Alguém respondeu seu comentário", corpo: "" });
+  });
+  test("entradasDoSino: novidades e avisos juntos, mais recente primeiro, com 'nova' para o que veio depois da última visita", () => {
+    const novidades = [item("news/a", { data: "2026-11-28" }), item("news/b", { data: "2026-11-01" })];
+    const anotadas = new Map([["news/a", "2026-11-28T10:00:00Z"]]);
+    const avisos = [
+      { comentario: 7, tipo: "reply" as const, titulo: "Bia respondeu", texto: "oi", url: "/pt/works/x/01/#comentarios", criadoEm: "2026-11-30T10:00:00Z" },
+      { comentario: 8, tipo: "comment" as const, titulo: "Gil comentou", texto: "", url: "/pt/news/a/#comentarios", criadoEm: "2026-11-20T10:00:00Z" },
+      { comentario: 9, tipo: "comment" as const, titulo: "data torta", texto: "", url: "/pt/news/a/#comentarios", criadoEm: "ontem" },
+    ];
+    const e = entradasDoSino(novidades, anotadas, avisos, "2026-11-25T00:00:00Z");
+    expect(e.map((x) => [x.chave, x.tipo, x.nova])).toEqual([
+      ["c/7", "reply", true],
+      ["news/a", "novidade", true],
+      ["c/8", "comment", false],
+      ["news/b", "novidade", false],
+    ]);
+    expect(entradasDoSino(novidades, anotadas, avisos, "2026-11-25T00:00:00Z", 2)).toHaveLength(2);
+    expect(entradasDoSino(novidades, anotadas, avisos, null).some((x) => x.nova)).toBe(false);
+  });
+});
+
 describe.runIf(existsSync(join(DIST, "pt", "novidades.json")))("o site construído", () => {
   test("/pt/ e /en/novidades.json: as notícias publicadas, mais nova primeiro, todas no formato (nada é descartado na leitura)", () => {
     for (const lang of ["pt", "en"]) {
@@ -150,6 +226,15 @@ describe.runIf(existsSync(join(DIST, "pt", "novidades.json")))("o site construí
       expect([...datas].sort().reverse()).toEqual(datas);
       // cada novidade é uma página que existe
       for (const i of lido.itens) expect(existsSync(join(DIST, i.url, "index.html")), i.url).toBe(true);
+    }
+  });
+  test("/pt/ e /en/paginas.json: toda página com comentários (capítulos e notícias), cada uma existe no site", () => {
+    for (const lang of ["pt", "en"]) {
+      const bruto = JSON.parse(readFileSync(join(DIST, lang, "paginas.json"), "utf8")) as Record<string, unknown>;
+      const lido = lerPaginas(bruto);
+      expect(lido.size).toBe(Object.keys(bruto).length);
+      expect(lido.get("works/firestriker/01")?.url).toBe(`/${lang}/works/firestriker/01/`);
+      for (const [, p] of lido) expect(existsSync(join(DIST, p.url, "index.html")), p.url).toBe(true);
     }
   });
   test("/sw.js: só mostra a notificação e abre página deste site; nada de cache, de fetch nem de endereço de fora", () => {

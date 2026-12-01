@@ -2,7 +2,8 @@
 // pessoa liga as notificações no sino da janela da conta (src/scripts/conta/novidades.ts) e que acorda sozinho, mesmo com o site
 // fechado, quando a função do Supabase manda uma novidade (supabase/functions/avisar-novidades/). Só faz duas coisas:
 //   - push: mostra a notificação (título, resumo, ícone do site); o conteúdo é o de regrasDasNovidades.ts → ConteudoDaNotificacao;
-//   - clique: abre (ou traz para a frente) a página da novidade, e só se o link for deste site.
+//   - clique: abre (ou traz para a frente) a página da novidade (ou, desde 01/12, a do comentário, com #comentarios), e só se o link
+//     for deste site.
 // Nada de cache nem de interceptar páginas: o site continua funcionando exatamente como antes para quem nunca ligou as notificações.
 // Mora na raiz (/sw.js) porque um service worker só cuida do que está abaixo do endereço dele.
 import type { APIRoute } from "astro";
@@ -21,7 +22,7 @@ self.addEventListener("push", (e) => {
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = {}; }
   const titulo = typeof d.titulo === "string" && d.titulo ? d.titulo.slice(0, 200) : NOME;
   const corpo = typeof d.corpo === "string" ? d.corpo.slice(0, 300) : "";
-  const url = typeof d.url === "string" && /^\\/(pt|en)\\/[a-z0-9/-]*$/.test(d.url) ? d.url : "/";
+  const url = typeof d.url === "string" && /^\\/(pt|en)\\/[a-z0-9/-]*(#comentarios)?$/.test(d.url) ? d.url : "/";
   const tag = typeof d.id === "string" ? d.id.slice(0, 200) : undefined;
   e.waitUntil(self.registration.showNotification(titulo, { body: corpo, icon: ICONE, badge: ICONE, tag, data: { url } }));
 });
@@ -32,7 +33,12 @@ self.addEventListener("notificationclick", (e) => {
   e.waitUntil((async () => {
     const abertas = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     for (const c of abertas) {
-      if (new URL(c.url).pathname === alvo.pathname && "focus" in c) return c.focus();
+      if (new URL(c.url).pathname === alvo.pathname && "focus" in c) {
+        const aberta = await c.focus();
+        // aviso de comentário com a página já aberta: recarrega com #comentarios, para a caixa mostrar o comentário novo e rolar até ela
+        if (alvo.hash && aberta && "navigate" in aberta) return aberta.navigate(alvo.href);
+        return aberta;
+      }
     }
     return self.clients.openWindow(alvo.href);
   })());

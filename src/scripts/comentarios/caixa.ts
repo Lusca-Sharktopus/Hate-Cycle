@@ -24,7 +24,7 @@
 // Só aqui (03/11/2026, sem par no comments.js): o nome em "Conectado como <nome>" é um botão que abre a janela da conta (./conta.ts).
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { abrirJanelaDaConta, textosDaConta } from "./conta";
-import { desligarNotificacoes } from "../conta/novidades";
+import { avisarDoComentario, desligarNotificacoes } from "../conta/novidades";
 import { circuloDaFoto } from "./foto";
 import { janelaDeLogin } from "../login/janela";
 import { el } from "./dom";
@@ -292,6 +292,7 @@ export function iniciarComentarios(raiz: HTMLElement, cfg: ConfiguracaoDosComent
         editor,
         (corpo) => sb.from("comments").insert({ page_id: pagina, body: corpo }),
         () => {
+          avisarDoComentario(sb, pagina as string);
           campoDeTexto.value = "";
           campoDeTexto.style.height = "";
           void carregarComentarios();
@@ -323,6 +324,7 @@ export function iniciarComentarios(raiz: HTMLElement, cfg: ConfiguracaoDosComent
           return sb.from("comments").insert(nova);
         },
         () => {
+          avisarDoComentario(sb, pagina as string);
           void carregarComentarios();
           if (aoTerminar) aoTerminar();
           else campoDeTexto.value = "";
@@ -334,6 +336,7 @@ export function iniciarComentarios(raiz: HTMLElement, cfg: ConfiguracaoDosComent
 
   // ───────────── lista de comentários ─────────────
 
+  let rolouAteAqui = false;
   function carregarComentarios(): Promise<void> {
     lista.textContent = t("c_loading");
     const consulta = (colunas: string) => sb.from("comments").select(colunas).eq("page_id", pagina as string).order("created_at", { ascending: true });
@@ -354,6 +357,13 @@ export function iniciarComentarios(raiz: HTMLElement, cfg: ConfiguracaoDosComent
           return;
         }
         for (const { comentario, respostas } of montarArvore(linhas)) lista.appendChild(item(comentario, respostas, true));
+      })
+      .finally(() => {
+        // 01/12: o aviso de comentário (sino e notificação) abre a página com #comentarios: depois da primeira carga, rola até a caixa
+        if (!rolouAteAqui && location.hash === "#comentarios") {
+          rolouAteAqui = true;
+          raiz.scrollIntoView({ block: "start" });
+        }
       });
   }
 
