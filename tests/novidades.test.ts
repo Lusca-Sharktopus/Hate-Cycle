@@ -38,7 +38,7 @@ describe("a função do Supabase usa as MESMAS regras", () => {
   test("a função dos avisos de comentário: só para quem está logado, não lê nada do pedido, manda só os avisos que o banco escreveu", () => {
     const f = readFileSync(join(RAIZ, "supabase/functions/avisar-comentario/index.ts"), "utf8");
     expect(f).toMatch(/import webpush from "npm:web-push@\d+\.\d+\.\d+";/);
-    expect(f).toMatch(/import \{ createClient \} from "npm:@supabase\/supabase-js@\d+\.\d+\.\d+";/);
+    expect(f).toMatch(/import \{ createClient, type SupabaseClient \} from "npm:@supabase\/supabase-js@\d+\.\d+\.\d+";/);
     expect(f).toMatch(/if \(!TOKEN\.test\(token\)\) return resposta\(401/);
     expect(f).toMatch(/const quem = await sb\.auth\.getUser\(token\);\s+if \(quem\.error \|\| !quem\.data\.user\?\.id\) return resposta\(401/);
     // do pedido não sai nada (nem o corpo é lido)
@@ -53,6 +53,9 @@ describe("a função do Supabase usa as MESMAS regras", () => {
     expect(f).toMatch(/enderecoDeNotificacaoPermitido\(s\.endpoint\)/);
     expect(f).toMatch(/"Access-Control-Allow-Origin": "https:\/\/hatecycle\.com"/);
     expect(f).toMatch(/AbortSignal\.timeout\(/);
+    // a chave das notificações é conferida ANTES de pegar os pendentes (chave errada não faz nenhum aviso se perder)
+    expect(f.indexOf("webpush.setVapidDetails(")).toBeGreaterThan(0);
+    expect(f.indexOf("webpush.setVapidDetails(")).toBeLessThan(f.indexOf('sb.rpc("claim_comment_notifications"'));
   });
   test("as duas funções só apagam uma inscrição quando o serviço diz que ela não existe mais (404/410), nunca por 400/401/403", () => {
     for (const nome of ["avisar-novidades", "avisar-comentario"]) {

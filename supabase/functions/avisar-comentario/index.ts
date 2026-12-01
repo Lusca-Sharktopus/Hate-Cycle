@@ -19,7 +19,7 @@
 // projeto). SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY o próprio Supabase põe. Guia do autor: docs/comentarios-supabase.md, seção 7b.
 // "Verify JWT" desligado no painel: a função confere o login sozinha (abaixo), o que funciona com qualquer tipo de chave do projeto.
 // regras.ts é uma CÓPIA byte a byte de src/scripts/conta/regrasDasNovidades.ts (tests/novidades.test.ts confere).
-import { createClient } from "npm:@supabase/supabase-js@2.117.2";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.117.2";
 import webpush from "npm:web-push@3.6.7";
 import {
   CHAVE_PUBLICA_DAS_NOTIFICACOES,
@@ -96,29 +96,44 @@ Deno.serve(async (pedido) => {
   const quem = await sb.auth.getUser(token);
   if (quem.error || !quem.data.user?.id) return resposta(401, { ok: false });
 
-  // sem a chave privada não dá para mandar nada: os avisos ficam só no sino (e continuam pendentes até o segredo existir)
+  // sem a chave privada (ou com uma que nem serve) não dá para mandar nada: os avisos ficam só no sino e continuam pendentes até o
+  // segredo certo existir (a chave é conferida ANTES de pegar os pendentes, para nenhum se perder)
   if (!privada) {
     console.warn("avisar-comentario: falta o segredo VAPID_PRIVATE_KEY");
     return resposta(200);
   }
+  try {
+    webpush.setVapidDetails(CONTATO, CHAVE_PUBLICA_DAS_NOTIFICACOES, privada);
+  } catch (e) {
+    console.error("avisar-comentario: o segredo VAPID_PRIVATE_KEY não é uma chave válida:", (e as Error).message);
+    return resposta(200);
+  }
 
+  // o envio continua depois da resposta (o navegador de quem comentou não precisa esperar, e fechar a aba não corta o envio)
+  const trabalho = mandarPendentes(sb);
+  const runtime = (globalThis as { EdgeRuntime?: { waitUntil(p: Promise<unknown>): void } }).EdgeRuntime;
+  if (runtime) runtime.waitUntil(trabalho);
+  else await trabalho;
+  return resposta(200);
+});
+
+async function mandarPendentes(sb: SupabaseClient): Promise<void> {
   const pegos = await sb.rpc("claim_comment_notifications", { limite: POR_CHAMADA });
   if (pegos.error) {
     console.error("avisar-comentario: claim_comment_notifications:", pegos.error.message);
-    return resposta(200);
+    return;
   }
   const avisos = ((pegos.data ?? []) as Aviso[]).filter((a) => a.can_push && idDeConversaValido(a.page_id) && typeof a.body === "string");
-  if (!avisos.length) return resposta(200);
+  if (!avisos.length) return;
 
   const paginas = { pt: await paginasDo("pt"), en: await paginasDo("en") };
   const existentes = avisos.filter((a) => paginas.pt.has(a.page_id) || paginas.en.has(a.page_id));
-  if (!existentes.length) return resposta(200);
+  if (!existentes.length) return;
 
-  webpush.setVapidDetails(CONTATO, CHAVE_PUBLICA_DAS_NOTIFICACOES, privada);
   const aparelhos = await sb.from("push_subscriptions").select("endpoint, p256dh, auth, lang, user_id").in("user_id", [...new Set(existentes.map((a) => a.user_id))]);
   if (aparelhos.error) {
     console.error("avisar-comentario: push_subscriptions:", aparelhos.error.message);
-    return resposta(200);
+    return;
   }
   let enviadas = 0;
   const removidas = new Set<string>();
@@ -158,5 +173,4 @@ Deno.serve(async (pedido) => {
   for (let i = 0; i < tarefas.length; i += 10) await Promise.all(tarefas.slice(i, i + 10).map((t) => t()));
   if (removidas.size) await sb.from("push_subscriptions").delete().in("endpoint", [...removidas]);
   console.log(`avisar-comentario: ${existentes.length} avisos, ${enviadas} notificações, ${removidas.size} inscrições removidas`);
-  return resposta(200);
-});
+}

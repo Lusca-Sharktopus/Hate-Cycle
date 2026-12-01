@@ -27,6 +27,7 @@ create table if not exists public.notifications (
 create index if not exists notifications_user_created on public.notifications (user_id, created_at desc);
 create index if not exists notifications_comment on public.notifications (comment_id);
 create index if not exists notifications_pendentes on public.notifications (id) where pushed_at is null;
+create index if not exists notifications_criados on public.notifications (created_at);
 alter table public.notifications enable row level security;
 drop policy if exists "avisos: cada um lê os seus" on public.notifications;
 create policy "avisos: cada um lê os seus" on public.notifications for select to authenticated using (auth.uid() = user_id);
@@ -74,9 +75,10 @@ create trigger notify_new_comment after insert on public.comments for each row e
 
 -- ───── a função avisar-comentario pega os avisos pendentes (cada um uma vez só) ─────
 -- Devolve o que ela precisa para montar a notificação: quem recebe, o tipo, a página, o texto do comentário e o nome de quem comentou
--- (comentário já apagado = não volta, e o aviso fica como enviado). can_push = falso a partir do 30º aviso da mesma pessoa na mesma
--- hora (o sino mostra todos; o aparelho não toca mais que isso). Aviso com mais de um dia sem ter sido mandado não é mais mandado.
--- Também apaga os avisos com mais de 180 dias.
+-- (comentário já apagado = não volta, e o aviso fica como pego). can_push = falso a partir da 11ª notificação, na mesma hora, de
+-- quem recebe vinda da MESMA pessoa que comentou (o sino mostra todos; uma pessoa só não consegue encher o aparelho de ninguém nem
+-- calar os avisos dos outros). Aviso com mais de um dia que nunca foi pego (por exemplo, enquanto faltava a chave das notificações)
+-- é dado como pego sem ir para o navegador. Também apaga os avisos com mais de 180 dias.
 create or replace function public.claim_comment_notifications(limite integer default 50)
 returns table (user_id uuid, kind text, comment_id bigint, page_id text, body text, author_name text, can_push boolean)
 language plpgsql
@@ -84,7 +86,8 @@ security definer
 set search_path = ''
 as $$
 begin
-  delete from public.notifications n where n.created_at < now() - interval '180 days';
+  delete from public.notifications n where n.created_at < now() - interval '180 days';  -- (índice notifications_criados: barato)
+  update public.notifications n set pushed_at = now() where n.pushed_at is null and n.created_at <= now() - interval '1 day';
   return query
   with alvo as (
     select n.id from public.notifications n
@@ -99,18 +102,25 @@ begin
     where n.id = alvo.id
     returning n.id, n.user_id, n.kind, n.comment_id, n.page_id
   ),
+  com_autor as (
+    select m.*, c.body, c.user_id as autor
+    from marcados m
+    join public.comments c on c.id = m.comment_id and c.deleted_at is null
+  ),
   na_hora as (
-    select x.user_id, count(*) as quantos from public.notifications x
-    where x.pushed_at > now() - interval '1 hour' and x.user_id in (select m.user_id from marcados m)
-    group by x.user_id
+    select x.user_id, c2.user_id as autor, count(*) as quantos
+    from public.notifications x
+    join public.comments c2 on c2.id = x.comment_id
+    where x.pushed_at > now() - interval '1 hour' and x.created_at > now() - interval '1 day'  -- (os velhos dados como pegos acima não contam)
+      and x.user_id in (select a.user_id from com_autor a)
+    group by x.user_id, c2.user_id
   )
-  select m.user_id, m.kind, m.comment_id, m.page_id, c.body, p.display_name,
-         coalesce(h.quantos, 0) + row_number() over (partition by m.user_id order by m.id) <= 30
-  from marcados m
-  join public.comments c on c.id = m.comment_id and c.deleted_at is null
-  left join public.profiles p on p.id = c.user_id
-  left join na_hora h on h.user_id = m.user_id
-  order by m.id;
+  select a.user_id, a.kind, a.comment_id, a.page_id, a.body, p.display_name,
+         coalesce(h.quantos, 0) + row_number() over (partition by a.user_id, a.autor order by a.id) <= 10
+  from com_autor a
+  left join public.profiles p on p.id = a.autor
+  left join na_hora h on h.user_id = a.user_id and h.autor is not distinct from a.autor
+  order by a.id;
 end;
 $$;
 -- só a chave de serviço da função chama (ela continua podendo pelo privilégio padrão do Supabase); o site, não

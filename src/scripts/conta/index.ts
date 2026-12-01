@@ -46,6 +46,7 @@ async function cancelarInscricaoSemConta(): Promise<void> {
     const registro = await navigator.serviceWorker.getRegistration("/");
     const inscricao = registro ? await registro.pushManager.getSubscription() : null;
     if (inscricao) await inscricao.unsubscribe();
+    localStorage.removeItem("hc-notificacoes"); // a marca "esta conta ligou aqui" (../conta/novidades.ts)
   } catch {
     /* nada aqui atrapalha a página */
   }

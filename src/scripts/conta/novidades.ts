@@ -147,6 +147,46 @@ export async function estadoDoAparelho(sb: SupabaseClient): Promise<EstadoDoApar
 }
 
 /** Liga neste aparelho: pede a permissão do navegador, inscreve e guarda no banco. Devolve o estado final. */
+// 01/12 (revisão): a marca "esta conta ligou as notificações neste navegador" ({conta, idioma, em}), para a conferência abaixo saber
+// distinguir "outra conta entrou aqui" (desliga) de "o navegador trocou o endereço da inscrição" ou "acabou de ligar em outra aba" (grava
+// de novo / espera).
+const MARCA = "hc-notificacoes";
+interface MarcaDoAparelho {
+  conta: string;
+  idioma: "pt" | "en";
+  em: number;
+}
+function lerMarca(): MarcaDoAparelho | null {
+  try {
+    const m = JSON.parse(localStorage.getItem(MARCA) ?? "null") as Partial<MarcaDoAparelho> | null;
+    return m && typeof m.conta === "string" && (m.idioma === "pt" || m.idioma === "en") && typeof m.em === "number" ? (m as MarcaDoAparelho) : null;
+  } catch {
+    return null;
+  }
+}
+function gravarMarca(m: MarcaDoAparelho | null): void {
+  try {
+    if (m) localStorage.setItem(MARCA, JSON.stringify(m));
+    else localStorage.removeItem(MARCA);
+  } catch {
+    /* sem localStorage: a conferência só não sabe da marca */
+  }
+}
+
+/** Grava (ou regrava) a inscrição deste navegador na conta. */
+async function salvarInscricao(sb: SupabaseClient, inscricao: PushSubscription, idioma: "pt" | "en"): Promise<boolean> {
+  const json = inscricao.toJSON();
+  const p256dh = json.keys?.["p256dh"];
+  const auth = json.keys?.["auth"];
+  if (!enderecoDeNotificacaoPermitido(inscricao.endpoint) || !chavesDaInscricaoValidas(p256dh, auth)) {
+    await inscricao.unsubscribe().catch(() => undefined);
+    return false;
+  }
+  const r = await sb.rpc("save_push_subscription", { endereco: inscricao.endpoint, chave_p256dh: p256dh, chave_auth: auth, idioma });
+  if (r.error) throw r.error;
+  return true;
+}
+
 export async function ligarNotificacoes(sb: SupabaseClient, lang: string): Promise<EstadoDoAparelho> {
   if (!temSuporte()) return ehIphoneForaDaTelaDeInicio() ? "iphone" : "sem-suporte";
   const permissao = await Notification.requestPermission();
@@ -158,25 +198,36 @@ export async function ligarNotificacoes(sb: SupabaseClient, lang: string): Promi
   if (!inscricao) {
     inscricao = await registro.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytesDaChave(CHAVE_PUBLICA_DAS_NOTIFICACOES) as BufferSource });
   }
-  const json = inscricao.toJSON();
-  const p256dh = json.keys?.["p256dh"];
-  const auth = json.keys?.["auth"];
-  if (!enderecoDeNotificacaoPermitido(inscricao.endpoint) || !chavesDaInscricaoValidas(p256dh, auth)) {
-    await inscricao.unsubscribe().catch(() => undefined);
-    return "sem-suporte";
-  }
   const idioma = lang.toLowerCase().startsWith("pt") ? "pt" : "en";
-  const r = await sb.rpc("save_push_subscription", { endereco: inscricao.endpoint, chave_p256dh: p256dh, chave_auth: auth, idioma });
-  if (r.error) throw r.error;
+  const conta = (await sb.auth.getSession()).data.session?.user.id ?? "";
+  if (conta) gravarMarca({ conta, idioma, em: Date.now() }); // antes de gravar: a conferência de outra aba espera
+  if (!(await salvarInscricao(sb, inscricao, idioma))) return "sem-suporte";
+  if (conta) gravarMarca({ conta, idioma, em: Date.now() });
   return "ligado";
 }
 
 /** Desliga neste aparelho: tira do banco e cancela a inscrição do navegador. */
+export async function desligarNotificacoes(sb: SupabaseClient): Promise<EstadoDoAparelho> {
+  const inscricao = temSuporte() ? await inscricaoAtual().catch(() => null) : null;
+  if (inscricao) {
+    const r = await sb.rpc("remove_push_subscription", { endereco: inscricao.endpoint });
+    if (r.error) throw r.error;
+    await inscricao.unsubscribe().catch(() => undefined);
+  }
+  gravarMarca(null);
+  return "desligado";
+}
+
+/** Quanto tempo depois de ligar (em qualquer aba) a conferência não mexe em nada: a gravação ainda pode estar a caminho. */
+const ESPERA_DEPOIS_DE_LIGAR_MS = 2 * 60 * 1000;
+
 /**
- * 01/12 (revisão): este navegador recebe notificações, mas a inscrição não é da conta que está aqui (outra pessoa entrou no mesmo
- * navegador, ou a conta antiga saiu sem passar pelo "Sair"): cancela a inscrição NESTE aparelho, para os avisos pessoais de uma conta
- * (e, se for a do administrador, os de todo comentário) não aparecerem para outra pessoa. O serviço do navegador passa a responder
- * "não existe mais" e a função apaga a inscrição velha do banco. Uma conferência por conta e por aba.
+ * 01/12 (revisão): este navegador recebe notificações, mas a inscrição não está na conta que está aqui. Dois casos:
+ *   - foi ESTA conta que ligou aqui (a marca diz) e o navegador trocou o endereço da inscrição: grava o endereço novo de novo;
+ *   - foi outra conta (outra pessoa entrou no mesmo navegador, ou a conta antiga saiu sem passar pelo "Sair"): cancela a inscrição
+ *     NESTE aparelho, para os avisos pessoais de uma conta (e, se for a do administrador, os de todo comentário) não aparecerem para
+ *     outra pessoa. O serviço do navegador passa a responder "não existe mais" e a função apaga a inscrição velha do banco.
+ * Logo depois de ligar (em qualquer aba) não mexe em nada. Uma conferência por conta e por aba.
  */
 export async function conferirAparelho(sb: SupabaseClient, eu: string): Promise<void> {
   try {
@@ -189,28 +240,25 @@ export async function conferirAparelho(sb: SupabaseClient, eu: string): Promise<
     }
     const inscricao = await inscricaoAtual();
     if (!inscricao) return;
+    const marca = lerMarca();
+    if (marca && Date.now() - marca.em >= 0 && Date.now() - marca.em < ESPERA_DEPOIS_DE_LIGAR_MS) return;
     const r = await sb.rpc("has_push_subscription", { endereco: inscricao.endpoint });
     if (r.error) return;
-    if (r.data === true) {
-      try {
-        sessionStorage.setItem(chave, eu);
-      } catch {
-        /* idem */
+    if (r.data !== true) {
+      if (marca && marca.conta === eu) {
+        if (!(await salvarInscricao(sb, inscricao, marca.idioma))) return;
+      } else {
+        await inscricao.unsubscribe();
+        gravarMarca(null);
+        return;
       }
-      return;
     }
-    await inscricao.unsubscribe();
+    try {
+      sessionStorage.setItem(chave, eu);
+    } catch {
+      /* idem */
+    }
   } catch {
     /* nada aqui atrapalha a página */
   }
-}
-
-export async function desligarNotificacoes(sb: SupabaseClient): Promise<EstadoDoAparelho> {
-  const inscricao = temSuporte() ? await inscricaoAtual().catch(() => null) : null;
-  if (inscricao) {
-    const r = await sb.rpc("remove_push_subscription", { endereco: inscricao.endpoint });
-    if (r.error) throw r.error;
-    await inscricao.unsubscribe().catch(() => undefined);
-  }
-  return "desligado";
 }

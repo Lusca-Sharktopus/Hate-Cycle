@@ -24,7 +24,8 @@ self.addEventListener("push", (e) => {
   const corpo = typeof d.corpo === "string" ? d.corpo.slice(0, 300) : "";
   const url = typeof d.url === "string" && /^\\/(pt|en)\\/[a-z0-9/-]*(#comentarios)?$/.test(d.url) ? d.url : "/";
   const tag = typeof d.id === "string" ? d.id.slice(0, 200) : undefined;
-  e.waitUntil(self.registration.showNotification(titulo, { body: corpo, icon: ICONE, badge: ICONE, tag, data: { url } }));
+  // a etiqueta junta os avisos da mesma página numa notificação só; renotify = a mais nova toca de novo em vez de trocar em silêncio
+  e.waitUntil(self.registration.showNotification(titulo, { body: corpo, icon: ICONE, badge: ICONE, tag, renotify: Boolean(tag), data: { url } }));
 });
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();

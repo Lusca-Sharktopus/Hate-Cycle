@@ -340,6 +340,11 @@ export function iniciarComentarios(raiz: HTMLElement, cfg: ConfiguracaoDosComent
   // 01/12: com a página já aberta, o clique na notificação de um aviso (o /sw.js manda {tipo: "hc-comentarios"}) ou um #comentarios
   // novo no endereço recarregam a lista (o comentário novo aparece) e rolam até a caixa de novo. A mensagem não traz dado nenhum.
   const voltarAosComentarios = () => {
+    // resposta ou edição aberta na lista: só rola (recarregar apagaria o que a pessoa está escrevendo)
+    if (lista.querySelector(".c-reply-form, .c-edit-form")) {
+      raiz.scrollIntoView({ block: "start" });
+      return;
+    }
     rolouAteAqui = false;
     void carregarComentarios();
   };

@@ -593,10 +593,20 @@ def casos(q, paralelo=None) -> int:
     q(f"set local session_replication_role = replica; insert into public.comments (page_id, body, user_id, created_at) "
       f"select '{CAPITULO}', 'enxurrada ' || g, '{H}', now() from generate_series(1, 35) g")
     q(f"insert into public.notifications (user_id, kind, comment_id, page_id) select '{A}', 'comment', id, page_id from public.comments where body like 'enxurrada %'")
+    # e um aviso velho (mais de um dia) que nunca foi pego: não vai para o navegador e não conta no teto
+    q(f"insert into public.notifications (user_id, kind, comment_id, page_id, created_at) values ('{G}', 'comment', "
+      f"(select id from public.comments where body = 'enxurrada 2'), '{CAPITULO}', now() - interval '2 days')")
     ok_, saida_, err_ = q("select count(*) filter (where can_push) || '|' || count(*) from public.claim_comment_notifications(50)", "service_role")
-    certo = ok_ and saida_ == "27|35"   # o admin já teve 3 avisos pegos nesta hora (raiz do Gil, resposta da Hana, a do comentário apagado)
-    resultados.append((certo, "avisos: no máximo 30 notificações por pessoa por hora (o resto fica só no sino)"))
-    print(("✔ " if certo else "✗ ") + "avisos: no máximo 30 notificações por pessoa por hora (o resto fica só no sino)" + ("" if certo else f" (veio {saida_ if ok_ else err_!r})"))
+    certo = ok_ and saida_ == "9|35"   # a Hana já tinha 1 notificação para o admin nesta hora (a resposta ao Gil)
+    resultados.append((certo, "avisos: no máximo 10 notificações por hora de uma mesma pessoa para outra (o resto fica só no sino)"))
+    print(("✔ " if certo else "✗ ") + "avisos: no máximo 10 notificações por hora de uma mesma pessoa para outra (o resto fica só no sino)" + ("" if certo else f" (veio {saida_ if ok_ else err_!r})"))
+    caso("avisos: o aviso velho nunca pego foi dado como pego, sem ir para o navegador", "select 1",
+         depois=f"select count(*) from public.notifications where user_id = '{G}' and pushed_at is null", espera="0")
+    # a enxurrada da Hana não cala o aviso de outra pessoa para o admin
+    q(f"set local session_replication_role = replica; insert into public.comments (page_id, body, user_id, created_at) values ('{CAPITULO}', 'Gil depois da enxurrada', '{G}', now())")
+    q(f"insert into public.notifications (user_id, kind, comment_id, page_id) select '{A}', 'comment', id, page_id from public.comments where body = 'Gil depois da enxurrada'")
+    caso("avisos: a enxurrada de uma pessoa não cala os avisos das outras", "select 1",
+         depois="select string_agg(author_name || ':' || can_push, ',') from public.claim_comment_notifications(50)", espera="Gil:true")
     q("update public.notifications set created_at = now() - interval '200 days' where comment_id = (select id from public.comments where body = 'enxurrada 1')")
     q("select count(*) from public.claim_comment_notifications(1)", "service_role")
     caso("avisos: …e some", "select 1",
