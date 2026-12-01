@@ -235,7 +235,7 @@ Três tabelas novas: `site_updates` (o que já saiu no site e a hora em que apar
 
 ### Migração de 01/12/2026: avisos de comentário
 
-Arquivo: `supabase/migrations/20261201000000_avisos_de_comentarios.sql`. Depende da migração de 28/11.
+Arquivo: `supabase/migrations/20261201000000_avisos_de_comentarios.sql`. Depende da migração de 28/11. **Rodada no projeto do ar em 01/12/2026** (pelo SQL Editor, com o autor logado; conferido depois: o gatilho existe, a chave de serviço pode chamar `claim_comment_notifications` e o site não, e o site só lê os próprios avisos).
 
 O que muda para quem visita (só no site novo, só com conta): o sino da janela da conta passa a mostrar também **avisos de comentário**, misturados com as novidades, do mais recente para o mais antigo:
 - **"Fulano respondeu seu comentário em <página>"**, quando alguém responde a um comentário seu;
@@ -255,7 +255,7 @@ Quem manda as notificações é uma **Edge Function** do Supabase chamada `avisa
 
 Ela precisa de uma **chave privada** (o par da chave pública que está no código do site, `src/scripts/conta/regrasDasNovidades.ts`). Essa chave nunca vai para o GitHub: fica só nos segredos do Supabase.
 
-**Estado (28/11/2026):** migração rodada e função `avisar-novidades` publicada pelo editor do painel (um arquivo só: o `regras.ts` colado dentro do `index.ts`, mesma lógica). Falta só o segredo `VAPID_PRIVATE_KEY` (passo 3).
+**Estado (28/11/2026; republicada em 01/12):** migração rodada e função `avisar-novidades` publicada pelo editor do painel (um arquivo só: o `regras.ts` colado dentro do `index.ts`, mesma lógica). Falta só o segredo `VAPID_PRIVATE_KEY` (passo 3).
 
 **Como ligar (uma vez, ~5 minutos):**
 1. Rode a migração de 28/11 (acima).
@@ -270,6 +270,8 @@ Antes desses passos o site funciona normalmente: o passo "Avisar as novidades" s
 ### 7b. A função dos avisos de comentário (01/12/2026)
 
 `avisar-comentario` (código em `supabase/functions/avisar-comentario/`) manda as **notificações do navegador** dos avisos (os avisos do sino o banco já escreveu). O site a chama logo depois de salvar um comentário; ela pega **todos** os avisos ainda não mandados, de qualquer pessoa, e manda cada um uma vez só, para os aparelhos de quem recebe. Se alguém comentar sem passar pelo site, a notificação daquele aviso sai na próxima chamada (o próximo comentário de qualquer pessoa no site). Ela só aceita quem está logado e não lê nada do pedido. Página que não existe no site no ar não vira notificação (o aviso fica no sino). O título da página vem do `/<idioma>/paginas.json` do site no ar.
+
+**Estado (01/12/2026):** migração rodada, função `avisar-comentario` publicada pelo editor do painel (um arquivo só, com o `regras.ts` colado dentro; o mesmo código do repositório, conferido por SHA-256) e "Verify JWT with legacy secret" **desligado**; `avisar-novidades` republicada no mesmo dia (só apaga inscrição com 404/410). Testado do site: sem login a função responde 401. Falta só o segredo `VAPID_PRIVATE_KEY` (seção 7, passo 3), que vale para as duas.
 
 **Como publicar (uma vez, ~5 minutos):**
 1. Rode a migração de 01/12 (acima).
