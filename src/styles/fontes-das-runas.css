@@ -3,8 +3,8 @@
    a primeira família da lista `font-family` de `.runes i` (Runas.astro) que tem o glifo é a que o desenha, como no Google Fonts.
    Os nomes das famílias são os do Google Fonts, para o `font-family` das runas não mudar. Fora de @layer: é só @font-face. */
 
-/* Hate Cycle Runas: Ω Ю ۞ Ꭽ Ꮦ Ꮻ ᚦ ₪ ⍕ ⍾ ☉ ☮ ☼ ♁ ♂ ♅ ♡ ⚷ ✓ ⸸  𐅉 𐅦 𐅰 𐅲 𐤚 𐦝 𐩼 🜤 🜶 🜾 */
-@font-face { font-family: "Hate Cycle Runas"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/hate-cycle-runas-runas.woff2") format("woff2"); unicode-range: U+3A9,U+42E,U+6DE,U+13AD,U+13D6,U+13EB,U+16A6,U+20AA,U+2355,U+237E,U+2609,U+262E,U+263C,U+2641-2642,U+2645,U+2661,U+26B7,U+2713,U+2E38,U+E000,U+10149,U+10166,U+10170,U+10172,U+1091A,U+1099D,U+10A7C,U+1F724,U+1F736,U+1F73E; }
+/* Hate Cycle Runas: Ω Ю ۞ Ꭽ Ꮦ Ꮻ ᚦ ₪ ⍕ ⍾ ☉ ☮ ☼ ♁ ♂ ♅ ♡ ⚷ ✓ ⸸  𐅉 𐅦 𐅰 𐅲 𐤚 𐦝 𐩼 𑢫 🜤 🜶 🜾 */
+@font-face { font-family: "Hate Cycle Runas"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/hate-cycle-runas-runas.woff2") format("woff2"); unicode-range: U+3A9,U+42E,U+6DE,U+13AD,U+13D6,U+13EB,U+16A6,U+20AA,U+2355,U+237E,U+2609,U+262E,U+263C,U+2641-2642,U+2645,U+2661,U+26B7,U+2713,U+2E38,U+E000,U+10149,U+10166,U+10170,U+10172,U+1091A,U+1099D,U+10A7C,U+118AB,U+1F724,U+1F736,U+1F73E; }
 
 /* Noto Sans: И П Т */
 @font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/noto-sans-cyrillic.woff2") format("woff2"); unicode-range: U+418,U+41F,U+422; }

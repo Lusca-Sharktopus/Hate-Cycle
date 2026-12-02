@@ -199,4 +199,6 @@ GEOMETRIAS = [
     ("u1099D", 0x1099D, olho_de_horus(), "Terceira Runa d'O Hierofante"),
     ("uni2713", 0x2713, linha((40, 330), (220, 40), (600, 690)), "Quarta Runa d'O Hierofante"),  # ✓: duas retas, canto em ponta
     ("uni20AA", 0x20AA, shekel(), "Sexta Runa d'Os Amantes"),
+    # 𑢫: o "П" com o teto inclinado, a ponta da esquerda a ~3/4 da altura (2ª versão, o autor pediu o teto mais inclinado)
+    ("u118AB", 0x118AB, uniao(linha((h, 0), (h, 520), (470, 669)), linha((470, 700), (470, 0))), "Quarta Runa d'A Carruagem"),
 ]
