@@ -70,7 +70,7 @@ export const PRESENCAS: readonly Presenca[] = [
  * work.json). O painel de runas dos comentários mostra só estas, na ordem das presenças. tests/presencas.test.ts confere que esta lista
  * é exatamente a do site (runa nova no fundo ou numa estrela = acrescentar aqui também).
  */
-export const RUNAS_DO_SITE = "✝✡ᛁ⚴ᚻᛗᛋᛟᚩ҂ᛃ𐤉Т모ᗐᚣ♐ᚸエꑭⰝ🜁Γᚱᛏ🜂⬡🜄🜃Λᛖ⧮⧰ᛚ𐩹ᛮ𐱃Ⰱ𐊙𑢶⚼ПŁᔨᚫΥ🝂🝘🝃FΣ𐌄Κ𐰤⌗🝧Ѧᛤ⛉𐌇ᛄ𐌙᭻⛩ᚬ⎍ᛇᛒⵅᛞꮤ𐘇𐰭𐤎꓀土◇⧖ᚷ🜲ᛡ⊥‡◫⋋⏃Иᚳ𐰔⌥ᛝᚹ𝈒𐙎⌤𑀒𝆦山ᛥ🜙√⊹𐌌⋉𐌎🜍ᛠ虫弓⼒Ⱝ心🝪𐘲ᚾ𖦐𐔙ᛈ\uE000𐤚☼Ξ🜎𐰰ⵎ𑢬ⵇ𐋄⚺平☐𐦚⑁¥🝀𑢾🜾𐅲𐅰𐅦𐅉ᚦ⸸♂𐩼☉🜶☮♅♁ᏫᎭᏖЮΩ🜤⍾⚷⍕♡۞𐦝✓⛧";
+export const RUNAS_DO_SITE = "✝✡ᛁ⚴ᚻᛗᛋᛟᚩ҂ᛃ𐤉Т모ᗐᚣ♐ᚸエꑭⰝ🜁Γᚱᛏ🜂⬡🜄🜃Λᛖ⧮⧰ᛚ𐩹ᛮ𐱃Ⰱ𐊙𑢶⚼ПŁᔨᚫΥ🝂🝘🝃FΣ𐌄Κ𐰤⌗🝧Ѧᛤ⛉𐌇ᛄ𐌙᭻⛩ᚬ⎍ᛇᛒⵅᛞꮤ𐘇𐰭𐤎꓀土◇⧖ᚷ🜲ᛡ⊥‡◫⋋⏃Иᚳ𐰔⌥ᛝᚹ𝈒𐙎⌤𑀒𝆦山ᛥ🜙√⊹𐌌⋉𐌎🜍ᛠ虫弓⼒Ⱝ心🝪𐘲ᚾ𖦐𐔙ᛈ\uE000𐤚☼Ξ🜎𐰰ⵎ𑢬ⵇ𐋄⚺平☐𐦚⑁¥🝀𑢾🜾𐅲𐅰𐅦𐅉ᚦ⸸♂𐩼☉🜶☮♅♁ᏫᎭᏖЮΩ🜤⍾⚷⍕♡۞𐦝✓₪⛧";
 
 /**
  * 02/12/2026 (pedido do autor): runas que vão SÓ para a aba de runas dos comentários, nunca para o fundo do site (por isso não estão

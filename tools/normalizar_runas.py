@@ -31,6 +31,9 @@ from shapely.geometry.polygon import orient
 # escolheu 62). None = a média das grossuras de todas as runas.
 GROSSURA_DO_TRACO = 62
 ALTURA = 700          # a altura da caixa (as maiúsculas da Noto Sans têm ~714)
+# Runas que o autor quis MAIS BAIXAS que as outras (continuam centradas na altura da caixa): código → altura
+# (nenhuma hoje: a ₪ chegou a ser testada com 60%, 75% e 80% da altura, e o autor ficou com a altura normal)
+ALTURAS_MENORES: dict[int, float] = {}
 LARGURA_MAXIMA = 950  # runa muito larga (𐅲) cabe pela largura
 MARGEM = 50           # espaço dos dois lados
 TOLERANCIA = 1.0      # unidades (de 1000) entre a curva e os lados que a substituem
@@ -122,11 +125,12 @@ def grossura(forma) -> float:
     return float(4 * dt[dentro].mean() / k)
 
 
-def caber(forma):
-    """Escala (sem deformar) e move a runa para a caixa: altura ALTURA (ou largura LARGURA_MAXIMA), centrada em 0…ALTURA, com MARGEM."""
+def caber(forma, altura: float = ALTURA):
+    """Escala (sem deformar) e move a runa para a caixa: altura `altura` (ALTURA; menor só para as de ALTURAS_MENORES) ou largura
+    LARGURA_MAXIMA, centrada em 0…ALTURA, com MARGEM."""
     x0, y0, x1, y1 = forma.bounds
     w, h = x1 - x0, y1 - y0
-    s = min(ALTURA / h if h else 1e9, LARGURA_MAXIMA / w if w else 1e9)
+    s = min(altura / h if h else 1e9, LARGURA_MAXIMA / w if w else 1e9)
     from shapely import affinity
 
     f = affinity.affine_transform(forma, [s, 0, 0, s, MARGEM - x0 * s, (ALTURA - h * s) / 2 - y0 * s])
@@ -208,10 +212,10 @@ def construir(f, d: float, vaos: bool):
     return reduce(lambda a, b: a.union(b), saida)
 
 
-def ajustar(forma, alvo: float):
+def ajustar(forma, alvo: float, altura: float = ALTURA):
     """Tamanho e grossura juntos: procura (por bisseção) o deslocamento que, depois de caber de novo na caixa, dá a grossura `alvo`
     (medida sem a folga dos vãos, que é só onde há vão); depois constrói a runa com esse deslocamento, guardando os vãos."""
-    f = caber(forma)
+    f = caber(forma, altura)
     w0 = grossura(f)
     if abs(w0 - alvo) < 0.5:
         return f
@@ -219,7 +223,7 @@ def ajustar(forma, alvo: float):
         baixo, alto = -0.48 * w0, 0.0
     else:
         baixo, alto = 0.0, maior_deslocamento(f, alvo - w0)
-    medir = lambda x: grossura(caber(construir(f, x, vaos=False)))
+    medir = lambda x: grossura(caber(construir(f, x, vaos=False), altura))
     if w0 < alvo and medir(alto) <= alvo:
         d = alto
     else:
@@ -230,7 +234,7 @@ def ajustar(forma, alvo: float):
             else:
                 alto = meio
         d = (baixo + alto) / 2
-    return caber(construir(f, d, vaos=True))
+    return caber(construir(f, d, vaos=True), altura)
 
 
 def glifo_de(forma):
@@ -268,7 +272,7 @@ def medir(fonte, cps) -> dict[int, float]:
     for cp in cps:
         f = forma_do_glifo(gs, cmap[cp])
         if f is not None and not f.is_empty:
-            saida[cp] = grossura(caber(f))
+            saida[cp] = grossura(caber(f, ALTURAS_MENORES.get(cp, ALTURA)))
     return saida
 
 
@@ -276,13 +280,14 @@ def redesenhar(fonte, cps, alvo: float) -> None:
     """Troca, na fonte recortada, o desenho de cada runa pelo normalizado (tamanho, lugar e grossura `alvo`)."""
     gs = fonte.getGlyphSet()
     cmap = fonte.getBestCmap()
-    novos = {}
+    novos, alturas = {}, {}
     for cp in cps:
         nome = cmap[cp]
         f = forma_do_glifo(gs, nome)
         if f is None or f.is_empty:
             continue
-        novos[nome] = glifo_de(ajustar(f, alvo))
+        alturas[nome] = ALTURAS_MENORES.get(cp, ALTURA)
+        novos[nome] = glifo_de(ajustar(f, alvo, alturas[nome]))
     glyf = fonte["glyf"]
     for nome, (g, avanco) in novos.items():
         glyf[nome] = g
@@ -291,5 +296,5 @@ def redesenhar(fonte, cps, alvo: float) -> None:
         # confere: dentro da caixa, centrada na altura, com a margem dos dois lados
         alto, largo = g.yMax - g.yMin, g.xMax - g.xMin
         assert g.yMin >= -1 and g.yMax <= ALTURA + 1 and abs((g.yMin + g.yMax) - ALTURA) <= 2, (nome, g.yMin, g.yMax)
-        assert alto >= ALTURA - 2 or largo >= LARGURA_MAXIMA - 2, (nome, alto, largo)
+        assert alto >= alturas[nome] - 2 or largo >= LARGURA_MAXIMA - 2, (nome, alto, largo)
         assert abs(g.xMin - MARGEM) <= 1 and abs(avanco - g.xMax - MARGEM) <= 1, (nome, g.xMin, g.xMax, avanco)

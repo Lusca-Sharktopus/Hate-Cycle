@@ -162,6 +162,15 @@ def olho_de_horus(a=165):
     return uniao(anel((40, 450), (330, 600), (620, 450), (330, 300)), linha((330 - a, 600 - k * a), (330, 600 - 2 * k * a), (330 + a, 600 - k * a)))
 
 
+def shekel(d=115):
+    """₪ Sexta Runa d'Os Amantes: o ₪ com os cantos em ponta e QUADRADO (altura = largura), as 4 linhas em pé a `d` uma da outra
+    (a versão 3 de 6 que o autor comparou, 02/12): o "П" de fora, com a perna da direita descendo, e o "U" de dentro, com a perna da
+    esquerda subindo."""
+    a, b, c, e = h, h + d, h + 2 * d, h + 3 * d
+    H = e + h
+    return uniao(linha((a, 0), (a, H - h), (c, H - h), (c, h + d)), linha((b, H - h - d), (b, h), (e, h), (e, H)))
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -189,4 +198,5 @@ GEOMETRIAS = [
     # 02/12 em diante: as que faltavam da planilha, uma por uma, cada uma aprovada pelo autor antes de entrar
     ("u1099D", 0x1099D, olho_de_horus(), "Terceira Runa d'O Hierofante"),
     ("uni2713", 0x2713, linha((40, 330), (220, 40), (600, 690)), "Quarta Runa d'O Hierofante"),  # ✓: duas retas, canto em ponta
+    ("uni20AA", 0x20AA, shekel(), "Sexta Runa d'Os Amantes"),
 ]
