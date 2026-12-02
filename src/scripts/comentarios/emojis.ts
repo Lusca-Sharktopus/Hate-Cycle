@@ -69,7 +69,8 @@ export const GRUPOS_DE_EMOJIS: readonly GrupoDeEmojis[] = [
       "✅ ☑️ ✔️ ❌ ❎ ➕ ➖ ➗ ✖️ ♾️ ‼️ ⁉️ ❓ ❔ ❕ ❗ 〰️ ⚠️ 🚫 ⛔ 📛 🔞 ♻️ ⚜️ 🔱 ⭕ 🆗 🆒 🆕 🆓 🆙 🆘 🔝 🔜 🔚 🔙 ▶️ ⏸️ ⏹️ ⏺️ ⏭️ ⏮️ ⏩ ⏪ 🔀 🔁 🔂 ⬆️ ⬇️ ⬅️ ➡️ ↗️ ↘️ ↙️ ↖️ ↕️ ↔️ 🔄 🎵 🎶 ™️ ©️ ®️ 🔴 🟠 🟡 🟢 🔵 🟣 🟤 ⚫ ⚪ 🟥 🟧 🟨 🟩 🟦 🟪 🟫 ⬛ ⬜ 🔶 🔷 🔸 🔹 🔺 🔻 💠 🔘 🔳 🔲 🏁 🚩 🏴 🏳️ 🏳️‍🌈 🏳️‍⚧️ 🏴‍☠️ 🇧🇷 🇵🇹 🇺🇸 🇬🇧 ☮️ ✝️ ☪️ 🕉️ ☸️ ✡️ 🔯 ☯️ ☦️ ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓ ⛎ ⚛️ ☢️ ☣️ 🔅 🔆",
     ),
   },
-  { id: "runas", icone: "🝪", lista: BLOCOS_DE_RUNAS.flatMap((b) => b.runas.map((r) => r.simbolo)), blocos: BLOCOS_DE_RUNAS },
+  // o símbolo da aba: a Primeira Runa d'O Mago (pedido do autor, 02/12; antes a Quinta Runa d'O Diabo, 🝪)
+  { id: "runas", icone: "🜾", lista: BLOCOS_DE_RUNAS.flatMap((b) => b.runas.map((r) => r.simbolo)), blocos: BLOCOS_DE_RUNAS },
 ];
 
 /** Onde ficam os emojis usados por último (só neste navegador). */

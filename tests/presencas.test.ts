@@ -93,6 +93,8 @@ describe("a aba de runas do painel de emojis", () => {
   const aba = GRUPOS_DE_EMOJIS.find((g) => g.id === "runas");
   test("começa com 🜾 (a Primeira Runa d'O Mago, desde 02/12), depois ✝ (a Primeira d'A Suma Sacerdotisa), ✡︎ e ᛁ", () => {
     expect(aba?.lista.slice(0, 4)).toEqual(["🜾", "✝︎", "✡︎", "ᛁ"]);
+    // o símbolo da própria aba também é a Primeira Runa d'O Mago (02/12; antes 🝪)
+    expect(aba?.icone).toBe("🜾");
     expect(blocos[0]?.presenca.en).toBe("The Mage");
     expect(blocos[1]?.presenca.en).toBe("The High Priestess");
     expect(blocos[2]?.runas.map((r) => r.simbolo)).toEqual(["ᛁ", "⚴︎", "ᚻ"]);
