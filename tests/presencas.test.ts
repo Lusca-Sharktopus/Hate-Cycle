@@ -182,9 +182,11 @@ describe("a cor e o brilho de cada presença no mouse (02/12, Hover Runas.pdf)",
     expect([p(1).cor, p(1).brilho]).toEqual(["#27a2f1", "#27a2f1"]);
     expect([p(2).pt, p(2).cor, p(2).brilho]).toEqual(["A Suma Sacerdotisa", "#ffffff", "#efe034"]);
     expect([p(7).pt, p(7).cor]).toEqual(["A Carruagem", "#8a28e5"]);
-    expect([p(13).cor, p(13).brilho]).toEqual(["#141414", "#820509"]);
+    // 02/12: o autor mudou A Morte, O Enforcado e O Mundo (cor e brilho iguais)
+    expect([p(13).cor, p(13).brilho]).toEqual(["#870909", "#870909"]);
+    expect([p(12).cor, p(12).brilho]).toEqual(["#116337", "#116337"]);
     expect([p(17).cor, p(17).brilho]).toEqual(["#c8d2ff", "#0e2cb0"]);
-    expect([p(21).cor, p(21).brilho]).toEqual(["#bcf374", "#98ed2b"]);
+    expect([p(21).cor, p(21).brilho]).toEqual(["#66d426", "#66d426"]);
     expect(p(0).cor).toBeUndefined();
     for (const x of PRESENCAS.slice(1)) {
       expect(x.cor).toMatch(/^#[0-9a-f]{6}$/);
@@ -193,8 +195,11 @@ describe("a cor e o brilho de cada presença no mouse (02/12, Hover Runas.pdf)",
   });
   test("o CSS (EstiloDoEditor.astro) tem uma regra por presença, com as mesmas cores, só para os botões do painel", () => {
     const css = readFileSync(join(RAIZ, "src/components/EstiloDoEditor.astro"), "utf8");
-    const regras = [...css.matchAll(/\.c-emoji\[data-presenca="(\d+)"\] \{ --runa-cor: (#[0-9a-f]{6}); --runa-brilho: (#[0-9a-f]{6}); \}/g)];
+    const regras = [...css.matchAll(/\.c-emoji\[data-presenca="(\d+)"\] \{ --runa-cor: (#[0-9a-f]{6}); --runa-brilho: (#[0-9a-f]{6});( --runa-forca: 75%;)? \}/g)];
     expect(regras.map((m) => [Number(m[1]), m[2], m[3]])).toEqual(PRESENCAS.filter((p) => p.cor).map((p) => [p.numero, p.cor, p.brilho]));
+    // 02/12: cor e brilho iguais = brilho um pouco mais fraco (75%); diferentes = brilho inteiro
+    expect(regras.map((m) => Boolean(m[4]))).toEqual(PRESENCAS.filter((p) => p.cor).map((p) => p.cor === p.brilho));
+    expect(css).toMatch(/color-mix\(in srgb, var\(--runa-brilho\) var\(--runa-forca\), transparent\)/);
     // a linha entre presenças não ocupa espaço (02/12): largura zero, desenhada por cima do vão
     expect(css).toMatch(/\.c-divisa \{[^}]*width: 0;[^}]*margin: 0;/);
   });

@@ -31,7 +31,8 @@ export interface Presenca {
   /**
    * A cor da runa e a do brilho em volta dela quando o mouse passa por cima, SÓ no painel de runas dos comentários (no texto do
    * comentário, não: pedido do autor de 02/12): o "Hover Runas.pdf" do autor, 02/12/2026. O Louco não tem (nenhuma runa d'O Louco
-   * no site ainda).
+   * no site ainda). Mudadas pelo autor em 02/12: A Morte #870909, O Enforcado #116337 e O Mundo #66d426 (cor e brilho iguais). Quando
+   * as duas são iguais, o brilho fica um pouco mais fraco (75%, EstiloDoEditor.astro), pedido do autor.
    */
   cor?: string;
   brilho?: string;
@@ -52,8 +53,8 @@ export const PRESENCAS: readonly Presenca[] = [
   { numero: 9, en: "The Hermit", pt: "O Eremita", cor: "#bda2da", brilho: "#bda2da", runas: ["🜁", "⍾", "虫", "⍕", "Κ", "U", "ᛏ", "ᚱ", "♅"] },
   { numero: 10, en: "The Wheel of Fortune", pt: "A Roda da Fortuna", cor: "#ff3a84", brilho: "#ff3a84", runas: ["Ω", "𝈒", "🜤", "۞", "ᚹ", "𒇫", "𐅜", "Ⱋ", "𐋄", "ਲ"] },
   { numero: 11, en: "The Justice", pt: "A Justiça", cor: "#61c0ec", brilho: "#61c0ec", runas: ["Γ", "⌗", "J", "♎", "⋋", "◫", "𐦚", "⑁", "𖩐", "⏃", "ⵇ"] },
-  { numero: 12, en: "The Hanged Man", pt: "O Enforcado", cor: "#516d4d", brilho: "#516d4d", runas: ["𑢾", "🝀", "🝂", "Ꮦ", "Ю", "Υ", "♇", "Ж", "ʔ", "⍽", "𐰤", "И"] },
-  { numero: 13, en: "The Death", pt: "A Morte", cor: "#141414", brilho: "#820509", runas: ["🜂", "火", "ᚳ", "Σ", "\uE000", "𐌄", "Ξ", "F", "ᛠ", "⧮", "🝃", "🝘", "ᛈ"] },
+  { numero: 12, en: "The Hanged Man", pt: "O Enforcado", cor: "#116337", brilho: "#116337", runas: ["𑢾", "🝀", "🝂", "Ꮦ", "Ю", "Υ", "♇", "Ж", "ʔ", "⍽", "𐰤", "И"] },
+  { numero: 13, en: "The Death", pt: "A Morte", cor: "#870909", brilho: "#870909", runas: ["🜂", "火", "ᚳ", "Σ", "\uE000", "𐌄", "Ξ", "F", "ᛠ", "⧮", "🝃", "🝘", "ᛈ"] },
   { numero: 14, en: "The Temperance", pt: "A Temperança", cor: "#e5ec21", brilho: "#e5ec21", runas: ["ᚫ", "平", "☮", "V", "ᛝ", "𐌎", "Ֆ", "ㄘ", "ⵎ", "𑢬", "⬡", "ᱵ", "ʒ", "Ⱊ"] },
   { numero: 15, en: "The Devil", pt: "O Diabo", cor: "#000000", brilho: "#4510cb", runas: ["🜍", "⛧", "卍", "⊥", "🝪", "ᛣ", "П", "Ł", "ᔨ", "⸸", "𐩼", "𑫋", "𐅥", "𐘲", "ᚾ"] },
   { numero: 16, en: "The Tower", pt: "A Torre", cor: "#91d73e", brilho: "#90e358", runas: ["☐", "Η", "⋉", "🝧", "Ѧ", "⬡", "ᛤ", "⛉", "𐌇", "ᛄ", "᭻", "𐌙", "⛩", "ᚬ", "𐅰", "⎍"] },
@@ -61,7 +62,7 @@ export const PRESENCAS: readonly Presenca[] = [
   { numero: 18, en: "The Moon", pt: "A Lua", cor: "#23e0a4", brilho: "#23e0a4", runas: ["🜄", "♆", "ட", "ᛖ", "ᛡ", "𐰢", "水", "ᛒ", "ᛇ", "世", "ᚠ", "Ꭲ", "♮", "ᛚ", "♊", "⚺", "☽", "月"] },
   { numero: 19, en: "The Sun", pt: "O Sol", cor: "#f38e18", brilho: "#f38e18", runas: ["☼", "ᚿ", "ꮤ", "ᛞ", "☉", "🜶", "ፔ", "P", "ⵅ", "Ꮨ", "Ⰱ", "𐊙", "光", "⌥", "𐰔", "ｻ", "𐅉", "𐩹", "𑢴"] },
   { numero: 20, en: "The Judgement", pt: "O Julgamento", cor: "#fae99b", brilho: "#ffdf48", runas: ["Λ", "🜙", "D", "𑢶", "꓀", "𐱃", "Ϝ", "⌤", "𐙎", "𐅲", "🜏", "𐤎", "𑢥", "𑫏", "Ⴇ", "Ⴤ", "Ꮵ", "Ꮻ", "Ꭽ", "𑢿"] },
-  { numero: 21, en: "The World", pt: "O Mundo", cor: "#bcf374", brilho: "#98ed2b", runas: ["🜃", "🜲", "◇", "ᛥ", "土", "山", "ᚷ", "⩜", "♁", "⑄", "ク", "𖦐", "ᛮ", "Ⱌ", "𐔙", "Ⱍ", "Ⱅ", "𑀒", "∞", "𝆦", "⧖"] },
+  { numero: 21, en: "The World", pt: "O Mundo", cor: "#66d426", brilho: "#66d426", runas: ["🜃", "🜲", "◇", "ᛥ", "土", "山", "ᚷ", "⩜", "♁", "⑄", "ク", "𖦐", "ᛮ", "Ⱌ", "𐔙", "Ⱍ", "Ⱅ", "𑀒", "∞", "𝆦", "⧖"] },
 ];
 
 /**

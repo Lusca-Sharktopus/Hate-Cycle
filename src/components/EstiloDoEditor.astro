@@ -66,32 +66,35 @@
 
     /* ── cor e brilho de cada presença no mouse (02/12/2026, "Hover Runas.pdf" do autor): só no painel de runas ──
        Uma linha por presença, igual à tabela PRESENCAS de src/scripts/comentarios/presencas.ts (tests/presencas.test.ts confere). */
-    .c-emoji[data-presenca="1"] { --runa-cor: #27a2f1; --runa-brilho: #27a2f1; } /* O Mago */
+    /* forca = opacidade do brilho: 100%, ou 75% quando a cor do brilho é a mesma da runa (pedido do autor, 02/12) */
+    .c-emoji[data-presenca] { --runa-forca: 100%; }
+    .c-emoji[data-presenca="1"] { --runa-cor: #27a2f1; --runa-brilho: #27a2f1; --runa-forca: 75%; } /* O Mago */
     .c-emoji[data-presenca="2"] { --runa-cor: #ffffff; --runa-brilho: #efe034; } /* A Suma Sacerdotisa */
-    .c-emoji[data-presenca="3"] { --runa-cor: #bffcfd; --runa-brilho: #bffcfd; } /* A Imperatriz */
+    .c-emoji[data-presenca="3"] { --runa-cor: #bffcfd; --runa-brilho: #bffcfd; --runa-forca: 75%; } /* A Imperatriz */
     .c-emoji[data-presenca="4"] { --runa-cor: #ffffff; --runa-brilho: #72fdff; } /* O Imperador */
     .c-emoji[data-presenca="5"] { --runa-cor: #faffda; --runa-brilho: #98ed2b; } /* O Hierofante */
-    .c-emoji[data-presenca="6"] { --runa-cor: #f072ff; --runa-brilho: #f072ff; } /* Os Amantes */
-    .c-emoji[data-presenca="7"] { --runa-cor: #8a28e5; --runa-brilho: #8a28e5; } /* A Carruagem */
-    .c-emoji[data-presenca="8"] { --runa-cor: #b81c1c; --runa-brilho: #b81c1c; } /* A Força */
-    .c-emoji[data-presenca="9"] { --runa-cor: #bda2da; --runa-brilho: #bda2da; } /* O Eremita */
-    .c-emoji[data-presenca="10"] { --runa-cor: #ff3a84; --runa-brilho: #ff3a84; } /* A Roda da Fortuna */
-    .c-emoji[data-presenca="11"] { --runa-cor: #61c0ec; --runa-brilho: #61c0ec; } /* A Justiça */
-    .c-emoji[data-presenca="12"] { --runa-cor: #516d4d; --runa-brilho: #516d4d; } /* O Enforcado */
-    .c-emoji[data-presenca="13"] { --runa-cor: #141414; --runa-brilho: #820509; } /* A Morte */
-    .c-emoji[data-presenca="14"] { --runa-cor: #e5ec21; --runa-brilho: #e5ec21; } /* A Temperança */
+    .c-emoji[data-presenca="6"] { --runa-cor: #f072ff; --runa-brilho: #f072ff; --runa-forca: 75%; } /* Os Amantes */
+    .c-emoji[data-presenca="7"] { --runa-cor: #8a28e5; --runa-brilho: #8a28e5; --runa-forca: 75%; } /* A Carruagem */
+    .c-emoji[data-presenca="8"] { --runa-cor: #b81c1c; --runa-brilho: #b81c1c; --runa-forca: 75%; } /* A Força */
+    .c-emoji[data-presenca="9"] { --runa-cor: #bda2da; --runa-brilho: #bda2da; --runa-forca: 75%; } /* O Eremita */
+    .c-emoji[data-presenca="10"] { --runa-cor: #ff3a84; --runa-brilho: #ff3a84; --runa-forca: 75%; } /* A Roda da Fortuna */
+    .c-emoji[data-presenca="11"] { --runa-cor: #61c0ec; --runa-brilho: #61c0ec; --runa-forca: 75%; } /* A Justiça */
+    .c-emoji[data-presenca="12"] { --runa-cor: #116337; --runa-brilho: #116337; --runa-forca: 75%; } /* O Enforcado */
+    .c-emoji[data-presenca="13"] { --runa-cor: #870909; --runa-brilho: #870909; --runa-forca: 75%; } /* A Morte */
+    .c-emoji[data-presenca="14"] { --runa-cor: #e5ec21; --runa-brilho: #e5ec21; --runa-forca: 75%; } /* A Temperança */
     .c-emoji[data-presenca="15"] { --runa-cor: #000000; --runa-brilho: #4510cb; } /* O Diabo */
     .c-emoji[data-presenca="16"] { --runa-cor: #91d73e; --runa-brilho: #90e358; } /* A Torre */
     .c-emoji[data-presenca="17"] { --runa-cor: #c8d2ff; --runa-brilho: #0e2cb0; } /* A Estrela */
-    .c-emoji[data-presenca="18"] { --runa-cor: #23e0a4; --runa-brilho: #23e0a4; } /* A Lua */
-    .c-emoji[data-presenca="19"] { --runa-cor: #f38e18; --runa-brilho: #f38e18; } /* O Sol */
+    .c-emoji[data-presenca="18"] { --runa-cor: #23e0a4; --runa-brilho: #23e0a4; --runa-forca: 75%; } /* A Lua */
+    .c-emoji[data-presenca="19"] { --runa-cor: #f38e18; --runa-brilho: #f38e18; --runa-forca: 75%; } /* O Sol */
     .c-emoji[data-presenca="20"] { --runa-cor: #fae99b; --runa-brilho: #ffdf48; } /* O Julgamento */
-    .c-emoji[data-presenca="21"] { --runa-cor: #bcf374; --runa-brilho: #98ed2b; } /* O Mundo */
+    .c-emoji[data-presenca="21"] { --runa-cor: #66d426; --runa-brilho: #66d426; --runa-forca: 75%; } /* O Mundo */
     .c-emoji[data-presenca] { transition: color .18s ease, text-shadow .18s ease, background .18s ease; }
     .c-emoji[data-presenca]:hover,
     .c-emoji[data-presenca]:focus-visible {
       color: var(--runa-cor);
-      text-shadow: 0 0 .12em var(--runa-brilho), 0 0 .45em var(--runa-brilho);
+      --runa-luz: color-mix(in srgb, var(--runa-brilho) var(--runa-forca), transparent);
+      text-shadow: 0 0 .12em var(--runa-luz), 0 0 .45em var(--runa-luz);
     }
 
     .c-busca-gif { box-sizing: border-box; width: 100%; font: inherit; padding: .45rem .7rem; border: 2px solid #0003; border-radius: .4rem; background: #fff; margin-bottom: .4rem; }
