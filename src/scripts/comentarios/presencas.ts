@@ -8,7 +8,12 @@
 //   - Quinta Runa d'A Morte: só desenho → U+E000 (área de uso privado do Unicode: nenhum outro texto usa);
 //   - Quinta Runa d'Os Amantes: 𐤚 (U+1091A), com o desenho do autor;
 //   - Primeira Runa d'O Sol: ☼ (U+263C), o desenho do autor só com linhas retas.
-// Runa nova da planilha (ou desenho novo, zip "Ninth Rune of The Star.png"…): skill hc-runas.
+//   - 02/12 (zip do autor): Primeira Runa d'O Mago 🜾, Décima Runa d'O Julgamento 𐅲, Décima Quinta Runa d'A Torre 𐅰, Décima Sétima
+//     Runa d'A Estrela 𐅦 e Décima Sétima Runa d'O Sol 𐅉, cada desenho no código da casa da planilha; e a Primeira Runa d'O Imperador ᚦ.
+// Runa nova da planilha (ou desenho novo, zip "Ninth Rune of The Star.png" / "Décima Sétima Runa d'O Sol.png"…): skill hc-runas.
+//
+// Cor e brilho no mouse (02/12, "Hover Runas.pdf" do autor): `cor` e `brilho` de cada presença; o CSS de EstiloDoEditor.astro tem uma
+// regra por presença (tests/presencas.test.ts confere que bate com esta tabela).
 //
 // A Décima Sexta Runa d'O Mundo é o Ⱍ (U+2C1D), a pedido do autor em 01/12 (na planilha a casa ainda estava vazia).
 //
@@ -21,33 +26,40 @@ export interface Presenca {
   numero: number;
   en: string;
   pt: string;
+  /**
+   * A cor da runa e a do brilho em volta dela quando o mouse passa por cima, SÓ no painel de runas dos comentários (no texto do
+   * comentário, não: pedido do autor de 02/12): o "Hover Runas.pdf" do autor, 02/12/2026. O Louco não tem (nenhuma runa d'O Louco
+   * no site ainda).
+   */
+  cor?: string;
+  brilho?: string;
   /** runas[0] = a Primeira Runa; "" = casa vazia da planilha. */
   runas: readonly string[];
 }
 
 export const PRESENCAS: readonly Presenca[] = [
   { numero: 0, en: "The Fool", pt: "O Louco", runas: [] },
-  { numero: 1, en: "The Mage", pt: "O Mago", runas: ["🜾"] },
-  { numero: 2, en: "The High Priestess", pt: "A Sacerdotisa", runas: ["✝", "✡"] },
-  { numero: 3, en: "The Empress", pt: "A Imperatriz", runas: ["ᛁ", "⚴", "ᚻ"] },
-  { numero: 4, en: "The Emperor", pt: "O Imperador", runas: ["ᚦ", "♂", "ᛗ", "ᛋ"] },
-  { numero: 5, en: "The Hierophant", pt: "O Hierofante", runas: ["ᚩ", "҂", "𐦝", "✓", "ᛟ"] },
-  { numero: 6, en: "The Lovers", pt: "Os Amantes", runas: ["心", "♡", "ᛃ", "𐤉", "𐤚", "₪"] },
-  { numero: 7, en: "The Chariot", pt: "O Carro", runas: ["⚷", "Т", "¥", "𑢫", "く", "모", "ᗐ"] },
-  { numero: 8, en: "The Strength", pt: "A Força", runas: ["ᚣ", "弓", "♐", "ᚸ", "エ", "ꑭ", "⼒", "Ⱝ"] },
-  { numero: 9, en: "The Hermit", pt: "O Eremita", runas: ["🜁", "⍾", "虫", "⍕", "Κ", "U", "ᛏ", "ᚱ", "♅"] },
-  { numero: 10, en: "The Wheel of Fortune", pt: "A Roda da Fortuna", runas: ["Ω", "𝈒", "🜤", "۞", "ᚹ", "𒇫", "𐅜", "Ⱋ", "𐋄", "ਲ"] },
-  { numero: 11, en: "The Justice", pt: "A Justiça", runas: ["Γ", "⌗", "J", "♎", "⋋", "◫", "𐦚", "⑁", "𖩐", "⏃", "ⵇ"] },
-  { numero: 12, en: "The Hanged Man", pt: "O Enforcado", runas: ["𑢾", "🝀", "🝂", "Ꮦ", "Ю", "Υ", "♇", "Ж", "ʔ", "⍽", "𐰤", "И"] },
-  { numero: 13, en: "The Death", pt: "A Morte", runas: ["🜂", "火", "ᚳ", "Σ", "\uE000", "𐌄", "Ξ", "F", "ᛠ", "⧮", "🝃", "🝘", "ᛈ"] },
-  { numero: 14, en: "The Temperance", pt: "A Temperança", runas: ["ᚫ", "平", "☮", "V", "ᛝ", "𐌎", "Ֆ", "ㄘ", "ⵎ", "𑢬", "⬡", "ᱵ", "ʒ", "Ⱊ"] },
-  { numero: 15, en: "The Devil", pt: "O Diabo", runas: ["🜍", "⛧", "卍", "⊥", "🝪", "ᛣ", "П", "Ł", "ᔨ", "⸸", "𐩼", "𑫋", "𐅥", "𐘲", "ᚾ"] },
-  { numero: 16, en: "The Tower", pt: "A Torre", runas: ["☐", "Η", "⋉", "🝧", "Ѧ", "⬡", "ᛤ", "⛉", "𐌇", "ᛄ", "᭻", "𐌙", "⛩", "ᚬ", "𐅰", "⎍"] },
-  { numero: 17, en: "The Star", pt: "A Estrela", runas: ["⧰", "✧", "🜨", "√", "⊹", "𐌌", "⚼", "Z", "夕", "‡", "𑫐", "🜎", "Ⰾ", "𐘇", "𐰭", "𐰰", "𐅦"] },
-  { numero: 18, en: "The Moon", pt: "A Lua", runas: ["🜄", "♆", "ட", "ᛖ", "ᛡ", "𐰢", "水", "ᛒ", "ᛇ", "世", "ᚠ", "Ꭲ", "♮", "ᛚ", "♊", "⚺", "☽", "月"] },
-  { numero: 19, en: "The Sun", pt: "O Sol", runas: ["☼", "ᚿ", "ꮤ", "ᛞ", "☉", "🜶", "ፔ", "P", "ⵅ", "Ꮨ", "Ⰱ", "𐊙", "光", "⌥", "𐰔", "ｻ", "𐅉", "𐩹", "𑢴"] },
-  { numero: 20, en: "The Judgement", pt: "O Julgamento", runas: ["Λ", "🜙", "D", "𑢶", "꓀", "𐱃", "Ϝ", "⌤", "𐙎", "𐅲", "🜏", "𐤎", "𑢥", "𑫏", "Ⴇ", "Ⴤ", "Ꮵ", "Ꮻ", "Ꭽ", "𑢿"] },
-  { numero: 21, en: "The World", pt: "O Mundo", runas: ["🜃", "🜲", "◇", "ᛥ", "土", "山", "ᚷ", "⩜", "♁", "⑄", "ク", "𖦐", "ᛮ", "Ⱌ", "𐔙", "Ⱍ", "Ⱅ", "𑀒", "∞", "𝆦", "⧖"] },
+  { numero: 1, en: "The Mage", pt: "O Mago", cor: "#27a2f1", brilho: "#27a2f1", runas: ["🜾"] },
+  { numero: 2, en: "The High Priestess", pt: "A Suma Sacerdotisa", cor: "#ffffff", brilho: "#efe034", runas: ["✝", "✡"] },
+  { numero: 3, en: "The Empress", pt: "A Imperatriz", cor: "#bffcfd", brilho: "#bffcfd", runas: ["ᛁ", "⚴", "ᚻ"] },
+  { numero: 4, en: "The Emperor", pt: "O Imperador", cor: "#ffffff", brilho: "#72fdff", runas: ["ᚦ", "♂", "ᛗ", "ᛋ"] },
+  { numero: 5, en: "The Hierophant", pt: "O Hierofante", cor: "#faffda", brilho: "#98ed2b", runas: ["ᚩ", "҂", "𐦝", "✓", "ᛟ"] },
+  { numero: 6, en: "The Lovers", pt: "Os Amantes", cor: "#f072ff", brilho: "#f072ff", runas: ["心", "♡", "ᛃ", "𐤉", "𐤚", "₪"] },
+  { numero: 7, en: "The Chariot", pt: "A Carruagem", cor: "#8a28e5", brilho: "#8a28e5", runas: ["⚷", "Т", "¥", "𑢫", "く", "모", "ᗐ"] },
+  { numero: 8, en: "The Strength", pt: "A Força", cor: "#b81c1c", brilho: "#b81c1c", runas: ["ᚣ", "弓", "♐", "ᚸ", "エ", "ꑭ", "⼒", "Ⱝ"] },
+  { numero: 9, en: "The Hermit", pt: "O Eremita", cor: "#bda2da", brilho: "#bda2da", runas: ["🜁", "⍾", "虫", "⍕", "Κ", "U", "ᛏ", "ᚱ", "♅"] },
+  { numero: 10, en: "The Wheel of Fortune", pt: "A Roda da Fortuna", cor: "#ff3a84", brilho: "#ff3a84", runas: ["Ω", "𝈒", "🜤", "۞", "ᚹ", "𒇫", "𐅜", "Ⱋ", "𐋄", "ਲ"] },
+  { numero: 11, en: "The Justice", pt: "A Justiça", cor: "#61c0ec", brilho: "#61c0ec", runas: ["Γ", "⌗", "J", "♎", "⋋", "◫", "𐦚", "⑁", "𖩐", "⏃", "ⵇ"] },
+  { numero: 12, en: "The Hanged Man", pt: "O Enforcado", cor: "#516d4d", brilho: "#516d4d", runas: ["𑢾", "🝀", "🝂", "Ꮦ", "Ю", "Υ", "♇", "Ж", "ʔ", "⍽", "𐰤", "И"] },
+  { numero: 13, en: "The Death", pt: "A Morte", cor: "#141414", brilho: "#820509", runas: ["🜂", "火", "ᚳ", "Σ", "\uE000", "𐌄", "Ξ", "F", "ᛠ", "⧮", "🝃", "🝘", "ᛈ"] },
+  { numero: 14, en: "The Temperance", pt: "A Temperança", cor: "#e5ec21", brilho: "#e5ec21", runas: ["ᚫ", "平", "☮", "V", "ᛝ", "𐌎", "Ֆ", "ㄘ", "ⵎ", "𑢬", "⬡", "ᱵ", "ʒ", "Ⱊ"] },
+  { numero: 15, en: "The Devil", pt: "O Diabo", cor: "#000000", brilho: "#4510cb", runas: ["🜍", "⛧", "卍", "⊥", "🝪", "ᛣ", "П", "Ł", "ᔨ", "⸸", "𐩼", "𑫋", "𐅥", "𐘲", "ᚾ"] },
+  { numero: 16, en: "The Tower", pt: "A Torre", cor: "#91d73e", brilho: "#90e358", runas: ["☐", "Η", "⋉", "🝧", "Ѧ", "⬡", "ᛤ", "⛉", "𐌇", "ᛄ", "᭻", "𐌙", "⛩", "ᚬ", "𐅰", "⎍"] },
+  { numero: 17, en: "The Star", pt: "A Estrela", cor: "#c8d2ff", brilho: "#0e2cb0", runas: ["⧰", "✧", "🜨", "√", "⊹", "𐌌", "⚼", "Z", "夕", "‡", "𑫐", "🜎", "Ⰾ", "𐘇", "𐰭", "𐰰", "𐅦"] },
+  { numero: 18, en: "The Moon", pt: "A Lua", cor: "#23e0a4", brilho: "#23e0a4", runas: ["🜄", "♆", "ட", "ᛖ", "ᛡ", "𐰢", "水", "ᛒ", "ᛇ", "世", "ᚠ", "Ꭲ", "♮", "ᛚ", "♊", "⚺", "☽", "月"] },
+  { numero: 19, en: "The Sun", pt: "O Sol", cor: "#f38e18", brilho: "#f38e18", runas: ["☼", "ᚿ", "ꮤ", "ᛞ", "☉", "🜶", "ፔ", "P", "ⵅ", "Ꮨ", "Ⰱ", "𐊙", "光", "⌥", "𐰔", "ｻ", "𐅉", "𐩹", "𑢴"] },
+  { numero: 20, en: "The Judgement", pt: "O Julgamento", cor: "#fae99b", brilho: "#ffdf48", runas: ["Λ", "🜙", "D", "𑢶", "꓀", "𐱃", "Ϝ", "⌤", "𐙎", "𐅲", "🜏", "𐤎", "𑢥", "𑫏", "Ⴇ", "Ⴤ", "Ꮵ", "Ꮻ", "Ꭽ", "𑢿"] },
+  { numero: 21, en: "The World", pt: "O Mundo", cor: "#bcf374", brilho: "#98ed2b", runas: ["🜃", "🜲", "◇", "ᛥ", "土", "山", "ᚷ", "⩜", "♁", "⑄", "ク", "𖦐", "ᛮ", "Ⱌ", "𐔙", "Ⱍ", "Ⱅ", "𑀒", "∞", "𝆦", "⧖"] },
 ];
 
 /**
@@ -55,7 +67,7 @@ export const PRESENCAS: readonly Presenca[] = [
  * work.json). O painel de runas dos comentários mostra só estas, na ordem das presenças. tests/presencas.test.ts confere que esta lista
  * é exatamente a do site (runa nova no fundo ou numa estrela = acrescentar aqui também).
  */
-export const RUNAS_DO_SITE = "✝✡ᛁ⚴ᚻᛗᛋᛟᚩ҂ᛃ𐤉Т모ᗐᚣ♐ᚸエꑭⰝ🜁Γᚱᛏ🜂⬡🜄🜃Λᛖ⧮⧰ᛚ𐩹ᛮ𐱃Ⰱ𐊙𑢶⚼ПŁᔨᚫΥ🝂🝘🝃FΣ𐌄Κ𐰤⌗🝧Ѧᛤ⛉𐌇ᛄ𐌙᭻⛩ᚬ⎍ᛇᛒⵅᛞꮤ𐘇𐰭𐤎꓀土◇⧖ᚷ🜲ᛡ⊥‡◫⋋⏃Иᚳ𐰔⌥ᛝᚹ𝈒𐙎⌤𑀒𝆦山ᛥ🜙√⊹𐌌⋉𐌎🜍ᛠ虫弓⼒Ⱝ心🝪𐘲ᚾ𖦐𐔙ᛈ\uE000𐤚☼Ξ🜎𐰰ⵎ𑢬ⵇ𐋄⚺平☐𐦚⑁¥🝀𑢾⛧";
+export const RUNAS_DO_SITE = "✝✡ᛁ⚴ᚻᛗᛋᛟᚩ҂ᛃ𐤉Т모ᗐᚣ♐ᚸエꑭⰝ🜁Γᚱᛏ🜂⬡🜄🜃Λᛖ⧮⧰ᛚ𐩹ᛮ𐱃Ⰱ𐊙𑢶⚼ПŁᔨᚫΥ🝂🝘🝃FΣ𐌄Κ𐰤⌗🝧Ѧᛤ⛉𐌇ᛄ𐌙᭻⛩ᚬ⎍ᛇᛒⵅᛞꮤ𐘇𐰭𐤎꓀土◇⧖ᚷ🜲ᛡ⊥‡◫⋋⏃Иᚳ𐰔⌥ᛝᚹ𝈒𐙎⌤𑀒𝆦山ᛥ🜙√⊹𐌌⋉𐌎🜍ᛠ虫弓⼒Ⱝ心🝪𐘲ᚾ𖦐𐔙ᛈ\uE000𐤚☼Ξ🜎𐰰ⵎ𑢬ⵇ𐋄⚺平☐𐦚⑁¥🝀𑢾🜾𐅲𐅰𐅦𐅉ᚦ⛧";
 
 /**
  * 02/12/2026 (pedido do autor): runas que vão SÓ para a aba de runas dos comentários, nunca para o fundo do site (por isso não estão
@@ -112,11 +124,21 @@ export function nomeDaRuna(presenca: Presenca, numero: number, lang: string): st
   return `${ORDINAIS_EN[numero - 1] ?? numero} Rune of ${presenca.en}`;
 }
 
-/** A runa pelo nome do arquivo do autor: "Ninth Rune of The Star.png" → { presença, número } (para a skill hc-runas). */
+/**
+ * A runa pelo nome do arquivo do autor, em inglês ("Ninth Rune of The Star.png") ou em português ("Décima Sétima Runa d'O Sol.png",
+ * como no zip de 02/12) → { presença, número } (para a skill hc-runas).
+ */
 export function runaPeloNome(nome: string): { presenca: Presenca; numero: number } | null {
-  const m = nome.replace(/\.[a-z]+$/i, "").trim().match(/^([A-Za-z-]+) Rune of (.+)$/);
-  if (!m) return null;
-  const numero = ORDINAIS_EN.findIndex((o) => o.toLowerCase() === (m[1] ?? "").toLowerCase()) + 1;
-  const presenca = PRESENCAS.find((p) => p.en.toLowerCase() === (m[2] ?? "").trim().toLowerCase());
+  const base = nome.normalize("NFC").replace(/\.[a-z]+$/i, "").trim();
+  const en = base.match(/^([A-Za-z-]+) Rune of (.+)$/);
+  if (en) {
+    const numero = ORDINAIS_EN.findIndex((o) => o.toLowerCase() === (en[1] ?? "").toLowerCase()) + 1;
+    const presenca = PRESENCAS.find((p) => p.en.toLowerCase() === (en[2] ?? "").trim().toLowerCase());
+    return numero > 0 && presenca ? { presenca, numero } : null;
+  }
+  const pt = base.match(/^(.+?) Runa d['’](.+)$/);
+  if (!pt) return null;
+  const numero = ORDINAIS_PT.findIndex((o) => o.toLowerCase() === (pt[1] ?? "").trim().toLowerCase()) + 1;
+  const presenca = PRESENCAS.find((p) => p.pt.toLowerCase() === (pt[2] ?? "").trim().toLowerCase());
   return numero > 0 && presenca ? { presenca, numero } : null;
 }

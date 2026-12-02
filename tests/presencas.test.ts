@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 // As presenças e as runas (01/12/2026, pedido do autor): a planilha "Runas" do autor em src/scripts/comentarios/presencas.ts, a aba de
 // runas do painel de emojis dos comentários (na ordem das presenças, com separadores) e a fonte própria "Hate Cycle Runas".
 import { readFileSync, readdirSync } from "node:fs";
@@ -5,6 +6,7 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { RUNES, RUNES_TEXT_PRES } from "../src/lib/runas";
 import { GRUPOS_DE_EMOJIS } from "../src/scripts/comentarios/emojis";
+import { corpoDoComentario } from "../src/scripts/comentarios/midia";
 import {
   PRESENCAS,
   RUNAS_COM_SELETOR_DE_TEXTO,
@@ -17,6 +19,8 @@ import {
 } from "../src/scripts/comentarios/presencas";
 
 const RAIZ = join(__dirname, "..");
+/** As runas que são desenhos do autor na fonte "Hate Cycle Runas" (tools/gerar_fonte_das_runas_proprias.py). */
+const DESENHOS = ["\uE000", "𐤚", "☼", "🜾", "𐅲", "𐅰", "𐅦", "𐅉", "ᚦ"];
 const semSeletor = (s: string) => s.replace(/[︎️]/g, "");
 
 function runasDasEstrelas(): string[] {
@@ -55,7 +59,13 @@ describe("a tabela das presenças", () => {
     // ⬡ está em duas presenças: a do site é a d'A Temperança (11ª)
     expect(runaPorSimbolo("⬡︎")).toMatchObject({ presenca: { en: "The Temperance" }, numero: 11 });
   });
-  test("o nome do arquivo do autor vira a runa (para a skill hc-runas)", () => {
+  test("o nome do arquivo do autor vira a runa (para a skill hc-runas), em inglês ou em português", () => {
+    expect(runaPeloNome("Décima Sétima Runa d'O Sol.png")).toMatchObject({ presenca: { en: "The Sun" }, numero: 17 });
+    expect(runaPeloNome("De\u0301cima Quinta Runa d'A Torre.png")).toMatchObject({ presenca: { en: "The Tower" }, numero: 15 });
+    expect(runaPeloNome("Primeira Runa d'O Mago.png")).toMatchObject({ presenca: { en: "The Mage" }, numero: 1 });
+    expect(runaPeloNome("Quinta Runa d'Os Amantes.png")).toMatchObject({ presenca: { en: "The Lovers" }, numero: 5 });
+    expect(runaPeloNome("Segunda Runa d'A Suma Sacerdotisa.png")).toMatchObject({ presenca: { en: "The High Priestess" }, numero: 2 });
+    expect(runaPeloNome("Primeira Runa d'O Ninguém.png")).toBeNull();
     expect(runaPeloNome("Ninth Rune of The Star.png")).toMatchObject({ presenca: { en: "The Star" }, numero: 9 });
     expect(runaPeloNome("First Rune of The Mage.png")).toMatchObject({ presenca: { en: "The Mage" }, numero: 1 });
     expect(runaPeloNome("Twenty-first Rune of The World.png")).toMatchObject({ presenca: { en: "The World" }, numero: 21 });
@@ -81,10 +91,11 @@ describe("as runas do site", () => {
 describe("a aba de runas do painel de emojis", () => {
   const blocos = blocosDeRunas();
   const aba = GRUPOS_DE_EMOJIS.find((g) => g.id === "runas");
-  test("começa com ✝ (a Primeira Runa d'A Sacerdotisa; a d'O Mago ainda não está no site), depois ✡︎, depois ᛁ", () => {
-    expect(aba?.lista.slice(0, 3)).toEqual(["✝︎", "✡︎", "ᛁ"]);
-    expect(blocos[0]?.presenca.en).toBe("The High Priestess");
-    expect(blocos[1]?.runas.map((r) => r.simbolo)).toEqual(["ᛁ", "⚴︎", "ᚻ"]);
+  test("começa com 🜾 (a Primeira Runa d'O Mago, desde 02/12), depois ✝ (a Primeira d'A Suma Sacerdotisa), ✡︎ e ᛁ", () => {
+    expect(aba?.lista.slice(0, 4)).toEqual(["🜾", "✝︎", "✡︎", "ᛁ"]);
+    expect(blocos[0]?.presenca.en).toBe("The Mage");
+    expect(blocos[1]?.presenca.en).toBe("The High Priestess");
+    expect(blocos[2]?.runas.map((r) => r.simbolo)).toEqual(["ᛁ", "⚴︎", "ᚻ"]);
   });
   test("blocos na ordem das presenças, runas na ordem do número, cada runa uma vez", () => {
     const numeros = blocos.map((b) => b.presenca.numero);
@@ -110,16 +121,66 @@ describe("a aba de runas do painel de emojis", () => {
     expect(mundo && nomeDaRuna(mundo.presenca, mundo.numero, "pt")).toBe("Décima Sexta Runa d'O Mundo");
     expect(new Set(aba?.lista.map(semSeletor))).toEqual(new Set([...Array.from(RUNAS_DO_SITE), ...Array.from(RUNAS_SO_NO_PAINEL)].filter((r) => naPlanilha.has(r))));
   });
-  test("os três desenhos próprios estão na aba", () => {
-    expect(aba?.lista).toEqual(expect.arrayContaining(["", "𐤚", "☼"]));
+  test("os desenhos próprios estão na aba (e no fundo do site)", () => {
+    expect(aba?.lista).toEqual(expect.arrayContaining(DESENHOS));
+    expect(Array.from(RUNES)).toEqual(expect.arrayContaining(DESENHOS));
   });
 });
 
 describe("a fonte própria Hate Cycle Runas", () => {
-  test("só tem os três códigos dos desenhos (nenhuma letra), e o CSS do site diz o mesmo", () => {
+  test("só tem os códigos dos desenhos (nenhuma letra), e o CSS do site diz o mesmo", () => {
     const cobertura = JSON.parse(readFileSync(join(RAIZ, "src/assets/fontes/runas/cobertura.json"), "utf8")) as { familia: string; glifos: string[] }[];
-    expect(cobertura.find((c) => c.familia === "Hate Cycle Runas")?.glifos).toEqual(["263C", "E000", "1091A"]);
+    const codigos = DESENHOS.map((d) => d.codePointAt(0)!).sort((a, b) => a - b);
+    expect(cobertura.find((c) => c.familia === "Hate Cycle Runas")?.glifos.map((g) => parseInt(g, 16)).sort((a, b) => a - b)).toEqual(codigos);
     const css = readFileSync(join(RAIZ, "src/styles/fontes-das-runas.css"), "utf8");
-    expect(css).toMatch(/font-family: "Hate Cycle Runas";[^}]*unicode-range: U\+263C,U\+E000,U\+1091A;/);
+    const faixa = css.match(/font-family: "Hate Cycle Runas";[^}]*unicode-range: ([^;]+);/)?.[1] ?? "";
+    expect(faixa).not.toMatch(/U\+(4[1-9A-F]|5[0-9A]|6[1-9A-F]|7[0-9A])\b/); // nenhuma letra A–Z / a–z
+    for (const c of codigos) expect(faixa.split(",").some((p) => {
+      const [ini, fim] = p.replace(/U\+/g, "").split("-").map((x) => parseInt(x, 16));
+      return c >= ini! && c <= (fim ?? ini!);
+    })).toBe(true);
+  });
+  test("02/12: os desenhos do zip têm os nomes certos (o código é o da casa da planilha)", () => {
+    const nomes = (s: string) => {
+      const r = runaPorSimbolo(s);
+      return r && nomeDaRuna(r.presenca, r.numero, "pt");
+    };
+    expect(nomes("🜾")).toBe("Primeira Runa d'O Mago");
+    expect(nomes("𐅲")).toBe("Décima Runa d'O Julgamento");
+    expect(nomes("𐅰")).toBe("Décima Quinta Runa d'A Torre");
+    expect(nomes("𐅦")).toBe("Décima Sétima Runa d'A Estrela");
+    expect(nomes("𐅉")).toBe("Décima Sétima Runa d'O Sol");
+    expect(nomes("ᚦ")).toBe("Primeira Runa d'O Imperador");
+  });
+});
+
+describe("a cor e o brilho de cada presença no mouse (02/12, Hover Runas.pdf)", () => {
+  test("as cores do autor (algumas conferidas uma a uma) e os nomes em português dele", () => {
+    const p = (n: number) => PRESENCAS[n]!;
+    expect([p(1).cor, p(1).brilho]).toEqual(["#27a2f1", "#27a2f1"]);
+    expect([p(2).pt, p(2).cor, p(2).brilho]).toEqual(["A Suma Sacerdotisa", "#ffffff", "#efe034"]);
+    expect([p(7).pt, p(7).cor]).toEqual(["A Carruagem", "#8a28e5"]);
+    expect([p(13).cor, p(13).brilho]).toEqual(["#141414", "#820509"]);
+    expect([p(17).cor, p(17).brilho]).toEqual(["#c8d2ff", "#0e2cb0"]);
+    expect([p(21).cor, p(21).brilho]).toEqual(["#bcf374", "#98ed2b"]);
+    expect(p(0).cor).toBeUndefined();
+    for (const x of PRESENCAS.slice(1)) {
+      expect(x.cor).toMatch(/^#[0-9a-f]{6}$/);
+      expect(x.brilho).toMatch(/^#[0-9a-f]{6}$/);
+    }
+  });
+  test("o CSS (EstiloDoEditor.astro) tem uma regra por presença, com as mesmas cores, só para os botões do painel", () => {
+    const css = readFileSync(join(RAIZ, "src/components/EstiloDoEditor.astro"), "utf8");
+    const regras = [...css.matchAll(/\.c-emoji\[data-presenca="(\d+)"\] \{ --runa-cor: (#[0-9a-f]{6}); --runa-brilho: (#[0-9a-f]{6}); \}/g)];
+    expect(regras.map((m) => [Number(m[1]), m[2], m[3]])).toEqual(PRESENCAS.filter((p) => p.cor).map((p) => [p.numero, p.cor, p.brilho]));
+    // a linha entre presenças não ocupa espaço (02/12): largura zero, desenhada por cima do vão
+    expect(css).toMatch(/\.c-divisa \{[^}]*width: 0;[^}]*margin: 0;/);
+  });
+  test("só no painel: o texto do comentário continua um nó de texto só, mesmo com runas (pedido do autor de 02/12)", () => {
+    const T = { spoiler: "s", gif: "g", imagem: "i", ampliar: "a" };
+    const corpo = corpoDoComentario("eu ☼ tu ᛁ 🜾", "https://x.supabase.co", T);
+    expect(corpo.childNodes).toHaveLength(1);
+    expect(corpo.childNodes[0]?.nodeType).toBe(3);
+    expect(corpo.querySelector("[data-presenca]")).toBeNull();
   });
 });

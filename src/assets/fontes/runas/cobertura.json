@@ -3,11 +3,17 @@
   "familia": "Hate Cycle Runas",
   "arquivo": "hate-cycle-runas-runas.woff2",
   "glifos": [
+   "16A6",
    "263C",
    "E000",
-   "1091A"
+   "10149",
+   "10166",
+   "10170",
+   "10172",
+   "1091A",
+   "1F73E"
   ],
-  "bytes": 528
+  "bytes": 788
  },
  {
   "familia": "Noto Sans",

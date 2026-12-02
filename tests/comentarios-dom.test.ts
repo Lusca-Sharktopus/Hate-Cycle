@@ -684,12 +684,16 @@ describe("comentários formatados (10/11): marcas viram elementos do código; HT
     // a aba das runas
     [...document.querySelectorAll<HTMLButtonElement>(".c-painel-emojis .c-aba")].find((b) => b.dataset["grupo"] === "runas")?.click();
     expect(document.querySelector(".c-grade-emojis")?.classList.contains("c-runas")).toBe(true);
-    // 01/12: em ordem de presença, com o nome da runa no título e uma linha entre as presenças (✡︎ | ᛁ)
+    // 01/12: em ordem de presença, com o nome da runa no título e uma linha entre as presenças (🜾 | ✝︎ ✡︎ | ᛁ); 02/12: a Primeira Runa
+    // d'O Mago (🜾) abre a aba, e cada runa leva o número da presença (cor e brilho no mouse)
     const botoesDeRunas = [...document.querySelectorAll<HTMLButtonElement>(".c-grade-emojis .c-emoji")];
-    expect(botoesDeRunas[0]?.title).toMatch(/^(Primeira Runa d'A Sacerdotisa|First Rune of The High Priestess)$/);
-    expect(botoesDeRunas[1]?.nextElementSibling?.classList.contains("c-divisa")).toBe(true);
-    expect(botoesDeRunas[0]?.nextElementSibling?.classList.contains("c-divisa")).toBe(false);
-    document.querySelector<HTMLButtonElement>(".c-grade-emojis .c-emoji")?.click();
+    expect(botoesDeRunas[0]?.title).toMatch(/^(Primeira Runa d'O Mago|First Rune of The Mage)$/);
+    expect(botoesDeRunas[1]?.title).toMatch(/^(Primeira Runa d'A Suma Sacerdotisa|First Rune of The High Priestess)$/);
+    expect(botoesDeRunas[0]?.nextElementSibling?.classList.contains("c-divisa")).toBe(true);
+    expect(botoesDeRunas[1]?.nextElementSibling?.classList.contains("c-divisa")).toBe(false);
+    expect(botoesDeRunas[2]?.nextElementSibling?.classList.contains("c-divisa")).toBe(true);
+    expect(botoesDeRunas.slice(0, 3).map((b) => b.getAttribute("data-presenca"))).toEqual(["1", "2", "2"]);
+    botoesDeRunas[1]?.click();
     expect(campo.value).toBe("olá mundo😀✝\uFE0E");
     conferirSoElementosDoCodigo();
     document.querySelector<HTMLFormElement>(".c-bar")?.requestSubmit();

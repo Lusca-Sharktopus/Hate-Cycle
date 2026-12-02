@@ -346,11 +346,17 @@ export function montarEditor(campo: HTMLTextAreaElement, o: OpcoesDoEditor): Edi
       // 01/12: na aba de runas, uma linha fina em pé entre as runas de uma presença e as da próxima (ver presencas.ts)
       const fimDeBloco = new Set((g.blocos ?? []).slice(0, -1).map((b) => b.runas[b.runas.length - 1]?.simbolo));
       for (const e of g.lista) {
-        // runa: o nome dela no título ("Segunda Runa d'O Hierofante"); emoji: o próprio emoji
+        // runa: o nome dela no título ("Segunda Runa d'O Hierofante") e a presença; emoji: o próprio emoji
         const runa = RUNAS_DO_PAINEL.has(e) ? runaPorSimbolo(e) : null;
         grade.appendChild(
           el("button", {
-            attrs: { type: "button", class: "c-emoji", title: runa ? nomeDaRuna(runa.presenca, runa.numero, o.lang) : e },
+            attrs: {
+              type: "button",
+              class: "c-emoji",
+              title: runa ? nomeDaRuna(runa.presenca, runa.numero, o.lang) : e,
+              // 02/12: a presença, para a cor e o brilho do mouse (EstiloDoEditor.astro)
+              ...(runa?.presenca.cor ? { "data-presenca": String(runa.presenca.numero) } : {}),
+            },
             texto: e,
             ao: {
               mousedown: (ev) => ev.preventDefault(),
