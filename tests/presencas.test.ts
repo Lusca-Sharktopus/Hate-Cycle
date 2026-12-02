@@ -20,7 +20,7 @@ import {
 
 const RAIZ = join(__dirname, "..");
 /** As runas que são desenhos do autor na fonte "Hate Cycle Runas" (tools/gerar_fonte_das_runas_proprias.py). */
-const DESENHOS = ["\uE000", "𐤚", "☼", "🜾", "𐅲", "𐅰", "𐅦", "𐅉", "ᚦ", ...Array.from("⸸♂𐩼☉🜶☮♅♁ᏫᎭᏖЮΩ🜤⍾⚷⍕♡۞")];
+const DESENHOS = ["\uE000", "𐤚", "☼", "🜾", "𐅲", "𐅰", "𐅦", "𐅉", "ᚦ", ...Array.from("⸸♂𐩼☉🜶☮♅♁ᏫᎭᏖЮΩ🜤⍾⚷⍕♡۞𐦝")];
 const semSeletor = (s: string) => s.replace(/[︎️]/g, "");
 
 function runasDasEstrelas(): string[] {
@@ -173,6 +173,7 @@ describe("a fonte própria Hate Cycle Runas", () => {
     expect(nomes("⍕")).toBe("Quarta Runa d'O Eremita");
     expect(nomes("♡")).toBe("Segunda Runa d'Os Amantes");
     expect(nomes("۞")).toBe("Quarta Runa d'A Roda da Fortuna");
+    expect(nomes("𐦝")).toBe("Terceira Runa d'O Hierofante");
   });
 });
 

@@ -154,6 +154,14 @@ def estrela_de_8():
     )
 
 
+def olho_de_horus(a=165):
+    """𐦝 Terceira Runa d'O Hierofante: do olho de Hórus fica SÓ o olho (sem sobrancelha, traço do canto e linhas de baixo), um losango
+    achatado; a pupila vazada tem como lados de cima as próprias linhas da pálpebra, então dentro do olho só aparece o "V" de baixo
+    dela, com a mesma inclinação (4 versões revisadas pelo autor, 02/12)."""
+    k = 150 / 290
+    return uniao(anel((40, 450), (330, 600), (620, 450), (330, 300)), linha((330 - a, 600 - k * a), (330, 600 - 2 * k * a), (330 + a, 600 - k * a)))
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -178,4 +186,6 @@ GEOMETRIAS = [
     ("uni2355", 0x2355, eremita_4(), "Quarta Runa d'O Eremita"),
     ("uni2661", 0x2661, coracao(), "Segunda Runa d'Os Amantes"),
     ("uni06DE", 0x06DE, estrela_de_8(), "Quarta Runa d'A Roda da Fortuna"),
+    # 02/12 em diante: as que faltavam da planilha, uma por uma, cada uma aprovada pelo autor antes de entrar
+    ("u1099D", 0x1099D, olho_de_horus(), "Terceira Runa d'O Hierofante"),
 ]
