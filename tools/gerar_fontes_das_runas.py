@@ -14,7 +14,7 @@ Como rodar (precisa de `pip install fonttools brotli` e dos pacotes @fontsource 
   for p in noto-sans noto-sans-symbols noto-sans-symbols-2 noto-sans-math noto-sans-runic noto-sans-cherokee noto-sans-kr noto-sans-jp \\
            noto-sans-yi noto-sans-phoenician noto-sans-glagolitic noto-sans-tifinagh noto-sans-balinese noto-sans-canadian-aboriginal \\
            noto-sans-old-turkic noto-sans-old-italic noto-sans-lycian noto-sans-linear-a noto-sans-old-south-arabian noto-sans-warang-citi noto-sans-brahmi noto-music \\
-           noto-sans-bamum noto-sans-elbasan; do
+           noto-sans-bamum noto-sans-elbasan noto-sans-carian noto-sans-meroitic; do
     npm pack @fontsource/$p@5.3.0 --silent; done          # (noto-sans-kr e -jp: @5.3.1)
   for f in *.tgz; do mkdir -p x/${f%.tgz}; tar xzf $f -C x/${f%.tgz} --strip-components=1; done
   python3 tools/gerar_fontes_das_runas.py --pacotes /tmp/noto/x
@@ -45,6 +45,7 @@ FAMILIAS = [
     ("Noto Sans Old South Arabian", "noto-sans-old-south-arabian"), ("Noto Sans Warang Citi", "noto-sans-warang-citi"),
     ("Noto Sans Brahmi", "noto-sans-brahmi"), ("Noto Music", "noto-music"),
     ("Noto Sans Bamum", "noto-sans-bamum"), ("Noto Sans Elbasan", "noto-sans-elbasan"),  # 03/11: 𖦐 e 𐔙
+    ("Noto Sans Carian", "noto-sans-carian"), ("Noto Sans Meroitic", "noto-sans-meroitic"),  # 02/12: 𐋄 e 𐦚
     ("Noto Sans KR", "noto-sans-kr"), ("Noto Sans JP", "noto-sans-jp"),
 ]
 

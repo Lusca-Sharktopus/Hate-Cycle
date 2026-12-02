@@ -35,18 +35,20 @@
    "393",
    "39A",
    "39B",
+   "39E",
    "3A3",
    "3A5"
   ],
-  "bytes": 700
+  "bytes": 744
  },
  {
   "familia": "Noto Sans",
   "arquivo": "noto-sans-latin.woff2",
   "glifos": [
-   "46"
+   "46",
+   "A5"
   ],
-  "bytes": 516
+  "bytes": 568
  },
  {
   "familia": "Noto Sans",
@@ -102,6 +104,7 @@
    "23C3",
    "2650",
    "26B4",
+   "26BA",
    "26BC",
    "26E7",
    "26E9",
@@ -112,15 +115,17 @@
    "1F703",
    "1F704",
    "1F70D",
+   "1F70E",
    "1F719",
    "1F732",
+   "1F740",
    "1F742",
    "1F743",
    "1F758",
    "1F767",
    "1F76A"
   ],
-  "bytes": 1580
+  "bytes": 1696
  },
  {
   "familia": "Noto Sans Symbols 2",
@@ -128,12 +133,14 @@
   "glifos": [
    "2324",
    "2325",
+   "2441",
    "25C7",
    "25EB",
+   "2610",
    "26C9",
    "2B21"
   ],
-  "bytes": 636
+  "bytes": 716
  },
  {
   "familia": "Noto Sans Math",
@@ -191,9 +198,11 @@
   "familia": "Noto Sans Tifinagh",
   "arquivo": "noto-sans-tifinagh-tifinagh.woff2",
   "glifos": [
-   "2D45"
+   "2D45",
+   "2D47",
+   "2D4E"
   ],
-  "bytes": 512
+  "bytes": 588
  },
  {
   "familia": "Noto Sans Balinese",
@@ -219,9 +228,10 @@
    "10C14",
    "10C24",
    "10C2D",
+   "10C30",
    "10C43"
   ],
-  "bytes": 572
+  "bytes": 596
  },
  {
   "familia": "Noto Sans Old Italic",
@@ -265,9 +275,11 @@
   "familia": "Noto Sans Warang Citi",
   "arquivo": "noto-sans-warang-citi-warang-citi.woff2",
   "glifos": [
-   "118B6"
+   "118AC",
+   "118B6",
+   "118BE"
   ],
-  "bytes": 432
+  "bytes": 536
  },
  {
   "familia": "Noto Sans Brahmi",
@@ -301,6 +313,30 @@
    "10519"
   ],
   "bytes": 412
+ },
+ {
+  "familia": "Noto Sans Carian",
+  "arquivo": "noto-sans-carian-carian.woff2",
+  "glifos": [
+   "102C4"
+  ],
+  "bytes": 416
+ },
+ {
+  "familia": "Noto Sans Meroitic",
+  "arquivo": "noto-sans-meroitic-meroitic.woff2",
+  "glifos": [
+   "1099A"
+  ],
+  "bytes": 520
+ },
+ {
+  "familia": "Noto Sans KR",
+  "arquivo": "noto-sans-kr-100.woff2",
+  "glifos": [
+   "5E73"
+  ],
+  "bytes": 680
  },
  {
   "familia": "Noto Sans KR",
