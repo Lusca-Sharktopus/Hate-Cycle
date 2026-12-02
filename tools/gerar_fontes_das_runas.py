@@ -21,8 +21,8 @@ Como rodar (precisa de `pip install fonttools brotli skia-pathops shapely opencv
 (Os pacotes ficam fora do projeto de propósito: o do Noto Sans JP sozinho tem 84 MB e só 3 glifos do site vêm de CJK.)
 
 Desde 02/12/2026 (pedido do autor) os recortes NÃO têm mais o desenho original das fontes: cada runa é redesenhada por
-tools/normalizar_runas.py com o mesmo tamanho (a altura das maiúsculas), centrada na altura, e com a grossura de traço igual à MÉDIA
-das grossuras de todas as runas. Por isso TODOS os recortes mudam quando entra uma runa nova (a média muda um pouco).
+tools/normalizar_runas.py com o mesmo tamanho (a altura das maiúsculas), centrada na altura, e com a mesma grossura de traço
+(GROSSURA_DO_TRACO, escolhida pelo autor: 62). Os recortes já não são o desenho das Noto.
 
 Regra de escolha (a mesma do navegador): cada runa é desenhada pela PRIMEIRA família da lista `font-family` de `.runes i`
 (src/components/Runas.astro) que tiver o glifo. Aqui, para cada glifo acha-se essa família e o recorte do pacote que o contém.
@@ -165,13 +165,14 @@ def main() -> None:
         sub.subset(fonte)
         recortados.append((nome, slug, recorte, lista, fonte, opts))
 
-    # 3. (02/12/2026, pedido do autor) todas as runas do mesmo tamanho, no mesmo lugar e com a mesma grossura de traço: a MÉDIA das
-    #    grossuras de todas (tools/normalizar_runas.py)
+    # 3. (02/12/2026, pedido do autor) todas as runas do mesmo tamanho, no mesmo lugar e com a mesma grossura de traço
+    #    (tools/normalizar_runas.py): GROSSURA_DO_TRACO, a escolhida pelo autor (sem ela, a média de todas)
     grossuras = {}
     for _, _, _, lista, fonte, _ in recortados:
         grossuras.update(normalizar_runas.medir(fonte, lista))
-    alvo = sum(grossuras.values()) / len(grossuras)
-    print(f"grossura do traço: média {alvo:.1f} (de {min(grossuras.values()):.1f} a {max(grossuras.values()):.1f}), em {len(grossuras)} runas")
+    media = sum(grossuras.values()) / len(grossuras)
+    alvo = normalizar_runas.GROSSURA_DO_TRACO or media
+    print(f"grossura do traço: {alvo:.1f} (a média das {len(grossuras)} runas é {media:.1f}; de {min(grossuras.values()):.1f} a {max(grossuras.values()):.1f})")
     for _, _, _, lista, fonte, _ in recortados:
         normalizar_runas.redesenhar(fonte, lista, alvo)
 

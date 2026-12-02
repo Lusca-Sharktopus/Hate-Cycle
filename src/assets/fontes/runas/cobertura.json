@@ -23,7 +23,7 @@
    "41F",
    "422"
   ],
-  "bytes": 608
+  "bytes": 616
  },
  {
   "familia": "Noto Sans",
@@ -32,7 +32,7 @@
    "466",
    "482"
   ],
-  "bytes": 624
+  "bytes": 616
  },
  {
   "familia": "Noto Sans",
@@ -45,7 +45,7 @@
    "3A3",
    "3A5"
   ],
-  "bytes": 792
+  "bytes": 768
  },
  {
   "familia": "Noto Sans",
@@ -62,7 +62,7 @@
   "glifos": [
    "141"
   ],
-  "bytes": 532
+  "bytes": 528
  },
  {
   "familia": "Noto Sans Runic",
@@ -99,7 +99,7 @@
    "16E5",
    "16EE"
   ],
-  "bytes": 1580
+  "bytes": 1612
  },
  {
   "familia": "Noto Sans Symbols",
@@ -131,7 +131,7 @@
    "1F767",
    "1F76A"
   ],
-  "bytes": 1756
+  "bytes": 1772
  },
  {
   "familia": "Noto Sans Symbols 2",
@@ -146,7 +146,7 @@
    "26C9",
    "2B21"
   ],
-  "bytes": 752
+  "bytes": 744
  },
  {
   "familia": "Noto Sans Math",
@@ -162,7 +162,7 @@
    "29EE",
    "29F0"
   ],
-  "bytes": 1160
+  "bytes": 1172
  },
  {
   "familia": "Noto Sans Cherokee",
@@ -170,7 +170,7 @@
   "glifos": [
    "ABA4"
   ],
-  "bytes": 516
+  "bytes": 500
  },
  {
   "familia": "Noto Sans Yi",
@@ -179,7 +179,7 @@
    "A46D",
    "A4C0"
   ],
-  "bytes": 440
+  "bytes": 436
  },
  {
   "familia": "Noto Sans Phoenician",
@@ -188,7 +188,7 @@
    "10909",
    "1090E"
   ],
-  "bytes": 600
+  "bytes": 604
  },
  {
   "familia": "Noto Sans Glagolitic",
@@ -198,7 +198,7 @@
    "2C1D",
    "2C2D"
   ],
-  "bytes": 692
+  "bytes": 684
  },
  {
   "familia": "Noto Sans Tifinagh",
@@ -208,7 +208,7 @@
    "2D47",
    "2D4E"
   ],
-  "bytes": 596
+  "bytes": 592
  },
  {
   "familia": "Noto Sans Balinese",
@@ -216,7 +216,7 @@
   "glifos": [
    "1B7B"
   ],
-  "bytes": 464
+  "bytes": 468
  },
  {
   "familia": "Noto Sans Canadian Aboriginal",
@@ -237,7 +237,7 @@
    "10C30",
    "10C43"
   ],
-  "bytes": 604
+  "bytes": 600
  },
  {
   "familia": "Noto Sans Old Italic",
@@ -257,7 +257,7 @@
   "glifos": [
    "10299"
   ],
-  "bytes": 384
+  "bytes": 400
  },
  {
   "familia": "Noto Sans Linear A",
@@ -267,7 +267,7 @@
    "10632",
    "1064E"
   ],
-  "bytes": 772
+  "bytes": 788
  },
  {
   "familia": "Noto Sans Old South Arabian",
@@ -275,7 +275,7 @@
   "glifos": [
    "10A79"
   ],
-  "bytes": 404
+  "bytes": 396
  },
  {
   "familia": "Noto Sans Warang Citi",
@@ -285,7 +285,7 @@
    "118B6",
    "118BE"
   ],
-  "bytes": 508
+  "bytes": 544
  },
  {
   "familia": "Noto Sans Brahmi",
@@ -302,7 +302,7 @@
    "1D1A6",
    "1D212"
   ],
-  "bytes": 444
+  "bytes": 452
  },
  {
   "familia": "Noto Sans Bamum",
@@ -318,7 +318,7 @@
   "glifos": [
    "10519"
   ],
-  "bytes": 424
+  "bytes": 432
  },
  {
   "familia": "Noto Sans Carian",
@@ -326,7 +326,7 @@
   "glifos": [
    "102C4"
   ],
-  "bytes": 420
+  "bytes": 416
  },
  {
   "familia": "Noto Sans Meroitic",
@@ -334,7 +334,7 @@
   "glifos": [
    "1099A"
   ],
-  "bytes": 592
+  "bytes": 564
  },
  {
   "familia": "Noto Sans KR",
@@ -342,7 +342,7 @@
   "glifos": [
    "5E73"
   ],
-  "bytes": 644
+  "bytes": 652
  },
  {
   "familia": "Noto Sans KR",
@@ -358,7 +358,7 @@
   "glifos": [
    "30A8"
   ],
-  "bytes": 600
+  "bytes": 588
  },
  {
   "familia": "Noto Sans KR",
@@ -367,7 +367,7 @@
    "5C71",
    "5FC3"
   ],
-  "bytes": 800
+  "bytes": 804
  },
  {
   "familia": "Noto Sans KR",
@@ -375,7 +375,7 @@
   "glifos": [
    "BAA8"
   ],
-  "bytes": 576
+  "bytes": 572
  },
  {
   "familia": "Noto Sans KR",
@@ -383,7 +383,7 @@
   "glifos": [
    "5F13"
   ],
-  "bytes": 660
+  "bytes": 652
  },
  {
   "familia": "Noto Sans KR",
@@ -391,7 +391,7 @@
   "glifos": [
    "534D"
   ],
-  "bytes": 576
+  "bytes": 572
  },
  {
   "familia": "Noto Sans KR",
@@ -399,7 +399,7 @@
   "glifos": [
    "2F12"
   ],
-  "bytes": 720
+  "bytes": 716
  },
  {
   "familia": "Noto Sans JP",
@@ -407,6 +407,6 @@
   "glifos": [
    "866B"
   ],
-  "bytes": 636
+  "bytes": 632
  }
 ]

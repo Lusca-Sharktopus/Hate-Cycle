@@ -6,8 +6,8 @@ aqui, nos próprios recortes que vão para o site. As fontes originais não muda
 1. Tamanho e lugar: cada runa é escalada (sem deformar) para caber numa caixa de ALTURA × LARGURA_MAXIMA unidades (a altura das
    maiúsculas, 700 de 1000), centrada na altura dessa caixa (de 0 a 700, em cima da linha de base) e com MARGEM dos dois lados. Antes,
    cada fonte punha a runa onde queria: a ᛃ pequena no meio da altura, o 𝆦 deslocado, o ⌤ e a ꑭ miúdos.
-2. Grossura: depois do tamanho, mede-se a grossura de traço de cada runa (a distância do meio do traço até a borda, × 2: ver
-   grossura()). A grossura de todas passa a ser a MÉDIA das grossuras de todas as runas: o contorno
+2. Grossura: depois do tamanho, mede-se a grossura de traço de cada runa (ver grossura()). A grossura de todas passa a ser
+   GROSSURA_DO_TRACO (62 de 1000, a escolhida pelo autor; a média de todas as runas daria ~76,5): o contorno
    de cada uma é deslocado para fora (engrossa) ou para dentro (afina) pela metade da diferença (shapely buffer, cantos em ponta).
    Tamanho e grossura juntos: o deslocamento é procurado de modo que, DEPOIS de caber de novo na caixa (engrossar aumenta a caixa, e
    caber de novo afina um pouco), a grossura dê a média.
@@ -27,6 +27,9 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from shapely.geometry import MultiPolygon, Polygon
 from shapely.geometry.polygon import orient
 
+# A grossura do traço de TODAS as runas, em unidades de 1000 (02/12/2026: o autor viu 50, 63, 76,5 = a média de todas, 90 e 105, e
+# escolheu 62). None = a média das grossuras de todas as runas.
+GROSSURA_DO_TRACO = 62
 ALTURA = 700          # a altura da caixa (as maiúsculas da Noto Sans têm ~714)
 LARGURA_MAXIMA = 950  # runa muito larga (𐅲) cabe pela largura
 MARGEM = 50           # espaço dos dois lados
