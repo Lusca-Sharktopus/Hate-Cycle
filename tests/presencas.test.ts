@@ -20,7 +20,7 @@ import {
 
 const RAIZ = join(__dirname, "..");
 /** As runas que são desenhos do autor na fonte "Hate Cycle Runas" (tools/gerar_fonte_das_runas_proprias.py). */
-const DESENHOS = ["\uE000", "𐤚", "☼", "🜾", "𐅲", "𐅰", "𐅦", "𐅉", "ᚦ"];
+const DESENHOS = ["\uE000", "𐤚", "☼", "🜾", "𐅲", "𐅰", "𐅦", "𐅉", "ᚦ", ...Array.from("⸸♂𐩼☉🜶☮♅♁ᏫᎭᏖЮΩ🜤⍾⚷⍕♡۞")];
 const semSeletor = (s: string) => s.replace(/[︎️]/g, "");
 
 function runasDasEstrelas(): string[] {
@@ -124,7 +124,7 @@ describe("a aba de runas do painel de emojis", () => {
     expect(new Set(aba?.lista.map(semSeletor))).toEqual(new Set([...Array.from(RUNAS_DO_SITE), ...Array.from(RUNAS_SO_NO_PAINEL)].filter((r) => naPlanilha.has(r))));
   });
   test("os desenhos próprios estão na aba (e no fundo do site)", () => {
-    expect(aba?.lista).toEqual(expect.arrayContaining(DESENHOS));
+    expect(aba?.lista.map(semSeletor)).toEqual(expect.arrayContaining(DESENHOS));
     expect(Array.from(RUNES)).toEqual(expect.arrayContaining(DESENHOS));
   });
 });
@@ -153,6 +153,26 @@ describe("a fonte própria Hate Cycle Runas", () => {
     expect(nomes("𐅦")).toBe("Décima Sétima Runa d'A Estrela");
     expect(nomes("𐅉")).toBe("Décima Sétima Runa d'O Sol");
     expect(nomes("ᚦ")).toBe("Primeira Runa d'O Imperador");
+    // 02/12: as desenhadas em geometria (tools/desenhos_das_runas.py), com os nomes da lista do autor
+    expect(nomes("⸸")).toBe("Décima Runa d'O Diabo");
+    expect(nomes("♂")).toBe("Segunda Runa d'O Imperador");
+    expect(nomes("𐩼")).toBe("Décima Primeira Runa d'O Diabo");
+    expect(nomes("☉")).toBe("Quinta Runa d'O Sol");
+    expect(nomes("🜶")).toBe("Sexta Runa d'O Sol");
+    expect(nomes("☮")).toBe("Terceira Runa d'A Temperança");
+    expect(nomes("♅")).toBe("Nona Runa d'O Eremita");
+    expect(nomes("♁")).toBe("Nona Runa d'O Mundo");
+    expect(nomes("Ꮻ")).toBe("Décima Oitava Runa d'O Julgamento");
+    expect(nomes("Ꭽ")).toBe("Décima Nona Runa d'O Julgamento");
+    expect(nomes("Ꮦ")).toBe("Quarta Runa d'O Enforcado");
+    expect(nomes("Ю")).toBe("Quinta Runa d'O Enforcado");
+    expect(nomes("Ω")).toBe("Primeira Runa d'A Roda da Fortuna");
+    expect(nomes("🜤")).toBe("Terceira Runa d'A Roda da Fortuna");
+    expect(nomes("⍾")).toBe("Segunda Runa d'O Eremita");
+    expect(nomes("⚷")).toBe("Primeira Runa d'A Carruagem");
+    expect(nomes("⍕")).toBe("Quarta Runa d'O Eremita");
+    expect(nomes("♡")).toBe("Segunda Runa d'Os Amantes");
+    expect(nomes("۞")).toBe("Quarta Runa d'A Roda da Fortuna");
   });
 });
 

@@ -10,6 +10,8 @@
 //   - Primeira Runa d'O Sol: ☼ (U+263C), o desenho do autor só com linhas retas.
 //   - 02/12 (zip do autor): Primeira Runa d'O Mago 🜾, Décima Runa d'O Julgamento 𐅲, Décima Quinta Runa d'A Torre 𐅰, Décima Sétima
 //     Runa d'A Estrela 𐅦 e Décima Sétima Runa d'O Sol 𐅉, cada desenho no código da casa da planilha; e a Primeira Runa d'O Imperador ᚦ.
+//   - 02/12 (descrições do autor, desenhadas em geometria: o símbolo com os círculos trocados por losangos): ⸸ ♂ 𐩼 ☉ 🜶 ☮ ♅ ♁ Ꮻ Ꭽ Ꮦ Ю Ω 🜤 ⍾ ⚷
+//     ⍕ ♡ ۞ (tools/desenhos_das_runas.py). Ω, Ю e os Cherokee são letras: num comentário, também aparecem com o desenho da runa.
 // Runa nova da planilha (ou desenho novo, zip "Ninth Rune of The Star.png" / "Décima Sétima Runa d'O Sol.png"…): skill hc-runas.
 //
 // Cor e brilho no mouse (02/12, "Hover Runas.pdf" do autor): `cor` e `brilho` de cada presença; o CSS de EstiloDoEditor.astro tem uma
@@ -67,7 +69,7 @@ export const PRESENCAS: readonly Presenca[] = [
  * work.json). O painel de runas dos comentários mostra só estas, na ordem das presenças. tests/presencas.test.ts confere que esta lista
  * é exatamente a do site (runa nova no fundo ou numa estrela = acrescentar aqui também).
  */
-export const RUNAS_DO_SITE = "✝✡ᛁ⚴ᚻᛗᛋᛟᚩ҂ᛃ𐤉Т모ᗐᚣ♐ᚸエꑭⰝ🜁Γᚱᛏ🜂⬡🜄🜃Λᛖ⧮⧰ᛚ𐩹ᛮ𐱃Ⰱ𐊙𑢶⚼ПŁᔨᚫΥ🝂🝘🝃FΣ𐌄Κ𐰤⌗🝧Ѧᛤ⛉𐌇ᛄ𐌙᭻⛩ᚬ⎍ᛇᛒⵅᛞꮤ𐘇𐰭𐤎꓀土◇⧖ᚷ🜲ᛡ⊥‡◫⋋⏃Иᚳ𐰔⌥ᛝᚹ𝈒𐙎⌤𑀒𝆦山ᛥ🜙√⊹𐌌⋉𐌎🜍ᛠ虫弓⼒Ⱝ心🝪𐘲ᚾ𖦐𐔙ᛈ\uE000𐤚☼Ξ🜎𐰰ⵎ𑢬ⵇ𐋄⚺平☐𐦚⑁¥🝀𑢾🜾𐅲𐅰𐅦𐅉ᚦ⛧";
+export const RUNAS_DO_SITE = "✝✡ᛁ⚴ᚻᛗᛋᛟᚩ҂ᛃ𐤉Т모ᗐᚣ♐ᚸエꑭⰝ🜁Γᚱᛏ🜂⬡🜄🜃Λᛖ⧮⧰ᛚ𐩹ᛮ𐱃Ⰱ𐊙𑢶⚼ПŁᔨᚫΥ🝂🝘🝃FΣ𐌄Κ𐰤⌗🝧Ѧᛤ⛉𐌇ᛄ𐌙᭻⛩ᚬ⎍ᛇᛒⵅᛞꮤ𐘇𐰭𐤎꓀土◇⧖ᚷ🜲ᛡ⊥‡◫⋋⏃Иᚳ𐰔⌥ᛝᚹ𝈒𐙎⌤𑀒𝆦山ᛥ🜙√⊹𐌌⋉𐌎🜍ᛠ虫弓⼒Ⱝ心🝪𐘲ᚾ𖦐𐔙ᛈ\uE000𐤚☼Ξ🜎𐰰ⵎ𑢬ⵇ𐋄⚺平☐𐦚⑁¥🝀𑢾🜾𐅲𐅰𐅦𐅉ᚦ⸸♂𐩼☉🜶☮♅♁ᏫᎭᏖЮΩ🜤⍾⚷⍕♡۞⛧";
 
 /**
  * 02/12/2026 (pedido do autor): runas que vão SÓ para a aba de runas dos comentários, nunca para o fundo do site (por isso não estão
@@ -77,7 +79,7 @@ export const RUNAS_DO_SITE = "✝✡ᛁ⚴ᚻᛗᛋᛟᚩ҂ᛃ𐤉Т모ᗐᚣ♐
 export const RUNAS_SO_NO_PAINEL = "⛧卍";
 
 /** Símbolos que o navegador desenharia como emoji colorido: no painel e no comentário vão com o seletor de texto U+FE0E (RUNES_TEXT_PRES). */
-export const RUNAS_COM_SELETOR_DE_TEXTO = "✝✡♐⚴⚼⛉⛩⬡◇⌗";
+export const RUNAS_COM_SELETOR_DE_TEXTO = "✝✡♐⚴⚼⛉⛩⬡◇⌗♂☮";
 
 /**
  * As runas do painel, em blocos (um por presença, na ordem: a Sacerdotisa, a Imperatriz…), cada runa já com o U+FE0E quando precisa.

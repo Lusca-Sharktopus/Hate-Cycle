@@ -8,7 +8,9 @@ código Unicode da runa (a tabela das runas: src/scripts/comentarios/presencas.t
   ☼ (U+263C)  = a Primeira Runa d'O Sol: o ☼ feito só de linhas retas (um losango vazado e oito raios retos).
   🜾 (U+1F73E) = a Primeira Runa d'O Mago, 𐅲 (U+10172) = a Décima Runa d'O Julgamento, 𐅰 (U+10170) = a Décima Quinta Runa d'A Torre,
   𐅦 (U+10166) = a Décima Sétima Runa d'A Estrela e 𐅉 (U+10149) = a Décima Sétima Runa d'O Sol: os desenhos do zip de 02/12/2026;
-  ᚦ (U+16A6) = a Primeira Runa d'O Imperador (mandada à parte no mesmo dia).
+  ᚦ (U+16A6) = a Primeira Runa d'O Imperador (mandada à parte no mesmo dia);
+  e 19 runas DESENHADAS EM GEOMETRIA a partir das descrições do autor (o símbolo do Unicode com os círculos trocados por losangos):
+  tools/desenhos_das_runas.py, lista GEOMETRIAS (⸸ ♂ 𐩼 ☉ 🜶 ☮ ♅ ♁ Ꮻ Ꭽ Ꮦ Ю Ω 🜤 ⍾ ⚷ ⍕ ♡ ۞).
 
 Até 01/12 as duas primeiras moravam nas letras "a" e "b"; saíram de lá para a fonte poder ir na FRENTE de qualquer texto (o corpo dos
 comentários, o selo ao lado do nome) sem trocar letra nenhuma: ela só tem estes códigos (unicode-range), então todo lugar que usa a
@@ -19,13 +21,18 @@ da imagem: x para a direita, y para baixo). Linhas retas apenas: o glifo é exat
 
 Saída: src/assets/fontes/runas-proprias/hate-cycle-runas.ttf (a fonte inteira, pequena). Quem a recorta e a serve ao site é o
 tools/gerar_fontes_das_runas.py (família "Hate Cycle Runas", a PRIMEIRA da lista: o unicode-range dela tem só os códigos acima). Rode este script de novo só se um desenho mudar ou entrar uma runa própria nova; depois, o outro.
-Precisa de: pip install fonttools skia-pathops
+Precisa de: pip install fonttools skia-pathops shapely opencv-python-headless pillow
 """
 import os
+import sys
 
 import pathops
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import desenhos_das_runas  # noqa: E402  (02/12/2026: as runas desenhadas em geometria, losangos no lugar dos círculos)
+import normalizar_runas  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAIDA = os.path.join(RAIZ, "src", "assets", "fontes", "runas-proprias", "hate-cycle-runas.ttf")
@@ -214,22 +221,29 @@ def main() -> None:
         g, larg = glifo(desenho)
         glifos[nome] = g
         larguras[nome] = (larg, MARGEM)
+    # 02/12/2026: as desenhadas em geometria (tools/desenhos_das_runas.py), encaixadas na caixa padrão
+    for nome, _codigo, forma, _runa in desenhos_das_runas.GEOMETRIAS:
+        g, larg = normalizar_runas.glifo_de(normalizar_runas.caber(forma))
+        glifos[nome] = g
+        larguras[nome] = (larg, MARGEM)
+    todos = [(nome, codigo) for nome, codigo, _ in GLIFOS] + [(nome, codigo) for nome, codigo, _, _ in desenhos_das_runas.GEOMETRIAS]
+    assert len({c for _, c in todos}) == len(todos), "código repetido entre GLIFOS e GEOMETRIAS"
     fb = FontBuilder(UPM, isTTF=True)
-    ordem = [".notdef", "space", *(nome for nome, _, _ in GLIFOS)]
+    ordem = [".notdef", "space", *(nome for nome, _ in todos)]
     fb.setupGlyphOrder(ordem)
-    fb.setupCharacterMap({0x20: "space", **{codigo: nome for nome, codigo, _ in GLIFOS}})
+    fb.setupCharacterMap({0x20: "space", **{codigo: nome for nome, codigo in todos}})
     fb.setupGlyf(glifos)
     fb.setupHorizontalMetrics(larguras)
     fb.setupHorizontalHeader(ascent=900, descent=-200)
-    fb.setupNameTable({"familyName": "Hate Cycle Runas", "styleName": "Regular", "uniqueFontIdentifier": "HateCycleRunas-Regular-20261202",
-                       "fullName": "Hate Cycle Runas", "psName": "HateCycleRunas-Regular", "version": "Version 1.002",
+    fb.setupNameTable({"familyName": "Hate Cycle Runas", "styleName": "Regular", "uniqueFontIdentifier": "HateCycleRunas-Regular-20261202b",
+                       "fullName": "Hate Cycle Runas", "psName": "HateCycleRunas-Regular", "version": "Version 1.003",
                        "copyright": "Desenhos de Lusca Sharktopus (Hate Cycle)"})
     fb.setupOS2(sTypoAscender=900, sTypoDescender=-200, usWinAscent=900, usWinDescent=200, sxHeight=500, sCapHeight=ALTURA)
     fb.setupPost()
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
     fb.save(SAIDA)
-    codigos = ", ".join(f"U+{codigo:04X}" for _, codigo, _ in GLIFOS)
-    print(f"✔ {os.path.relpath(SAIDA, RAIZ)} ({os.path.getsize(SAIDA)} bytes): {len(GLIFOS)} runas ({codigos})")
+    codigos = ", ".join(f"U+{codigo:04X}" for _, codigo in todos)
+    print(f"✔ {os.path.relpath(SAIDA, RAIZ)} ({os.path.getsize(SAIDA)} bytes): {len(todos)} runas ({codigos})")
 
 
 if __name__ == "__main__":

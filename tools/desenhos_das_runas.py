@@ -1,0 +1,181 @@
+"""Runas próprias DESENHADAS EM GEOMETRIA (02/12/2026, descrições do autor, aprovadas por ele numa prancha de revisão).
+
+A regra do autor: o símbolo do Unicode com os CÍRCULOS trocados por LOSANGOS (como a Segunda Runa d'A Imperatriz é o ♀ com o círculo em
+linhas retas, ⚴, e a Primeira Runa d'O Mago, 🜾, tem o losango no lugar do círculo); pedaço de círculo vira pedaço de losango (a cúpula
+do ⍾ vira telhado, o "Є" do 🜤 vira "<"). Linhas retas apenas.
+
+Cada desenho é uma área do shapely em unidades de fonte (y para cima, ~700 de altura), feita de LINHAS (eixo + grossura T) e losangos.
+O tamanho e a grossura finais não importam aqui: tools/gerar_fonte_das_runas_proprias.py encaixa cada um na caixa padrão, e
+tools/gerar_fontes_das_runas.py (normalizar_runas.py) põe todas as runas do site na mesma grossura de traço.
+
+Precisa de: pip install shapely
+"""
+import math
+
+from shapely import affinity
+from shapely.geometry import LineString, Polygon
+from shapely.ops import unary_union
+
+T = 62  # traço do desenho (a grossura final vem de normalizar_runas.GROSSURA_DO_TRACO)
+h = T / 2
+
+
+def linha(*pts):
+    """Uma linha (ou uma linha quebrada) com a grossura T e cantos em ponta."""
+    return LineString(pts).buffer(h, cap_style="flat", join_style="mitre", mitre_limit=5)
+
+
+def anel(*pts):
+    """O contorno fechado de um polígono, com a grossura T."""
+    return Polygon(pts).exterior.buffer(h, join_style="mitre", mitre_limit=5)
+
+
+def losango(cx, cy, r, cheio=False):
+    pts = [(cx, cy + r), (cx + r, cy), (cx, cy - r), (cx - r, cy)]
+    return Polygon(pts) if cheio else anel(*pts)
+
+
+def uniao(*g):
+    return unary_union(list(g))
+
+
+def cruz_virada():
+    """⸸ Décima Runa d'O Diabo: a Primeira Runa d'A Suma Sacerdotisa (✝, o desenho da Noto Sans Symbols) de ponta-cabeça."""
+    cruz = Polygon([(235, 0), (235, 400), (50, 400), (50, 499), (235, 499), (235, 700), (340, 700), (340, 499), (525, 499), (525, 400),
+                    (340, 400), (340, 0)])
+    return affinity.rotate(cruz, 180, origin=(287.5, 350))
+
+
+def marte():
+    """♂ Segunda Runa d'O Imperador: o losango, e a flecha saindo do meio da face de cima à direita, a 45° (como no ♂)."""
+    cx, cy, r = 250, 250, 245
+    mx, my = cx + r / 2, cy + r / 2
+    ex, ey = mx + 300 / math.sqrt(2), my + 300 / math.sqrt(2)
+    ponta = Polygon([(ex + 30, ey + 30), (ex - 140, ey + 30), (ex + 30, ey - 140)])
+    return uniao(losango(cx, cy, r), linha((mx, my), (ex - 20, ey - 20)), ponta)
+
+
+def sol_6():
+    """🜶 Sexta Runa d'O Sol: o losango em cima, as pernas saindo do meio de cada face de baixo, com os pés."""
+    return uniao(
+        losango(300, 555, 130),
+        linha((235, 490), (150, 31)), linha((365, 490), (450, 31)),
+        linha((40, h), (220, h)), linha((380, h), (560, h)),
+    )
+
+
+def urano():
+    """♅ Nona Runa d'O Eremita: o H com os ganchos para fora e o losango pequeno embaixo da haste."""
+    return uniao(
+        linha((30, 700 - h), (110, 700 - h), (110, 230 + h), (30, 230 + h)),
+        linha((590, 700 - h), (510, 700 - h), (510, 230 + h), (590, 230 + h)),
+        linha((110, 465), (510, 465)),
+        linha((310, 700), (310, 200)),
+        losango(310, 100, 100),
+    )
+
+
+def julgamento_19():
+    """Ꭽ Décima Nona Runa d'O Julgamento: o "o" vira losango pequeno, ligado à haste com o T em cima; o traço em ν à direita."""
+    return uniao(
+        losango(150, 300, 120),
+        linha((235, 385), (420, 520)),
+        linha((440, 0), (440, 700)),
+        linha((350, 700 - h), (530, 700 - h)),
+        linha((440, 31), (640, 480), (760, 480)),
+    )
+
+
+def enforcado_4():
+    """Ꮦ Quarta Runa d'O Enforcado: a barra de cima com o tique à esquerda e a haste descendo até o losango (o bojo)."""
+    return uniao(
+        linha((40, 700 - h), (520, 700 - h)),
+        linha((40 + h, 700), (40 + h, 560)),
+        linha((200, 700), (200, 230)),
+        losango(400, 230, 200 + h),
+    )
+
+
+def omega():
+    """Ω Primeira Runa d'A Roda da Fortuna: o losango aberto embaixo, as pernas retas curtas e os pés para fora."""
+    cx, cy, r = 350, 360, 320
+    return uniao(
+        linha((cx - 120, 31), (cx - 120, cy - (r - 120)), (cx - r, cy), (cx, cy + r), (cx + r, cy), (cx + 120, cy - (r - 120)), (cx + 120, 31)),
+        linha((cx - 280, h), (cx - 120 + h, h)), linha((cx + 120 - h, h), (cx + 280, h)),
+    )
+
+
+def roda_3():
+    """🜤 Terceira Runa d'A Roda da Fortuna: o losango com a linha em pé só por dentro dele, a linha deitada e o "<" da mesma altura."""
+    r = 260 - h
+    e = h / math.sqrt(2)  # a ponta do "<" chega à mesma altura da quina do losango
+    return uniao(
+        losango(260, 350, r),
+        linha((260, 350 - r), (260, 350 + r)),
+        linha((520 - h, 350), (640 + r, 350)),
+        linha((640 + r + e, 350 + r + e), (640, 350), (640 + r + e, 350 - r - e)),
+    )
+
+
+def sino():
+    """⍾ Segunda Runa d'O Eremita: a cúpula vira telhado (meio losango), em cima do П com os pés para fora."""
+    return uniao(
+        anel((60, 330), (350, 620), (640, 330)),
+        linha((190, 330), (190, h), (40, h)), linha((510, 330), (510, h), (660, h)),
+    )
+
+
+def quiron():
+    """⚷ Primeira Runa d'A Carruagem: a haste com o "K" e um losango normal (não achatado) embaixo."""
+    return uniao(linha((200, 700), (200, 270)), linha((420, 690), (210, 470), (420, 260)), losango(200, 135, 135))
+
+
+def eremita_4():
+    """⍕ Quarta Runa d'O Eremita: a Décima Runa d'A Torre (ᛄ, o desenho da Noto Sans Runic) com a barra de um T em cima."""
+    ken = Polygon(
+        [(50, 317), (50, 396), (196, 514), (196, 700), (284, 700), (284, 514), (429, 396), (429, 314), (284, 183), (284, 0), (194, 0), (194, 185)],
+        [[(114, 357), (196, 282), (196, 423)], [(366, 357), (284, 423), (284, 282)]],
+    )
+    return uniao(ken, linha((40, 700 - h), (440, 700 - h)))
+
+
+def coracao(a=240):
+    """♡ Segunda Runa d'Os Amantes: o coração "quadriculado", 6 linhas retas; cheio, seria um losango com um losango menor tirado do topo."""
+    return anel((350, 0), (0, 350), (350 - a / 2, 700 - a / 2), (350, 700 - a), (350 + a / 2, 700 - a / 2), (700, 350))
+
+
+def estrela_de_8():
+    """۞ Quarta Runa d'A Roda da Fortuna: um quadrado e um losango do mesmo tamanho, um sobre o outro, sem o círculo do meio."""
+    lado, c = 470, 350
+    r = lado / math.sqrt(2)
+    return uniao(
+        anel((c - lado / 2, c - lado / 2), (c + lado / 2, c - lado / 2), (c + lado / 2, c + lado / 2), (c - lado / 2, c + lado / 2)),
+        anel((c, c + r), (c + r, c), (c, c - r), (c - r, c)),
+    )
+
+
+# (nome do glifo, código, desenho, nome da runa)
+GEOMETRIAS = [
+    ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
+    ("uni2642", 0x2642, marte(), "Segunda Runa d'O Imperador"),
+    ("u10A7C", 0x10A7C, uniao(losango(100, 560, 140), linha((100, 0), (100, 420 + h)), linha((100, 330), (330, 330), (330, 0))),
+     "Décima Primeira Runa d'O Diabo"),  # 𐩼: o losango em cima da haste e o gancho à direita
+    ("uni2609", 0x2609, uniao(losango(350, 350, 350 - h), losango(350, 350, 85, cheio=True)), "Quinta Runa d'O Sol"),  # ☉
+    ("u1F736", 0x1F736, sol_6(), "Sexta Runa d'O Sol"),
+    ("uni262E", 0x262E, uniao(losango(350, 350, 350 - h), linha((350, h), (350, 700 - h)), linha((350, 350), (175, 175)), linha((350, 350), (525, 175))),
+     "Terceira Runa d'A Temperança"),  # ☮: o símbolo da paz dentro do losango
+    ("uni2645", 0x2645, urano(), "Nona Runa d'O Eremita"),
+    ("uni2641", 0x2641, uniao(losango(230, 220, 220 - h), linha((230, 440), (230, 700)), linha((100, 600), (360, 600))), "Nona Runa d'O Mundo"),  # ♁
+    ("uni13EB", 0x13EB, uniao(losango(350, 350, 350 - h), linha((60, 390), (330, 390), (330, 310), (640, 310))),
+     "Décima Oitava Runa d'O Julgamento"),  # Ꮻ: losango com a linha em degrau
+    ("uni13AD", 0x13AD, julgamento_19(), "Décima Nona Runa d'O Julgamento"),
+    ("uni13D6", 0x13D6, enforcado_4(), "Quarta Runa d'O Enforcado"),
+    ("uni042E", 0x042E, uniao(linha((h, 0), (h, 700)), linha((0, 350), (140, 350)), losango(450, 350, 350 - h)), "Quinta Runa d'O Enforcado"),  # Ю
+    ("uni03A9", 0x03A9, omega(), "Primeira Runa d'A Roda da Fortuna"),
+    ("u1F724", 0x1F724, roda_3(), "Terceira Runa d'A Roda da Fortuna"),
+    ("uni237E", 0x237E, sino(), "Segunda Runa d'O Eremita"),
+    ("uni26B7", 0x26B7, quiron(), "Primeira Runa d'A Carruagem"),
+    ("uni2355", 0x2355, eremita_4(), "Quarta Runa d'O Eremita"),
+    ("uni2661", 0x2661, coracao(), "Segunda Runa d'Os Amantes"),
+    ("uni06DE", 0x06DE, estrela_de_8(), "Quarta Runa d'A Roda da Fortuna"),
+]
