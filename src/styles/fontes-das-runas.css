@@ -108,6 +108,9 @@
 /* Noto Sans KR: 弓 */
 @font-face { font-family: "Noto Sans KR"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/noto-sans-kr-86.woff2") format("woff2"); unicode-range: U+5F13; }
 
+/* Noto Sans KR: 卍 */
+@font-face { font-family: "Noto Sans KR"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/noto-sans-kr-91.woff2") format("woff2"); unicode-range: U+534D; }
+
 /* Noto Sans KR: ⼒ */
 @font-face { font-family: "Noto Sans KR"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/noto-sans-kr-96.woff2") format("woff2"); unicode-range: U+2F12; }
 

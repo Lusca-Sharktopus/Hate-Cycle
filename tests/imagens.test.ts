@@ -411,7 +411,9 @@ describe("runas: os recortes de fonte cobrem todos os glifos do fundo", () => {
       return sr ? [...sr.list, ...(typeof sr.final === "string" ? [sr.final] : sr.final)].flatMap((r) => Array.from(r)).filter((c) => c !== "\uFE0E") : [];
     });
   test("cada glifo de RUNES (e das estrelas dos favoritos) tem exatamente um recorte, e nenhum recorte tem glifo que o site não usa", () => {
-    const esperados = [...new Set([...GLIFOS, ...glifosDasEstrelas])].flatMap(cps).sort((a, b) => a - b);
+    // 02/12: e as que só vão para a aba de runas dos comentários (RUNAS_SO_NO_PAINEL, nunca no fundo)
+    const soNoPainel = /export const RUNAS_SO_NO_PAINEL = "([^"]*)"/.exec(readFileSync(join(RAIZ, "src/scripts/comentarios/presencas.ts"), "utf8"))?.[1] ?? "";
+    const esperados = [...new Set([...GLIFOS, ...glifosDasEstrelas, ...Array.from(soNoPainel)])].flatMap(cps).sort((a, b) => a - b);
     const cobertos = cobertura.flatMap((r) => r.glifos.map((h) => parseInt(h, 16))).sort((a, b) => a - b);
     expect(cobertos).toEqual(esperados);
   });

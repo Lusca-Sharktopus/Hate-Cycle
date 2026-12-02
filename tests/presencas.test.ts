@@ -9,6 +9,7 @@ import {
   PRESENCAS,
   RUNAS_COM_SELETOR_DE_TEXTO,
   RUNAS_DO_SITE,
+  RUNAS_SO_NO_PAINEL,
   blocosDeRunas,
   nomeDaRuna,
   runaPeloNome,
@@ -92,13 +93,22 @@ describe("a aba de runas do painel de emojis", () => {
     const todas = aba?.lista.map(semSeletor) ?? [];
     expect(new Set(todas).size).toBe(todas.length);
   });
+  test("02/12: a Segunda e a Terceira Runa d'O Diabo (⛧ 卍) estão na aba, mas 卍 não está no fundo do site", () => {
+    expect(aba?.lista).toEqual(expect.arrayContaining(["⛧", "卍"]));
+    expect(Array.from(RUNES)).not.toContain("卍");
+    expect(Array.from(RUNES)).not.toContain("⛧");
+    const diabo = blocos.find((b) => b.presenca.en === "The Devil");
+    expect(diabo?.runas.slice(0, 3).map((r) => r.simbolo)).toEqual(["🜍", "⛧", "卍"]);
+    const cobertura = JSON.parse(readFileSync(join(RAIZ, "src/assets/fontes/runas/cobertura.json"), "utf8")) as { glifos: string[] }[];
+    expect(cobertura.some((c) => c.glifos.includes("534D"))).toBe(true);
+  });
   test("todas as runas do site estão na tabela (o Ⱍ, U+2C1D, é a Décima Sexta Runa d'O Mundo, 01/12)", () => {
     const naPlanilha = new Set(PRESENCAS.flatMap((p) => p.runas));
     const fora = Array.from(RUNAS_DO_SITE).filter((r) => !naPlanilha.has(r));
     expect(fora).toEqual([]);
     const mundo = runaPorSimbolo("Ⱍ");
     expect(mundo && nomeDaRuna(mundo.presenca, mundo.numero, "pt")).toBe("Décima Sexta Runa d'O Mundo");
-    expect(new Set(aba?.lista.map(semSeletor))).toEqual(new Set(Array.from(RUNAS_DO_SITE).filter((r) => naPlanilha.has(r))));
+    expect(new Set(aba?.lista.map(semSeletor))).toEqual(new Set([...Array.from(RUNAS_DO_SITE), ...Array.from(RUNAS_SO_NO_PAINEL)].filter((r) => naPlanilha.has(r))));
   });
   test("os três desenhos próprios estão na aba", () => {
     expect(aba?.lista).toEqual(expect.arrayContaining(["", "𐤚", "☼"]));

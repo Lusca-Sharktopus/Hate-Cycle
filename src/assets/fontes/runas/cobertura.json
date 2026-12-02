@@ -381,6 +381,14 @@
  },
  {
   "familia": "Noto Sans KR",
+  "arquivo": "noto-sans-kr-91.woff2",
+  "glifos": [
+   "534D"
+  ],
+  "bytes": 580
+ },
+ {
+  "familia": "Noto Sans KR",
   "arquivo": "noto-sans-kr-96.woff2",
   "glifos": [
    "2F12"

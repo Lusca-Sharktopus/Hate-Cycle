@@ -57,6 +57,13 @@ export const PRESENCAS: readonly Presenca[] = [
  */
 export const RUNAS_DO_SITE = "✝✡ᛁ⚴ᚻᛗᛋᛟᚩ҂ᛃ𐤉Т모ᗐᚣ♐ᚸエꑭⰝ🜁Γᚱᛏ🜂⬡🜄🜃Λᛖ⧮⧰ᛚ𐩹ᛮ𐱃Ⰱ𐊙𑢶⚼ПŁᔨᚫΥ🝂🝘🝃FΣ𐌄Κ𐰤⌗🝧Ѧᛤ⛉𐌇ᛄ𐌙᭻⛩ᚬ⎍ᛇᛒⵅᛞꮤ𐘇𐰭𐤎꓀土◇⧖ᚷ🜲ᛡ⊥‡◫⋋⏃Иᚳ𐰔⌥ᛝᚹ𝈒𐙎⌤𑀒𝆦山ᛥ🜙√⊹𐌌⋉𐌎🜍ᛠ虫弓⼒Ⱝ心🝪𐘲ᚾ𖦐𐔙ᛈ\uE000𐤚☼Ξ🜎𐰰ⵎ𑢬ⵇ𐋄⚺平☐𐦚⑁¥🝀𑢾⛧";
 
+/**
+ * 02/12/2026 (pedido do autor): runas que vão SÓ para a aba de runas dos comentários, nunca para o fundo do site (por isso não estão
+ * em RUNES). Hoje a Segunda e a Terceira Runa d'O Diabo (⛧ já estava no site pelas estrelas dos favoritos). Os recortes de fonte também
+ * as incluem (tools/gerar_fontes_das_runas.py lê esta linha).
+ */
+export const RUNAS_SO_NO_PAINEL = "⛧卍";
+
 /** Símbolos que o navegador desenharia como emoji colorido: no painel e no comentário vão com o seletor de texto U+FE0E (RUNES_TEXT_PRES). */
 export const RUNAS_COM_SELETOR_DE_TEXTO = "✝✡♐⚴⚼⛉⛩⬡◇⌗";
 
@@ -65,7 +72,7 @@ export const RUNAS_COM_SELETOR_DE_TEXTO = "✝✡♐⚴⚼⛉⛩⬡◇⌗";
  * Só as do site que estão na planilha; runa repetida na planilha (⬡) fica só na primeira presença.
  */
 export function blocosDeRunas(): { presenca: Presenca; runas: { simbolo: string; numero: number }[] }[] {
-  const noSite = new Set(Array.from(RUNAS_DO_SITE));
+  const noSite = new Set([...Array.from(RUNAS_DO_SITE), ...Array.from(RUNAS_SO_NO_PAINEL)]);
   const ja = new Set<string>();
   const saida: { presenca: Presenca; runas: { simbolo: string; numero: number }[] }[] = [];
   for (const presenca of PRESENCAS) {

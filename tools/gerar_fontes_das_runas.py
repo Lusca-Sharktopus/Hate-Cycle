@@ -62,13 +62,22 @@ def glifos_das_estrelas() -> list[str]:
     return saida
 
 
+def glifos_so_do_painel() -> list[str]:
+    """(02/12) Runas que só aparecem na aba de runas dos comentários, nunca no fundo (RUNAS_SO_NO_PAINEL de presencas.ts)."""
+    ts = open(os.path.join(RAIZ, "src", "scripts", "comentarios", "presencas.ts"), encoding="utf8").read()
+    m = re.search(r'export const RUNAS_SO_NO_PAINEL = "([^"]*)"', ts)
+    if not m:
+        sys.exit("não achei RUNAS_SO_NO_PAINEL em src/scripts/comentarios/presencas.ts")
+    return [c for c in m.group(1) if c != "\ufe0e"]
+
+
 def glifos_do_site() -> list[str]:
-    """Os símbolos sem repetição, na ordem da 1ª aparição (RUNES de src/lib/runas.ts), e depois os das estrelas que faltarem."""
+    """Os símbolos sem repetição, na ordem da 1ª aparição (RUNES de src/lib/runas.ts), e depois os das estrelas e os só do painel."""
     ts = open(os.path.join(RAIZ, "src", "lib", "runas.ts"), encoding="utf8").read()
     m = re.search(r'export const RUNES =\s*"([^"]+)"', ts)
     if not m:
         sys.exit("não achei RUNES em src/lib/runas.ts")
-    return list(dict.fromkeys(list(m.group(1)) + glifos_das_estrelas()))
+    return list(dict.fromkeys(list(m.group(1)) + glifos_das_estrelas() + glifos_so_do_painel()))
 
 
 def recortes_da_familia(pacotes: str, slug: str) -> list[tuple[str, str, set[int]]]:
