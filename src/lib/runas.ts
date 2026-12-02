@@ -13,7 +13,7 @@ import { createHash } from "node:crypto";
 
 /** Os símbolos sorteados (RUNES do build.py). Repetições não contam: vale a 1ª vez que cada um aparece. */
 export const RUNES =
-  "✝✡ᛁ⚴ᚻᛗᛋᛟᚩ҂ᛃ𐤉Т모ᗐᚣ♐ᚸエꑭⰝ🜁Γᚱᛏ🜂⬡🜄🜃Λᛖ⧮⧰ᛚ𐩹ᛮ𐱃Ⰱ𐊙𑢶⚼ПŁᔨᚫΥ🝂🝘🝃FΣ𐌄Κ𐰤⌗🝧Ѧᛤ⛉𐌇ᛄ𐌙᭻⛩ᚬ⎍ᛇᛒⵅᛞꮤ𐘇𐰭𐤎꓀土◇⧖ᚷ🜲ᛡ⊥‡◫⋋⏃Иᚳ𐰔⌥ᛝᚹ𝈒𐙎⌤𑀒𝆦山ᛥ🜙√⊹𐌌⋉𐌎🜍ᛠ虫弓⼒Ⱝ心🝪𐘲ᚾ𖦐𐔙ᛈ𐤚☼Ξ🜎𐰰ⵎ𑢬ⵇ𐋄⚺平☐𐦚⑁¥🝀𑢾🜾𐅲𐅰𐅦𐅉ᚦ⸸♂𐩼☉🜶☮♅♁ᏫᎭᏖЮΩ🜤⍾⚷⍕♡۞𐦝";
+  "✝✡ᛁ⚴ᚻᛗᛋᛟᚩ҂ᛃ𐤉Т모ᗐᚣ♐ᚸエꑭⰝ🜁Γᚱᛏ🜂⬡🜄🜃Λᛖ⧮⧰ᛚ𐩹ᛮ𐱃Ⰱ𐊙𑢶⚼ПŁᔨᚫΥ🝂🝘🝃FΣ𐌄Κ𐰤⌗🝧Ѧᛤ⛉𐌇ᛄ𐌙᭻⛩ᚬ⎍ᛇᛒⵅᛞꮤ𐘇𐰭𐤎꓀土◇⧖ᚷ🜲ᛡ⊥‡◫⋋⏃Иᚳ𐰔⌥ᛝᚹ𝈒𐙎⌤𑀒𝆦山ᛥ🜙√⊹𐌌⋉𐌎🜍ᛠ虫弓⼒Ⱝ心🝪𐘲ᚾ𖦐𐔙ᛈ𐤚☼Ξ🜎𐰰ⵎ𑢬ⵇ𐋄⚺平☐𐦚⑁¥🝀𑢾🜾𐅲𐅰𐅦𐅉ᚦ⸸♂𐩼☉🜶☮♅♁ᏫᎭᏖЮΩ🜤⍾⚷⍕♡۞𐦝✓";
 
 /** Símbolos que ganham o seletor de texto U+FE0E, para o navegador não desenhá-los como emoji colorido. */
 export const RUNES_TEXT_PRES: ReadonlySet<string> = new Set(Array.from("✝✡♐⚴⚼⛉⛩⬡◇⌗♂☮"));

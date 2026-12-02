@@ -188,4 +188,5 @@ GEOMETRIAS = [
     ("uni06DE", 0x06DE, estrela_de_8(), "Quarta Runa d'A Roda da Fortuna"),
     # 02/12 em diante: as que faltavam da planilha, uma por uma, cada uma aprovada pelo autor antes de entrar
     ("u1099D", 0x1099D, olho_de_horus(), "Terceira Runa d'O Hierofante"),
+    ("uni2713", 0x2713, linha((40, 330), (220, 40), (600, 690)), "Quarta Runa d'O Hierofante"),  # ✓: duas retas, canto em ponta
 ]
