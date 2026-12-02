@@ -124,7 +124,7 @@ Eu e Harry imediatamente corremos em direção ao fogo como mariposas voando em 
 
 “Meu nome é Harry Larsen”, ele estendeu sua mão na direção do homem.
 
-“Thymor”, ele respondeu, apertando sua mão, “Thymor Asther”
+“Thymorr”, ele respondeu, apertando sua mão, “Thymorr Asther”
 
 “Muito obrigado Sr. Asther”
 
@@ -138,7 +138,7 @@ O acampamento foi tomado pelo silêncio, olhares voando entre mim e Harry como u
 
 “N-nossa comida não dá pra três pessoas e…”, Harry explicou com certa vergonha. “...E nós só temos duas tendas”, eu completei.
 
-“Tudo bem”, Thymor se aproximou da fogueira, sentando-se do lado oposto ao que nós dois estávamos. “Não exijo sua comida nem seu abrigo”
+“Tudo bem”, Thymorr se aproximou da fogueira, sentando-se do lado oposto ao que nós dois estávamos. “Não exijo sua comida nem seu abrigo”
 
 “Ooook… Já me parece uma companhia de viagem melhor que o *småbög* aqui”, eu brinquei cutucando o braço de Harry com o cotovelo.
 
@@ -146,9 +146,9 @@ O acampamento foi tomado pelo silêncio, olhares voando entre mim e Harry como u
 
 Nós começamos a retirar nossos suprimentos das mochilas; rações, água, o eventual doce perdido no meio da mochila. Eu trouxe uma chaleira e ervas para pelo menos uns 5 tipos diferentes de chá, enquanto Harry trouxe seu precioso pó de café brasileiro que, de acordo com ele, o ajuda a dormir.
 
-Durante todo esse período Thymor se manteve completamente calado, encarando as chamas da fogueira como um atirador de elite focado em seu alvo.
+Durante todo esse período Thymorr se manteve completamente calado, encarando as chamas da fogueira como um atirador de elite focado em seu alvo.
 
-“Então, Thymor… De onde você veio?”, eu indaguei.
+“Então, Thymorr… De onde você veio?”, eu indaguei.
 
 “Do norte”, ele respondeu, sem tirar seus olhos da fogueira.
 
@@ -172,17 +172,17 @@ Durante todo esse período Thymor se manteve completamente calado, encarando as 
 
 “Ei, você também não precisa debochar da pesquisa da Srta. Purinna, ok?!”, Harry disse enquanto se levantava abruptamente, derramando um pouco do seu café.
 
-“Eu não estou”, Thymor o respondeu logo antes de mudar seu foco de volta para mim. O terrível sentimento de repente desvaneceu. “Na verdade já”, eu respondi. Ele ajeitou sua postura, parecia interessado no que eu tinha a dizer.
+“Eu não estou”, Thymorr o respondeu logo antes de mudar seu foco de volta para mim. O terrível sentimento de repente desvaneceu. “Na verdade já”, eu respondi. Ele ajeitou sua postura, parecia interessado no que eu tinha a dizer.
 
 “Foi a 15 anos atrás. Eu havia me perdido em um bosque perto da minha casa. Eu estava chorando, gritando por meus pais quando… ele apareceu. Eu lembro de forma tão vívida… Do tamanho de um cavalo grande, ele tinha um par de pernas, um par de asas, um par de chifres. Estranhamente, penas cobriam a maior parte do seu corpo, com escamas limitadas às suas pernas, como uma ave.
 
 Ele içou voo, sobrevoou a área e depois me encontrou em meio às árvores de novo e… me guiou de volta para casa. Eu venho os procurando desde então”
 
-“E o que você pretende fazer quando encontrá-los?”, Thymor indagou
+“E o que você pretende fazer quando encontrá-los?”, Thymorr indagou
 
 “Eu pretendo compreendê-los. Talvez encontrar o dragão que me ajudou”
 
-Thymor desviou seu olhar para Harry, que havia começado a se encaminhar para sua tenda. “Ele não parece impressionado”
+Thymorr desviou seu olhar para Harry, que havia começado a se encaminhar para sua tenda. “Ele não parece impressionado”
 
 “Ela já me contou essa história antes”
 
@@ -194,7 +194,7 @@ Thymor desviou seu olhar para Harry, que havia começado a se encaminhar para su
 
 “Boa noite”, Harry respondeu fechando o ziper da tenda.
 
-“Boa noite, Quatro Olhos” eu respondi a ele, logo me virando para Thymor. “Eu acho melhor eu ir também. Você tem certeza de que vai ficar bem aqui fora?”
+“Boa noite, Quatro Olhos” eu respondi a ele, logo me virando para Thymorr. “Eu acho melhor eu ir também. Você tem certeza de que vai ficar bem aqui fora?”
 
 “Tenho”
 
@@ -204,7 +204,7 @@ Thymor desviou seu olhar para Harry, que havia começado a se encaminhar para su
 
 ---
 
-Pássaros cantando, o aroma no ar indicando que choveu enquanto dormíamos. Eu saio da minha tenda e me deparo com Harry já tomando seu café, sua tenda já desmontada e nem sinal da presença de Thymor.
+Pássaros cantando, o aroma no ar indicando que choveu enquanto dormíamos. Eu saio da minha tenda e me deparo com Harry já tomando seu café, sua tenda já desmontada e nem sinal da presença de Thymorr.
 
 “Bom dia, Bela Adormecida”
 

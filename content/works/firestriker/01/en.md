@@ -144,7 +144,7 @@ The camp was taken by the silence, looks flying between me and Harry like kitche
 
 “Ummm.. our food is not enough for three people and…” Harry explained, slightly ashamed. “...And we only have two tents”, I added.
 
-“It's ok”, Thymor got close to the fire, sitting across from us. “I do not demand your food nor your shelter”
+“It's ok”, Thymorr got close to the fire, sitting across from us. “I do not demand your food nor your shelter”
 
 “Ooook… It looks like you're already a better traveling companion than our *småbög here*”, I jokingly said, bumping Harry's arm with my elbow.
 
@@ -152,9 +152,9 @@ The camp was taken by the silence, looks flying between me and Harry like kitche
 
 We started taking our supplies from our bags; rations, water, the eventual candy lost in the backpack. I brought a kettle and herbs for at least five different types of tea, while Harry brought his precious Brazilian coffee beans that, according to him, helped him sleep.
 
-During this whole period Thymor was dead silent, looking into the flames of the camp fire as a sniper looking at their target.
+During this whole period Thymorr was dead silent, looking into the flames of the camp fire as a sniper looking at their target.
 
-“So, Thymor… Where do you come from?”, I questioned.
+“So, Thymorr… Where do you come from?”, I questioned.
 
 “From þe norþ”, he responded without taking his eyes from the fire.
 
@@ -176,7 +176,7 @@ During this whole period Thymor was dead silent, looking into the flames of the 
 
 “Hey, you don't need to make fun of Ms. Purinna, ok?!”, Harry said while abruptly standing up, spilling some of his coffee”.
 
-“I am not”, Thymor answered right before shifting his focus back to me. The terrible feeling suddenly vanished. “Actually… I did”. He corrected his posture; he looked interested in what I had to say.
+“I am not”, Thymorr answered right before shifting his focus back to me. The terrible feeling suddenly vanished. “Actually… I did”. He corrected his posture; he looked interested in what I had to say.
 
 “It was 15 years ago. I had gotten lost in the woods near my home. I was crying, screaming trying to find my parents when… it appeared. I remember so vividly… It was the size of a big horse and had a pair of legs, a pair of wings and a pair of horns. Strangely, feathers covered most of its skins with scales limited to his legs, like a bird.
 
@@ -186,7 +186,7 @@ It took flight, flew over the area and then found me amongst the trees again and
 
 “I want to understand them. Maybe find the dragon that helped me”
 
-Thymor shifted his look over to Harry, who started walking towards his gent. “He doesn't seem impressed”
+Thymorr shifted his look over to Harry, who started walking towards his gent. “He doesn't seem impressed”
 
 “She told me this story before”
 
@@ -198,7 +198,7 @@ Thymor shifted his look over to Harry, who started walking towards his gent. “
 
 “Good night”, Harry said, closing the zipper in his tent
 
-“Good night, Four Eyes” I answered him, then turning to Thymor. “I think I better get going as well. Are you sure you're gonna be fine out here?” “I am”
+“Good night, Four Eyes” I answered him, then turning to Thymorr. “I think I better get going as well. Are you sure you're gonna be fine out here?” “I am”
 
 “Alright… Good night” I entered my tent, closed it, and slept.
 
@@ -206,7 +206,7 @@ Thymor shifted his look over to Harry, who started walking towards his gent. “
 
 ---
 
-Birds singing, the scent in the air indicating that it rained while we slept. I get out of my tent and see Harry, already drinking his coffee, his tent already disassembled and no sign of Thymor’s presence.
+Birds singing, the scent in the air indicating that it rained while we slept. I get out of my tent and see Harry, already drinking his coffee, his tent already disassembled and no sign of Thymorr’s presence.
 
 “Good morning, *Sleeping Beauty*”
 
