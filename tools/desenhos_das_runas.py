@@ -180,6 +180,26 @@ def cinco_quadrados(s=200):
     return uniao(cruz, anel((o + s, o + s), (o + 2 * s, o + s), (o + 2 * s, o + 2 * s), (o + s, o + 2 * s)))
 
 
+CAIXA_L, CAIXA_A = 240, 260  # a caixa de baixo da Ⱋ e da Ⱍ (a mesma nas duas, pedido do autor)
+
+
+def caixa_de_baixo(cx):
+    return anel((cx - CAIXA_L / 2, CAIXA_A), (cx + CAIXA_L / 2, CAIXA_A), (cx + CAIXA_L / 2, h), (cx - CAIXA_L / 2, h))
+
+
+def shta(W=620):
+    """Ⱋ Oitava Runa d'A Roda da Fortuna: o "Ш" reto e largo encaixado direto em cima de uma caixa baixa (a barra de baixo do Ш é o
+    teto da caixa; 3 versões revisadas pelo autor, 02/12)."""
+    return uniao(linha((h, 700), (h, CAIXA_A), (W - h, CAIXA_A), (W - h, 700)), linha((W / 2, 700), (W / 2, CAIXA_A)), caixa_de_baixo(W / 2))
+
+
+def mundo_16(W=560):
+    """Ⱍ Décima Sexta Runa d'O Mundo: a mesma lógica da Ⱋ: o trapézio (pernas abertas para baixo, barra de cima e de baixo) encaixado
+    em cima da mesma caixa, com uma linha em pé no meio, da barra de cima até o teto da caixa (4 versões revisadas pelo autor, 02/12)."""
+    return uniao(linha((130, 700), (h, CAIXA_A), (W - h, CAIXA_A), (W - 130, 700)), linha((105, 590), (W - 105, 590)),
+                 caixa_de_baixo(W / 2), linha((W / 2, 590), (W / 2, CAIXA_A)))
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -215,4 +235,7 @@ GEOMETRIAS = [
     # alguém digita num comentário continua letra (ideia do autor, 02/12; o mesmo vale para as outras runas que são letras do teclado)
     ("uniE001", 0xE001, linha((h, 700), (h, 250), (240, h), (480 - h, 250), (480 - h, 700)), "Sexta Runa d'O Eremita"),
     ("u121EB", 0x121EB, cinco_quadrados(), "Sexta Runa d'A Roda da Fortuna"),
+    # aprovadas, esperando a publicação de todas juntas (pedido do autor, 02/12): ainda não estão em RUNES
+    ("uni2C1B", 0x2C1B, shta(), "Oitava Runa d'A Roda da Fortuna"),
+    ("uni2C1D", 0x2C1D, mundo_16(), "Décima Sexta Runa d'O Mundo"),  # já está em RUNES (era o desenho da Noto); troca na publicação
 ]
