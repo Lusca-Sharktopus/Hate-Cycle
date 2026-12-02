@@ -171,6 +171,15 @@ def shekel(d=115):
     return uniao(linha((a, 0), (a, H - h), (c, H - h), (c, h + d)), linha((b, H - h - d), (b, h), (e, h), (e, H)))
 
 
+def cinco_quadrados(s=200):
+    """𒇫 Sexta Runa d'A Roda da Fortuna: 5 quadrados encostados, uma grade 3×3 sem os quatro cantos (descrição do autor, 02/12): o
+    contorno da cruz e o quadrado do meio."""
+    o = h
+    cruz = anel((o + s, o), (o + 2 * s, o), (o + 2 * s, o + s), (o + 3 * s, o + s), (o + 3 * s, o + 2 * s), (o + 2 * s, o + 2 * s),
+                (o + 2 * s, o + 3 * s), (o + s, o + 3 * s), (o + s, o + 2 * s), (o, o + 2 * s), (o, o + s), (o + s, o + s))
+    return uniao(cruz, anel((o + s, o + s), (o + 2 * s, o + s), (o + 2 * s, o + 2 * s), (o + s, o + 2 * s)))
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -205,4 +214,5 @@ GEOMETRIAS = [
     # Sexta Runa d'O Eremita: o "U" com o fundo em ângulo de duas linhas. Mora no U+E001 (uso privado), NÃO na letra U: assim o "U" que
     # alguém digita num comentário continua letra (ideia do autor, 02/12; o mesmo vale para as outras runas que são letras do teclado)
     ("uniE001", 0xE001, linha((h, 700), (h, 250), (240, h), (480 - h, 250), (480 - h, 700)), "Sexta Runa d'O Eremita"),
+    ("u121EB", 0x121EB, cinco_quadrados(), "Sexta Runa d'A Roda da Fortuna"),
 ]
