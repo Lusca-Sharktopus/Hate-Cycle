@@ -201,4 +201,5 @@ GEOMETRIAS = [
     ("uni20AA", 0x20AA, shekel(), "Sexta Runa d'Os Amantes"),
     # 𑢫: o "П" com o teto inclinado, a ponta da esquerda a ~3/4 da altura (2ª versão, o autor pediu o teto mais inclinado)
     ("u118AB", 0x118AB, uniao(linha((h, 0), (h, 520), (470, 669)), linha((470, 700), (470, 0))), "Quarta Runa d'A Carruagem"),
+    ("uni304F", 0x304F, linha((400, 690), (70, 380), (440, 10)), "Quinta Runa d'A Carruagem"),  # く: o canto curvo vira ponta
 ]
