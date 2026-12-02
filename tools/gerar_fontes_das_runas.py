@@ -7,9 +7,9 @@ Agora: este script faz o mesmo recorte UMA vez, aqui, e grava o resultado no rep
   src/styles/fontes-das-runas.css     os @font-face (um por recorte, com unicode-range exato)
   src/assets/fontes/runas/cobertura.json   o que cada recorte cobre (os testes conferem com a lista de runas)
 O build NÃO roda este script (não depende de Python nem de rede): ele só usa os arquivos que ficaram no repositório.
-Rode de novo só se a lista de runas mudar (RUNES em src/lib/runas.ts) ou se quiser atualizar as fontes Noto.
+Rode de novo só se a lista de runas mudar (RUNES em src/lib/runas.ts), se um desenho próprio mudar ou se quiser atualizar as fontes Noto.
 
-Como rodar (precisa de `pip install fonttools brotli` e dos pacotes @fontsource das famílias Noto baixados numa pasta FORA do projeto):
+Como rodar (precisa de `pip install fonttools brotli skia-pathops shapely opencv-python-headless pillow` e dos pacotes @fontsource das famílias Noto baixados numa pasta FORA do projeto):
   mkdir /tmp/noto && cd /tmp/noto
   for p in noto-sans noto-sans-symbols noto-sans-symbols-2 noto-sans-math noto-sans-runic noto-sans-cherokee noto-sans-kr noto-sans-jp \\
            noto-sans-yi noto-sans-phoenician noto-sans-glagolitic noto-sans-tifinagh noto-sans-balinese noto-sans-canadian-aboriginal \\
@@ -20,12 +20,19 @@ Como rodar (precisa de `pip install fonttools brotli` e dos pacotes @fontsource 
   python3 tools/gerar_fontes_das_runas.py --pacotes /tmp/noto/x
 (Os pacotes ficam fora do projeto de propósito: o do Noto Sans JP sozinho tem 84 MB e só 3 glifos do site vêm de CJK.)
 
+Desde 02/12/2026 (pedido do autor) os recortes NÃO têm mais o desenho original das fontes: cada runa é redesenhada por
+tools/normalizar_runas.py com o mesmo tamanho (a altura das maiúsculas), centrada na altura, e com a grossura de traço igual à MÉDIA
+das grossuras de todas as runas. Por isso TODOS os recortes mudam quando entra uma runa nova (a média muda um pouco).
+
 Regra de escolha (a mesma do navegador): cada runa é desenhada pela PRIMEIRA família da lista `font-family` de `.runes i`
 (src/components/Runas.astro) que tiver o glifo. Aqui, para cada glifo acha-se essa família e o recorte do pacote que o contém.
 """
 import argparse, glob, json, os, re, sys
 from fontTools import subset
 from fontTools.ttLib import TTFont
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import normalizar_runas  # noqa: E402  (02/12/2026: tamanho, lugar e grossura iguais para todas as runas)
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROPRIA = "hate-cycle-runas"   # a fonte nossa: não vem de pacote @fontsource, vem do projeto
@@ -140,6 +147,7 @@ def main() -> None:
     for velho in glob.glob(os.path.join(saida_dir, "*.woff2")):
         os.remove(velho)
     cobertura, css = [], []
+    recortados = []
     for (nome, slug, recorte, arq), lista in sorted(grupos.items(), key=lambda kv: [f[0] for f in FAMILIAS].index(kv[0][0])):
         lista.sort()
         opts = subset.Options()
@@ -155,6 +163,19 @@ def main() -> None:
         sub = subset.Subsetter(opts)
         sub.populate(unicodes=lista)
         sub.subset(fonte)
+        recortados.append((nome, slug, recorte, lista, fonte, opts))
+
+    # 3. (02/12/2026, pedido do autor) todas as runas do mesmo tamanho, no mesmo lugar e com a mesma grossura de traço: a MÉDIA das
+    #    grossuras de todas (tools/normalizar_runas.py)
+    grossuras = {}
+    for _, _, _, lista, fonte, _ in recortados:
+        grossuras.update(normalizar_runas.medir(fonte, lista))
+    alvo = sum(grossuras.values()) / len(grossuras)
+    print(f"grossura do traço: média {alvo:.1f} (de {min(grossuras.values()):.1f} a {max(grossuras.values()):.1f}), em {len(grossuras)} runas")
+    for _, _, _, lista, fonte, _ in recortados:
+        normalizar_runas.redesenhar(fonte, lista, alvo)
+
+    for nome, slug, recorte, lista, fonte, opts in recortados:
         nome_arq = f"{slug}-{recorte}.woff2"
         subset.save_font(fonte, os.path.join(saida_dir, nome_arq), opts)
         # confere: o arquivo gravado tem MESMO os glifos
