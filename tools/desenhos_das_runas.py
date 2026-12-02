@@ -202,4 +202,7 @@ GEOMETRIAS = [
     # 𑢫: o "П" com o teto inclinado, a ponta da esquerda a ~3/4 da altura (2ª versão, o autor pediu o teto mais inclinado)
     ("u118AB", 0x118AB, uniao(linha((h, 0), (h, 520), (470, 669)), linha((470, 700), (470, 0))), "Quarta Runa d'A Carruagem"),
     ("uni304F", 0x304F, linha((400, 690), (70, 380), (440, 10)), "Quinta Runa d'A Carruagem"),  # く: o canto curvo vira ponta
+    # Sexta Runa d'O Eremita: o "U" com o fundo em ângulo de duas linhas. Mora no U+E001 (uso privado), NÃO na letra U: assim o "U" que
+    # alguém digita num comentário continua letra (ideia do autor, 02/12; o mesmo vale para as outras runas que são letras do teclado)
+    ("uniE001", 0xE001, linha((h, 700), (h, 250), (240, h), (480 - h, 250), (480 - h, 700)), "Sexta Runa d'O Eremita"),
 ]
