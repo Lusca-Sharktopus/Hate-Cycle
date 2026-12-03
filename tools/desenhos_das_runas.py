@@ -534,6 +534,15 @@ def lua_3():
 
 
 
+def torre_6():
+    """Sexta Runa d'A Torre (no código U+E007, para o ⬡ seguir sendo a Décima Primeira d'A Temperança): o hexágono fino e em pé com a
+    linha curta no centro, como o símbolo no peito do Trakaskata (o autor, 03/12)."""
+    c, w = 350, 210
+    hexa = anel((c, 700 - h), (c + w, 700 - h - w * 0.6), (c + w, h + w * 0.6), (c, h), (c - w, h + w * 0.6), (c - w, 700 - h - w * 0.6))
+    return uniao(hexa, linha((c, 460), (c, 240)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -634,4 +643,5 @@ GEOMETRIAS = [
     ("uni2C05", 0x2C05, mundo_17(), "Décima Sétima Runa d'O Mundo"),
     ("uni221E", 0x221E, mundo_19(), "Décima Nona Runa d'O Mundo"),
     ("uni0B9F", 0x0B9F, lua_3(), "Terceira Runa d'A Lua"),
+    ("uniE007", 0xE007, torre_6(), "Sexta Runa d'A Torre"),
 ]

@@ -60,7 +60,7 @@ export const PRESENCAS: readonly Presenca[] = [
   { numero: 13, en: "The Death", pt: "A Morte", cor: "#870909", brilho: "#870909", runas: ["🜂", "火", "ᚳ", "Σ", "\uE000", "𐌄", "Ξ", "F", "ᛠ", "⧮", "🝃", "🝘", "ᛈ"] },
   { numero: 14, en: "The Temperance", pt: "A Temperança", cor: "#e5ec21", brilho: "#e5ec21", runas: ["ᚫ", "平", "☮", "\uE003", "ᛝ", "𐌎", "Ֆ", "ㄘ", "ⵎ", "𑢬", "⬡", "ᱵ", "ʒ", "Ⱊ"] },
   { numero: 15, en: "The Devil", pt: "O Diabo", cor: "#000000", brilho: "#4510cb", runas: ["🜍", "⛧", "卍", "⊥", "🝪", "ᛣ", "П", "Ł", "ᔨ", "⸸", "𐩼", "𑫋", "𐅥", "𐘲", "ᚾ"] },
-  { numero: 16, en: "The Tower", pt: "A Torre", cor: "#91d73e", brilho: "#90e358", runas: ["☐", "Η", "⋉", "🝧", "Ѧ", "⬡", "ᛤ", "⛉", "𐌇", "ᛄ", "᭻", "𐌙", "⛩", "ᚬ", "𐅰", "⎍"] },
+  { numero: 16, en: "The Tower", pt: "A Torre", cor: "#91d73e", brilho: "#90e358", runas: ["☐", "Η", "⋉", "🝧", "Ѧ", "\uE007", "ᛤ", "⛉", "𐌇", "ᛄ", "᭻", "𐌙", "⛩", "ᚬ", "𐅰", "⎍"] },
   { numero: 17, en: "The Star", pt: "A Estrela", cor: "#c8d2ff", brilho: "#0e2cb0", runas: ["⧰", "✧", "🜨", "√", "⊹", "𐌌", "⚼", "\uE004", "夕", "‡", "𑫐", "🜎", "Ⰾ", "𐘇", "𐰭", "𐰰", "𐅦"] },
   { numero: 18, en: "The Moon", pt: "A Lua", cor: "#23e0a4", brilho: "#23e0a4", runas: ["🜄", "♆", "ட", "ᛖ", "ᛡ", "𐰢", "水", "ᛒ", "ᛇ", "世", "ᚠ", "Ꭲ", "♮", "ᛚ", "♊", "⚺", "☽", "月"] },
   { numero: 19, en: "The Sun", pt: "O Sol", cor: "#f38e18", brilho: "#f38e18", runas: ["☼", "ᚿ", "ꮤ", "ᛞ", "☉", "🜶", "ፔ", "\uE005", "ⵅ", "Ꮨ", "Ⰱ", "𐊙", "光", "⌥", "𐰔", "ｻ", "𐅉", "𐩹", "𑢴"] },
@@ -73,7 +73,7 @@ export const PRESENCAS: readonly Presenca[] = [
  * work.json). O painel de runas dos comentários mostra só estas, na ordem das presenças. tests/presencas.test.ts confere que esta lista
  * é exatamente a do site (runa nova no fundo ou numa estrela = acrescentar aqui também).
  */
-export const RUNAS_DO_SITE = "✝✡ᛁ⚴ᚻᛗᛋᛟᚩ҂ᛃ𐤉Т모ᗐᚣ♐ᚸエꑭⰝ🜁Γᚱᛏ🜂⬡🜄🜃Λᛖ⧮⧰ᛚ𐩹ᛮ𐱃Ⰱ𐊙𑢶⚼ПŁᔨᚫΥ🝂🝘🝃FΣ𐌄Κ𐰤⌗🝧Ѧᛤ⛉𐌇ᛄ𐌙᭻⛩ᚬ⎍ᛇᛒⵅᛞꮤ𐘇𐰭𐤎꓀土◇⧖ᚷ🜲ᛡ⊥‡◫⋋⏃Иᚳ𐰔⌥ᛝᚹ𝈒𐙎⌤𑀒𝆦山ᛥ🜙√⊹𐌌⋉𐌎🜍ᛠ虫弓⼒Ⱝ心🝪𐘲ᚾ𖦐𐔙ᛈ\uE000𐤚☼Ξ🜎𐰰ⵎ𑢬ⵇ𐋄⚺平☐𐦚⑁¥🝀𑢾🜾𐅲𐅰𐅦𐅉ᚦ⸸♂𐩼☉🜶☮♅♁ᏫᎭᏖЮΩ🜤⍾⚷⍕♡۞𐦝✓₪𑢫く\uE001𒇫𐅜Ⱋਲ\uE002♎𖩐♇Жʔ⍽火\uE003ՖㄘᱵʒⰚᛣ𑫋𐅥Η✧🜨\uE004夕𑫐Ⰾ♆ட𐰢水世ᚠᎢ♮♊☽月ᚿፔ\uE005Ꮨ光ｻ𑢴\uE006Ϝ🜏𑢥𑫏ႧჄᏥ𑢿⩜⑄クⰜⰅ∞⛧";
+export const RUNAS_DO_SITE = "✝✡ᛁ⚴ᚻᛗᛋᛟᚩ҂ᛃ𐤉Т모ᗐᚣ♐ᚸエꑭⰝ🜁Γᚱᛏ🜂⬡🜄🜃Λᛖ⧮⧰ᛚ𐩹ᛮ𐱃Ⰱ𐊙𑢶⚼ПŁᔨᚫΥ🝂🝘🝃FΣ𐌄Κ𐰤⌗🝧Ѧᛤ⛉𐌇ᛄ𐌙᭻⛩ᚬ⎍ᛇᛒⵅᛞꮤ𐘇𐰭𐤎꓀土◇⧖ᚷ🜲ᛡ⊥‡◫⋋⏃Иᚳ𐰔⌥ᛝᚹ𝈒𐙎⌤𑀒𝆦山ᛥ🜙√⊹𐌌⋉𐌎🜍ᛠ虫弓⼒Ⱝ心🝪𐘲ᚾ𖦐𐔙ᛈ\uE000𐤚☼Ξ🜎𐰰ⵎ𑢬ⵇ𐋄⚺平☐𐦚⑁¥🝀𑢾🜾𐅲𐅰𐅦𐅉ᚦ⸸♂𐩼☉🜶☮♅♁ᏫᎭᏖЮΩ🜤⍾⚷⍕♡۞𐦝✓₪𑢫く\uE001𒇫𐅜Ⱋਲ\uE002♎𖩐♇Жʔ⍽火\uE003ՖㄘᱵʒⰚᛣ𑫋𐅥Η✧🜨\uE004夕𑫐Ⰾ♆ட𐰢水世ᚠᎢ♮♊☽月ᚿፔ\uE005Ꮨ光ｻ𑢴\uE006Ϝ🜏𑢥𑫏ႧჄᏥ𑢿⩜⑄クⰜⰅ∞\uE007⛧";
 
 /**
  * 02/12/2026 (pedido do autor): runas que vão SÓ para a aba de runas dos comentários, nunca para o fundo do site (por isso não estão

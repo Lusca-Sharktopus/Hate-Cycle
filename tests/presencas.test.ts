@@ -20,7 +20,7 @@ import {
 
 const RAIZ = join(__dirname, "..");
 /** As runas que são desenhos do autor na fonte "Hate Cycle Runas" (tools/gerar_fonte_das_runas_proprias.py). */
-const DESENHOS = ["ʒ", "ʔ", "Ω", "Ю", "Ֆ", "۞", "ਲ", "ட", "Ⴇ", "Ⴤ", "ፔ", "Ꭽ", "Ꮦ", "Ꮨ", "Ꮵ", "Ꮻ", "ᚠ", "ᚦ", "ᱵ", "₪", "∞", "⍕", "⍾", "⑄", "☉", "☮", "☼", "☽", "♁", "♂", "♅", "♆", "♇", "♊", "♎", "♡", "⚷", "✓", "✧", "Ⰵ", "Ⰾ", "Ⱊ", "Ⱋ", "Ⱌ", "Ⱍ", "⸸", "く", "ク", "ㄘ", "世", "光", "夕", "山", "平", "弓", "心", "月", "水", "火", "虫", "\uE000", "\uE001", "\uE002", "\uE003", "\uE004", "\uE005", "\uE006", "ｻ", "𐅉", "𐅥", "𐅦", "𐅰", "𐅲", "𐤚", "𐦝", "𐩼", "𑢫", "𑢴", "𑢾", "𑢿", "𑫋", "𑫏", "𑫐", "𒇫", "𖩐", "🜎", "🜏", "🜤", "🜨", "🜶", "🜾", "🝀", "🝪"];
+const DESENHOS = ["ʒ", "ʔ", "Ω", "Ю", "Ֆ", "۞", "ਲ", "ட", "Ⴇ", "Ⴤ", "ፔ", "Ꭽ", "Ꮦ", "Ꮨ", "Ꮵ", "Ꮻ", "ᚠ", "ᚦ", "ᱵ", "₪", "∞", "⍕", "⍾", "⑄", "☉", "☮", "☼", "☽", "♁", "♂", "♅", "♆", "♇", "♊", "♎", "♡", "⚷", "✓", "✧", "Ⰵ", "Ⰾ", "Ⱊ", "Ⱋ", "Ⱌ", "Ⱍ", "⸸", "く", "ク", "ㄘ", "世", "光", "夕", "山", "平", "弓", "心", "月", "水", "火", "虫", "\uE000", "\uE001", "\uE002", "\uE003", "\uE004", "\uE005", "\uE006", "\uE007", "ｻ", "𐅉", "𐅥", "𐅦", "𐅰", "𐅲", "𐤚", "𐦝", "𐩼", "𑢫", "𑢴", "𑢾", "𑢿", "𑫋", "𑫏", "𑫐", "𒇫", "𖩐", "🜎", "🜏", "🜤", "🜨", "🜶", "🜾", "🝀", "🝪"];
 const semSeletor = (s: string) => s.replace(/[︎️]/g, "");
 
 function runasDasEstrelas(): string[] {
@@ -180,6 +180,7 @@ describe("a fonte própria Hate Cycle Runas", () => {
     expect(nomes("く")).toBe("Quinta Runa d'A Carruagem");
     expect(nomes("\uE001")).toBe("Sexta Runa d'O Eremita");
     expect(nomes("𒇫")).toBe("Sexta Runa d'A Roda da Fortuna");
+    expect(nomes("\uE007")).toBe("Sexta Runa d'A Torre");
     expect(nomes("Ⱋ")).toBe("Oitava Runa d'A Roda da Fortuna");
     expect(nomes("ਲ")).toBe("Décima Runa d'A Roda da Fortuna");
     expect(nomes("\uE002")).toBe("Terceira Runa d'A Justiça");
