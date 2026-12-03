@@ -411,6 +411,13 @@ def sol_8():
 
 
 
+def sol_10():
+    """Ꮨ Décima Runa d'O Sol: a barra de cima com a aba em pé na ponta esquerda, a haste da direita e a curva virando uma diagonal até o
+    pé, que termina deitada (sem o caracol)."""
+    return uniao(linha((205, 520), (205, 700 - h), (688, 700 - h)), linha((546, 700), (546, 0)), linha((546, 450), (220, h), (50, h)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -494,4 +501,5 @@ GEOMETRIAS = [
     ("uni6708", 0x6708, lua_18(), "Décima Oitava Runa d'A Lua"),
     ("uni1354", 0x1354, sol_7(), "Sétima Runa d'O Sol"),
     ("uniE005", 0xE005, sol_8(), "Oitava Runa d'O Sol"),
+    ("uni13D8", 0x13D8, sol_10(), "Décima Runa d'O Sol"),
 ]
