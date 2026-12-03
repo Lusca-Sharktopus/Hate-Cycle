@@ -440,6 +440,13 @@ def sol_19():
 
 
 
+def julgamento_3():
+    """D Terceira Runa d'O Julgamento (no código U+E006, para a letra D digitada continuar letra): a haste e a barriga em ponta (linhas
+    deitadas em cima e embaixo fechando num ">")."""
+    return uniao(linha((h, 700), (h, 0)), linha((h, 700 - h), (250, 700 - h), (480, 350), (250, h), (h, h)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -527,4 +534,5 @@ GEOMETRIAS = [
     ("uni5149", 0x5149, sol_13(), "Décima Terceira Runa d'O Sol"),
     ("uniFF7B", 0xFF7B, sol_16(), "Décima Sexta Runa d'O Sol"),
     ("u118B4", 0x118B4, sol_19(), "Décima Nona Runa d'O Sol"),
+    ("uniE006", 0xE006, julgamento_3(), "Terceira Runa d'O Julgamento"),
 ]
