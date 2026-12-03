@@ -256,4 +256,7 @@ GEOMETRIAS = [
      "Sétima Runa d'O Enforcado"),
     # ʔ: um "?" sem o ponto, com ângulos: a ponta da esquerda sobe ao topo, desce em ">" e a haste reta vai até embaixo
     ("uni0294", 0x0294, linha((40, 520), (200, 700 - h), (400, 500), (220, 320), (220, 0)), "Nona Runa d'O Enforcado"),
+    # 火: a haste do meio, longa, abre-se em duas pernas retas (um "人") e os dois tracinhos dos lados descem para a esquerda (2 versões)
+    ("uni706B", 0x706B, uniao(linha((350, 700), (350, 300)), linha((40, 20), (350, 300), (660, 20)), linha((190, 570), (110, 410)),
+                              linha((600, 570), (500, 400))), "Segunda Runa d'A Morte"),
 ]
