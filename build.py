@@ -258,7 +258,7 @@ def wcta(w, l):
 
 # ───────────────────────── componentes HTML ─────────────────────────
 # ───────── Impressão rúnica: runas no fundo, únicas por página (sorteio com semente = endereço da página) ─────────
-RUNES = ("✝✡ᛁ⚴ᚻᛗᛋᛟᚩ҂ᛃ𐤉Т모ᗐᚣ♐ᚸエꑭⰝ🜁Γᚱᛏ🜂⬡🜄🜃Λᛖ⧮⧰ᛚ𐩹ᛮ𐱃Ⰱ𐊙𑢶⚼ПŁᔨᚫΥ🝂🝘🝃FΣ𐌄Κ𐰤⌗🝧Ѧᛤ⛉𐌇ᛄ𐌙᭻⛩ᚬ⎍ᛇᛒⵅᛞꮤ𐘇𐰭𐤎꓀土◇⧖ᚷ🜲ᛡ⊥‡◫⋋⏃Иᚳ𐰔⌥ᛝᚹ𝈒𐙎⌤𑀒𝆦山ᛥ🜙√⊹𐌌⋉𐌎🜍ᛠ虫弓⼒Ⱝ心🝪𐘲ᚾ𖦐𐔙ᛈ𐤚☼Ξ🜎𐰰ⵎ𑢬ⵇ𐋄⚺平☐𐦚⑁¥🝀𑢾🜾𐅲𐅰𐅦𐅉ᚦ⸸♂𐩼☉🜶☮♅♁ᏫᎭᏖЮΩ🜤⍾⚷⍕♡۞𐦝✓₪𑢫く𒇫")   # 03/11: as runas das estrelas dos favoritos (01/12: U+E000 = Quinta Runa d'A Morte, 𐤚 = Quinta d'Os Amantes, ☼ = Primeira d'O Sol, desenhos do autor na fonte "Hate Cycle Runas" do site novo; antes "a" e "b"); 02/12: 🜾𐅲𐅰𐅦𐅉ᚦ e ⸸♂𐩼☉🜶☮♅♁ᏫᎭᏖЮΩ🜤⍾⚷⍕♡۞ também desenhos do autor nessa fonte
+RUNES = ("✝✡ᛁ⚴ᚻᛗᛋᛟᚩ҂ᛃ𐤉Т모ᗐᚣ♐ᚸエꑭⰝ🜁Γᚱᛏ🜂⬡🜄🜃Λᛖ⧮⧰ᛚ𐩹ᛮ𐱃Ⰱ𐊙𑢶⚼ПŁᔨᚫΥ🝂🝘🝃FΣ𐌄Κ𐰤⌗🝧Ѧᛤ⛉𐌇ᛄ𐌙᭻⛩ᚬ⎍ᛇᛒⵅᛞꮤ𐘇𐰭𐤎꓀土◇⧖ᚷ🜲ᛡ⊥‡◫⋋⏃Иᚳ𐰔⌥ᛝᚹ𝈒𐙎⌤𑀒𝆦山ᛥ🜙√⊹𐌌⋉𐌎🜍ᛠ虫弓⼒Ⱝ心🝪𐘲ᚾ𖦐𐔙ᛈ𐤚☼Ξ🜎𐰰ⵎ𑢬ⵇ𐋄⚺平☐𐦚⑁¥🝀𑢾🜾𐅲𐅰𐅦𐅉ᚦ⸸♂𐩼☉🜶☮♅♁ᏫᎭᏖЮΩ🜤⍾⚷⍕♡۞𐦝✓₪𑢫く𒇫𐅜Ⱋਲ♎𖩐♇Жʔ⍽火ՖㄘᱵʒⰚᛣ𑫋𐅥Η✧🜨夕𑫐Ⰾ♆ட𐰢水世ᚠᎢ♮♊☽月ᚿፔᏘ光ｻ𑢴Ϝ🜏𑢥𑫏ႧჄᏥ𑢿⩜⑄クⰜⰅ∞")   # 03/11: as runas das estrelas dos favoritos (01/12: U+E000 = Quinta Runa d'A Morte, 𐤚 = Quinta d'Os Amantes, ☼ = Primeira d'O Sol, desenhos do autor na fonte "Hate Cycle Runas" do site novo; antes "a" e "b"); 02/12: 🜾𐅲𐅰𐅦𐅉ᚦ e ⸸♂𐩼☉🜶☮♅♁ᏫᎭᏖЮΩ🜤⍾⚷⍕♡۞ também desenhos do autor nessa fonte
 RUNES_TEXT_PRES = set("✝✡♐⚴⚼⛉⛩⬡◇⌗♂☮")      # ganham o seletor de texto (U+FE0E) para não virarem emoji colorido
 RUNE_FAMILIES_MAIN = ["Noto+Sans", "Noto+Sans+Symbols", "Noto+Sans+Symbols+2", "Noto+Sans+Math", "Noto+Sans+Runic", "Noto+Sans+Cherokee", "Noto+Sans+KR", "Noto+Sans+JP"]
 RUNE_FAMILIES_EXTRA = ["Noto+Sans+Yi", "Noto+Sans+Phoenician", "Noto+Sans+Glagolitic", "Noto+Sans+Tifinagh", "Noto+Sans+Balinese", "Noto+Sans+Canadian+Aboriginal", "Noto+Sans+Old+Turkic",

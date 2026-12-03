@@ -3,30 +3,76 @@
   "familia": "Hate Cycle Runas",
   "arquivo": "hate-cycle-runas-runas.woff2",
   "glifos": [
+   "292",
+   "294",
    "3A9",
    "42E",
+   "556",
    "6DE",
+   "A32",
+   "B9F",
+   "10A7",
+   "10C4",
+   "1354",
    "13AD",
    "13D6",
+   "13D8",
+   "13E5",
    "13EB",
+   "16A0",
    "16A6",
+   "1C75",
    "20AA",
+   "221E",
    "2355",
    "237E",
+   "2444",
    "2609",
    "262E",
    "263C",
+   "263D",
    "2641",
    "2642",
    "2645",
+   "2646",
+   "2647",
+   "264A",
+   "264E",
    "2661",
    "26B7",
    "2713",
+   "2727",
+   "2C05",
+   "2C0E",
+   "2C1A",
+   "2C1B",
+   "2C1C",
+   "2C1D",
    "2E38",
    "304F",
+   "30AF",
+   "3118",
+   "4E16",
+   "5149",
+   "5915",
+   "5C71",
+   "5E73",
+   "5F13",
+   "5FC3",
+   "6708",
+   "6C34",
+   "706B",
+   "866B",
    "E000",
    "E001",
+   "E002",
+   "E003",
+   "E004",
+   "E005",
+   "E006",
+   "FF7B",
    "10149",
+   "10165",
    "10166",
    "10170",
    "10172",
@@ -34,22 +80,35 @@
    "1099D",
    "10A7C",
    "118AB",
+   "118B4",
+   "118BE",
+   "118BF",
+   "11ACB",
+   "11ACF",
+   "11AD0",
    "121EB",
+   "16A50",
+   "1F70E",
+   "1F70F",
    "1F724",
+   "1F728",
    "1F736",
-   "1F73E"
+   "1F73E",
+   "1F740",
+   "1F76A"
   ],
-  "bytes": 2088
+  "bytes": 4632
  },
  {
   "familia": "Noto Sans",
   "arquivo": "noto-sans-cyrillic.woff2",
   "glifos": [
+   "416",
    "418",
    "41F",
    "422"
   ],
-  "bytes": 616
+  "bytes": 676
  },
  {
   "familia": "Noto Sans",
@@ -65,13 +124,15 @@
   "arquivo": "noto-sans-greek.woff2",
   "glifos": [
    "393",
+   "397",
    "39A",
    "39B",
    "39E",
    "3A3",
-   "3A5"
+   "3A5",
+   "3DC"
   ],
-  "bytes": 768
+  "bytes": 844
  },
  {
   "familia": "Noto Sans",
@@ -105,6 +166,7 @@
    "16B9",
    "16BB",
    "16BE",
+   "16BF",
    "16C1",
    "16C3",
    "16C4",
@@ -121,6 +183,7 @@
    "16DF",
    "16E0",
    "16E1",
+   "16E3",
    "16E4",
    "16E5",
    "16EE"
@@ -135,6 +198,7 @@
    "238D",
    "23C3",
    "2650",
+   "266E",
    "26B4",
    "26BA",
    "26BC",
@@ -147,17 +211,14 @@
    "1F703",
    "1F704",
    "1F70D",
-   "1F70E",
    "1F719",
    "1F732",
-   "1F740",
    "1F742",
    "1F743",
    "1F758",
-   "1F767",
-   "1F76A"
+   "1F767"
   ],
-  "bytes": 1772
+  "bytes": 1596
  },
  {
   "familia": "Noto Sans Symbols 2",
@@ -165,14 +226,16 @@
   "glifos": [
    "2324",
    "2325",
+   "237D",
    "2441",
    "25C7",
    "25EB",
    "2610",
    "26C9",
-   "2B21"
+   "2B21",
+   "1015C"
   ],
-  "bytes": 744
+  "bytes": 868
  },
  {
   "familia": "Noto Sans Math",
@@ -186,17 +249,19 @@
    "22CB",
    "29D6",
    "29EE",
-   "29F0"
+   "29F0",
+   "2A5C"
   ],
-  "bytes": 1172
+  "bytes": 1228
  },
  {
   "familia": "Noto Sans Cherokee",
   "arquivo": "noto-sans-cherokee-cherokee.woff2",
   "glifos": [
+   "13A2",
    "ABA4"
   ],
-  "bytes": 500
+  "bytes": 564
  },
  {
   "familia": "Noto Sans Yi",
@@ -221,10 +286,9 @@
   "arquivo": "noto-sans-glagolitic-glagolitic.woff2",
   "glifos": [
    "2C01",
-   "2C1D",
    "2C2D"
   ],
-  "bytes": 684
+  "bytes": 544
  },
  {
   "familia": "Noto Sans Tifinagh",
@@ -258,12 +322,13 @@
   "arquivo": "noto-sans-old-turkic-old-turkic.woff2",
   "glifos": [
    "10C14",
+   "10C22",
    "10C24",
    "10C2D",
    "10C30",
    "10C43"
   ],
-  "bytes": 600
+  "bytes": 664
  },
  {
   "familia": "Noto Sans Old Italic",
@@ -307,11 +372,11 @@
   "familia": "Noto Sans Warang Citi",
   "arquivo": "noto-sans-warang-citi-warang-citi.woff2",
   "glifos": [
+   "118A5",
    "118AC",
-   "118B6",
-   "118BE"
+   "118B6"
   ],
-  "bytes": 544
+  "bytes": 516
  },
  {
   "familia": "Noto Sans Brahmi",
@@ -364,14 +429,6 @@
  },
  {
   "familia": "Noto Sans KR",
-  "arquivo": "noto-sans-kr-100.woff2",
-  "glifos": [
-   "5E73"
-  ],
-  "bytes": 652
- },
- {
-  "familia": "Noto Sans KR",
   "arquivo": "noto-sans-kr-101.woff2",
   "glifos": [
    "571F"
@@ -388,28 +445,11 @@
  },
  {
   "familia": "Noto Sans KR",
-  "arquivo": "noto-sans-kr-105.woff2",
-  "glifos": [
-   "5C71",
-   "5FC3"
-  ],
-  "bytes": 804
- },
- {
-  "familia": "Noto Sans KR",
   "arquivo": "noto-sans-kr-118.woff2",
   "glifos": [
    "BAA8"
   ],
   "bytes": 572
- },
- {
-  "familia": "Noto Sans KR",
-  "arquivo": "noto-sans-kr-86.woff2",
-  "glifos": [
-   "5F13"
-  ],
-  "bytes": 652
  },
  {
   "familia": "Noto Sans KR",
@@ -426,13 +466,5 @@
    "2F12"
   ],
   "bytes": 716
- },
- {
-  "familia": "Noto Sans JP",
-  "arquivo": "noto-sans-jp-92.woff2",
-  "glifos": [
-   "866B"
-  ],
-  "bytes": 632
  }
 ]

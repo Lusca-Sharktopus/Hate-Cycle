@@ -20,7 +20,7 @@ import {
 
 const RAIZ = join(__dirname, "..");
 /** As runas que são desenhos do autor na fonte "Hate Cycle Runas" (tools/gerar_fonte_das_runas_proprias.py). */
-const DESENHOS = ["\uE000", "𐤚", "☼", "🜾", "𐅲", "𐅰", "𐅦", "𐅉", "ᚦ", ...Array.from("⸸♂𐩼☉🜶☮♅♁ᏫᎭᏖЮΩ🜤⍾⚷⍕♡۞𐦝✓₪𑢫く\uE001𒇫")];
+const DESENHOS = ["ʒ", "ʔ", "Ω", "Ю", "Ֆ", "۞", "ਲ", "ட", "Ⴇ", "Ⴤ", "ፔ", "Ꭽ", "Ꮦ", "Ꮨ", "Ꮵ", "Ꮻ", "ᚠ", "ᚦ", "ᱵ", "₪", "∞", "⍕", "⍾", "⑄", "☉", "☮", "☼", "☽", "♁", "♂", "♅", "♆", "♇", "♊", "♎", "♡", "⚷", "✓", "✧", "Ⰵ", "Ⰾ", "Ⱊ", "Ⱋ", "Ⱌ", "Ⱍ", "⸸", "く", "ク", "ㄘ", "世", "光", "夕", "山", "平", "弓", "心", "月", "水", "火", "虫", "\uE000", "\uE001", "\uE002", "\uE003", "\uE004", "\uE005", "\uE006", "ｻ", "𐅉", "𐅥", "𐅦", "𐅰", "𐅲", "𐤚", "𐦝", "𐩼", "𑢫", "𑢴", "𑢾", "𑢿", "𑫋", "𑫏", "𑫐", "𒇫", "𖩐", "🜎", "🜏", "🜤", "🜨", "🜶", "🜾", "🝀", "🝪"];
 const semSeletor = (s: string) => s.replace(/[︎️]/g, "");
 
 function runasDasEstrelas(): string[] {
@@ -180,6 +180,54 @@ describe("a fonte própria Hate Cycle Runas", () => {
     expect(nomes("く")).toBe("Quinta Runa d'A Carruagem");
     expect(nomes("\uE001")).toBe("Sexta Runa d'O Eremita");
     expect(nomes("𒇫")).toBe("Sexta Runa d'A Roda da Fortuna");
+    expect(nomes("Ⱋ")).toBe("Oitava Runa d'A Roda da Fortuna");
+    expect(nomes("ਲ")).toBe("Décima Runa d'A Roda da Fortuna");
+    expect(nomes("\uE002")).toBe("Terceira Runa d'A Justiça");
+    expect(nomes("♎")).toBe("Quarta Runa d'A Justiça");
+    expect(nomes("𖩐")).toBe("Nona Runa d'A Justiça");
+    expect(nomes("♇")).toBe("Sétima Runa d'O Enforcado");
+    expect(nomes("ʔ")).toBe("Nona Runa d'O Enforcado");
+    expect(nomes("火")).toBe("Segunda Runa d'A Morte");
+    expect(nomes("\uE003")).toBe("Quarta Runa d'A Temperança");
+    expect(nomes("Ֆ")).toBe("Sétima Runa d'A Temperança");
+    expect(nomes("ㄘ")).toBe("Oitava Runa d'A Temperança");
+    expect(nomes("ᱵ")).toBe("Décima Segunda Runa d'A Temperança");
+    expect(nomes("ʒ")).toBe("Décima Terceira Runa d'A Temperança");
+    expect(nomes("Ⱊ")).toBe("Décima Quarta Runa d'A Temperança");
+    expect(nomes("𑫋")).toBe("Décima Segunda Runa d'O Diabo");
+    expect(nomes("𐅥")).toBe("Décima Terceira Runa d'O Diabo");
+    expect(nomes("✧")).toBe("Segunda Runa d'A Estrela");
+    expect(nomes("🜨")).toBe("Terceira Runa d'A Estrela");
+    expect(nomes("\uE004")).toBe("Oitava Runa d'A Estrela");
+    expect(nomes("夕")).toBe("Nona Runa d'A Estrela");
+    expect(nomes("𑫐")).toBe("Décima Primeira Runa d'A Estrela");
+    expect(nomes("Ⰾ")).toBe("Décima Terceira Runa d'A Estrela");
+    expect(nomes("♆")).toBe("Segunda Runa d'A Lua");
+    expect(nomes("ட")).toBe("Terceira Runa d'A Lua");
+    expect(nomes("水")).toBe("Sétima Runa d'A Lua");
+    expect(nomes("世")).toBe("Décima Runa d'A Lua");
+    expect(nomes("ᚠ")).toBe("Décima Primeira Runa d'A Lua");
+    expect(nomes("♊")).toBe("Décima Quinta Runa d'A Lua");
+    expect(nomes("☽")).toBe("Décima Sétima Runa d'A Lua");
+    expect(nomes("月")).toBe("Décima Oitava Runa d'A Lua");
+    expect(nomes("ፔ")).toBe("Sétima Runa d'O Sol");
+    expect(nomes("\uE005")).toBe("Oitava Runa d'O Sol");
+    expect(nomes("Ꮨ")).toBe("Décima Runa d'O Sol");
+    expect(nomes("光")).toBe("Décima Terceira Runa d'O Sol");
+    expect(nomes("ｻ")).toBe("Décima Sexta Runa d'O Sol");
+    expect(nomes("𑢴")).toBe("Décima Nona Runa d'O Sol");
+    expect(nomes("\uE006")).toBe("Terceira Runa d'O Julgamento");
+    expect(nomes("🜏")).toBe("Décima Primeira Runa d'O Julgamento");
+    expect(nomes("𑫏")).toBe("Décima Quarta Runa d'O Julgamento");
+    expect(nomes("Ⴇ")).toBe("Décima Quinta Runa d'O Julgamento");
+    expect(nomes("Ⴤ")).toBe("Décima Sexta Runa d'O Julgamento");
+    expect(nomes("Ꮵ")).toBe("Décima Sétima Runa d'O Julgamento");
+    expect(nomes("𑢿")).toBe("Vigésima Runa d'O Julgamento");
+    expect(nomes("⑄")).toBe("Décima Runa d'O Mundo");
+    expect(nomes("ク")).toBe("Décima Primeira Runa d'O Mundo");
+    expect(nomes("Ⱌ")).toBe("Décima Quarta Runa d'O Mundo");
+    expect(nomes("Ⰵ")).toBe("Décima Sétima Runa d'O Mundo");
+    expect(nomes("∞")).toBe("Décima Nona Runa d'O Mundo");
   });
 });
 

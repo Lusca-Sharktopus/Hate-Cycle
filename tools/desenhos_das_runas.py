@@ -527,6 +527,13 @@ def mundo_19():
 
 
 
+def lua_3():
+    """ட Terceira Runa d'A Lua: o "L" da Noto Sans Tamil (aprovada só com a grossura do traço; desenhada aqui para não trazer a família
+    Tamil inteira para as runas)."""
+    return linha((h, 700), (h, h), (740, h))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -626,4 +633,5 @@ GEOMETRIAS = [
     ("uni2C1C", 0x2C1C, mundo_14(), "Décima Quarta Runa d'O Mundo"),
     ("uni2C05", 0x2C05, mundo_17(), "Décima Sétima Runa d'O Mundo"),
     ("uni221E", 0x221E, mundo_19(), "Décima Nona Runa d'O Mundo"),
+    ("uni0B9F", 0x0B9F, lua_3(), "Terceira Runa d'A Lua"),
 ]
