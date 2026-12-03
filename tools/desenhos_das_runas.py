@@ -315,6 +315,13 @@ def temperanca_2():
 
 
 
+def amantes_1():
+    """心 Primeira Runa d'Os Amantes: os três pontos e o gancho em retas, com as pontas cortadas de frente; a perna da esquerda mais alta."""
+    return uniao(linha((166, 420), (76, 127)), linha((292, 680), (558, 546)), linha((616, 437), (733, 149)),
+                 linha((298, 570), (298, 28), (594, 28), (609, 204)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -385,4 +392,5 @@ GEOMETRIAS = [
     ("uni866B", 0x866B, eremita_3(), "Terceira Runa d'O Eremita"),
     ("uni5F13", 0x5F13, forca_2(), "Segunda Runa d'A Força"),
     ("uni5E73", 0x5E73, temperanca_2(), "Segunda Runa d'A Temperança"),
+    ("uni5FC3", 0x5FC3, amantes_1(), "Primeira Runa d'Os Amantes"),
 ]
