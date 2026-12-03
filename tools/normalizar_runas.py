@@ -205,7 +205,9 @@ def construir(f, d: float, vaos: bool):
         if saida:
             outros = [q for j, q in enumerate(ps) if j != i]
             distancia = min(p.distance(q) for q in outros)
-            g2 = g.difference(desloca(reduce(lambda a, b: a.union(b), saida), max(distancia, 2 * FOLGA)))
+            # A distância é euclidiana (cantos redondos): com cantos em ponta, a quina de um pedaço deslocado de muito avançava sobre
+            # o vizinho e o mordia (os pontos do 心, 02/12).
+            g2 = g.difference(reduce(lambda a, b: a.union(b), saida).buffer(max(distancia, 2 * FOLGA)))
             if g2.area > 0.3 * g.area:
                 g = g2
         saida.append(g)
