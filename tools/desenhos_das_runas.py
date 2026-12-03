@@ -347,6 +347,12 @@ def estrela_3():
 
 
 
+def estrela_9():
+    """夕 Nona Runa d'A Estrela: cada curva da Noto vira uma reta (o tracinho do meio acaba no traço grande)."""
+    return uniao(linha((360, 692), (75, 346)), linha((245, 552), (620, 552), (97, 28)), linha((250, 395), (370, 301)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -421,4 +427,5 @@ GEOMETRIAS = [
     ("u10165", 0x10165, diabo_13(), "Décima Terceira Runa d'O Diabo"),
     ("uni2727", 0x2727, estrela_2(), "Segunda Runa d'A Estrela"),
     ("u1F728", 0x1F728, estrela_3(), "Terceira Runa d'A Estrela"),
+    ("uni5915", 0x5915, estrela_9(), "Nona Runa d'A Estrela"),
 ]
