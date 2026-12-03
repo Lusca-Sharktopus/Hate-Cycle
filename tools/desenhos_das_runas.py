@@ -426,6 +426,13 @@ def sol_13():
 
 
 
+def sol_16():
+    """ｻ Décima Sexta Runa d'O Sol: a barra e a haste da esquerda retas (sem as pontinhas alargadas), a da direita desce reta e vira
+    diagonal para a esquerda."""
+    return uniao(linha((50, 492), (420, 492)), linha((155, 695), (155, 262)), linha((315, 700), (315, 330), (180, 27)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -511,4 +518,5 @@ GEOMETRIAS = [
     ("uniE005", 0xE005, sol_8(), "Oitava Runa d'O Sol"),
     ("uni13D8", 0x13D8, sol_10(), "Décima Runa d'O Sol"),
     ("uni5149", 0x5149, sol_13(), "Décima Terceira Runa d'O Sol"),
+    ("uniFF7B", 0xFF7B, sol_16(), "Décima Sexta Runa d'O Sol"),
 ]
