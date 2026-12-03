@@ -13,7 +13,7 @@ Precisa de: pip install shapely
 import math
 
 from shapely import affinity
-from shapely.geometry import LineString, Polygon
+from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 
 T = 62  # traço do desenho (a grossura final vem de normalizar_runas.GROSSURA_DO_TRACO)
@@ -251,6 +251,70 @@ def diabo_12(corte=0.70):
     return uniao(forma, linha(cima, oposta))
 
 
+def entre(forma, y0=0, y1=700):
+    """Corta a forma na horizontal (pontas retas em pé, como nas letras sem serifa)."""
+    return forma.intersection(box(-2000, y0, 3000, y1))
+
+
+# Runas que já estavam no site com o desenho da Noto, sem as "serifas" (o autor, 02/12)
+def estrela_12():
+    """🜎 Décima Segunda Runa d'A Estrela: o triângulo e as três pernas, sem os pés."""
+    tri = anel((40, 300), (300, 700 - h), (560, 300))
+    pernas = uniao(linha((200, 300), (60, -100)), linha((300, 300), (300, -100)), linha((400, 300), (540, -100)))
+    return uniao(tri, entre(pernas, 0, 300))
+
+
+def diabo_5():
+    """🝪 Quinta Runa d'O Diabo: o V e o Λ cruzados, sem os pés."""
+    return entre(uniao(linha((-60, 800), (375, 100), (810, 800)), linha((-60, -100), (375, 617), (810, -100))), 0, 700)
+
+
+def enforcado_2():
+    """🝀 Segunda Runa d'O Enforcado: a base, a haste e o V, sem o T de cima nem as pontas da base."""
+    return uniao(linha((40, h), (760, h)), linha((400, 0), (400, 700)), entre(linha((110, 640), (400, h), (690, 640)), 0, 540))
+
+
+def enforcado_1():
+    """𑢾 Primeira Runa d'O Enforcado: a haste sem a bandeira de cima, o pé e a diagonal."""
+    return uniao(linha((h, 700), (h, 110), (520, 30)), linha((h + 20, 140), (560, 580)))
+
+
+# As japonesas (o autor, 02/12): o desenho da Noto Sans JP com as curvas endireitadas, os ângulos de cada linha mantidos, as pontas retas
+# e sem as pontinhas que passavam dos traços. Coordenadas medidas na Noto já encaixada na caixa.
+def mundo_6():
+    """山 Sexta Runa d'O Mundo: as pernas acabam no traço de baixo."""
+    return Polygon([(328, 700), (389, 700), (389, 125), (616, 125), (616, 529), (676, 529), (676, 64), (50, 64), (50, 528), (110, 528), (110, 125), (328, 125)])
+
+
+def lua_10():
+    """世 Décima Runa d'A Lua: a perna da esquerda e as duas de dentro acabam nos traços."""
+    return Polygon(
+        [(166, 513), (166, 683), (224, 683), (224, 513), (367, 513), (367, 700), (424, 700), (424, 513), (569, 513), (569, 691), (626, 691), (626, 513),
+         (745, 513), (745, 457), (626, 457), (626, 243), (367, 243), (367, 457), (224, 457), (224, 112), (719, 112), (719, 57), (166, 57), (166, 457),
+         (50, 457), (50, 513)],
+        [[(424, 296), (569, 296), (569, 457), (424, 457)]],
+    )
+
+
+def eremita_3():
+    """虫 Terceira Runa d'O Eremita: a caixa sem as pontinhas de baixo, o traço de baixo inclinado e o ponto reto."""
+    return uniao(anel((138, 322), (138, 553), (640, 553), (640, 322)), linha((384, 700), (384, 83)), linha((50, 71), (640, 92)),
+                 Polygon([(548, 218), (600, 240), (724, 26), (670, 0)]))
+
+
+def forca_2():
+    """弓 Segunda Runa d'A Força: a perna inclinada sem a pontinha, e a curva de baixo em duas retas com os ângulos da Noto."""
+    return linha((68, 672), (597, 672), (597, 482), (143, 482), (100, 304), (636, 304), (594, 33), (345, 33))
+
+
+def temperanca_2():
+    """平 Segunda Runa d'A Temperança: os dois pontos retos."""
+    corpo = Polygon([(90, 700), (740, 700), (740, 640), (448, 640), (448, 350), (787, 350), (787, 290), (448, 290), (448, 0), (385, 0), (385, 290),
+                     (50, 290), (50, 350), (385, 350), (385, 640), (90, 640)])
+    return uniao(corpo, Polygon([(150, 585), (207, 600), (285, 415), (225, 395)]), Polygon([(628, 606), (692, 587), (592, 392), (538, 410)]))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -312,4 +376,13 @@ GEOMETRIAS = [
     ("u11AD0", 0x11AD0, estrela_11(), "Décima Primeira Runa d'A Estrela"),
     ("uni263D", 0x263D, losango_cortado(espelhado=True)[0], "Décima Sétima Runa d'A Lua"),
     ("u11ACB", 0x11ACB, diabo_12(), "Décima Segunda Runa d'O Diabo"),
+    ("u1F70E", 0x1F70E, estrela_12(), "Décima Segunda Runa d'A Estrela"),
+    ("u1F76A", 0x1F76A, diabo_5(), "Quinta Runa d'O Diabo"),
+    ("u1F740", 0x1F740, enforcado_2(), "Segunda Runa d'O Enforcado"),
+    ("u118BE", 0x118BE, enforcado_1(), "Primeira Runa d'O Enforcado"),
+    ("uni5C71", 0x5C71, mundo_6(), "Sexta Runa d'O Mundo"),
+    ("uni4E16", 0x4E16, lua_10(), "Décima Runa d'A Lua"),
+    ("uni866B", 0x866B, eremita_3(), "Terceira Runa d'O Eremita"),
+    ("uni5F13", 0x5F13, forca_2(), "Segunda Runa d'A Força"),
+    ("uni5E73", 0x5E73, temperanca_2(), "Segunda Runa d'A Temperança"),
 ]
