@@ -200,6 +200,16 @@ def mundo_16(W=560):
                  caixa_de_baixo(W / 2), linha((W / 2, 590), (W / 2, CAIXA_A)))
 
 
+def libra(yl=200, perna=45, pe=275):
+    """♎ Quarta Runa d'A Justiça: a linha de baixo e, perto dela, a linha de cima com o "Ω" no meio, que vira um losango aberto
+    embaixo, grande: as pontas dos lados chegam à largura das linhas (a ponta do canto passa h·√2 do eixo). 2 versões, 02/12."""
+    v = h * math.sqrt(2)
+    r = 350 - v
+    cy = yl + perna + (pe - v)
+    cima = linha((0, yl), (pe, yl), (pe, yl + perna), (v, cy), (350, cy + r), (700 - v, cy), (700 - pe, yl + perna), (700 - pe, yl), (700, yl))
+    return uniao(cima, linha((0, h), (700, h)))
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -238,4 +248,5 @@ GEOMETRIAS = [
     # aprovadas, esperando a publicação de todas juntas (pedido do autor, 02/12): ainda não estão em RUNES
     ("uni2C1B", 0x2C1B, shta(), "Oitava Runa d'A Roda da Fortuna"),
     ("uni2C1D", 0x2C1D, mundo_16(), "Décima Sexta Runa d'O Mundo"),  # já está em RUNES (era o desenho da Noto); troca na publicação
+    ("uni264E", 0x264E, libra(), "Quarta Runa d'A Justiça"),
 ]
