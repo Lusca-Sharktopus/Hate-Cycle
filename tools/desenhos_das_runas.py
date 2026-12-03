@@ -491,6 +491,13 @@ def julgamento_20():
 
 
 
+def mundo_10():
+    """⑄ Décima Runa d'O Mundo: o desenho da Noto com as quinas e as pontas retas."""
+    return uniao(linha((h, 420), (h, 700 - h), (560 - h, 700 - h), (560 - h, 420)), linha((h, 285), (h, h), (560 - h, h), (560 - h, 285)),
+                 linha((280, 700), (280, 0)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -585,4 +592,5 @@ GEOMETRIAS = [
     ("uni10C4", 0x10C4, julgamento_16(), "Décima Sexta Runa d'O Julgamento"),
     ("uni13E5", 0x13E5, julgamento_17(), "Décima Sétima Runa d'O Julgamento"),
     ("u118BF", 0x118BF, julgamento_20(), "Vigésima Runa d'O Julgamento"),
+    ("uni2444", 0x2444, mundo_10(), "Décima Runa d'O Mundo"),
 ]
