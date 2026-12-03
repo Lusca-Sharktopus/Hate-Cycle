@@ -353,6 +353,14 @@ def estrela_9():
 
 
 
+def estrela_13():
+    """Ⰾ Décima Terceira Runa d'A Estrela: como na Noto, duas caixas no chão separadas por um vão aberto embaixo e a caixa de cima
+    apoiada nelas, com as quinas retas."""
+    return uniao(anel((94, 38), (94, 366), (364, 366), (364, 38)), anel((601, 38), (601, 366), (870, 366), (870, 38)),
+                 anel((364, 366), (364, 661), (601, 661), (601, 366)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -428,4 +436,5 @@ GEOMETRIAS = [
     ("uni2727", 0x2727, estrela_2(), "Segunda Runa d'A Estrela"),
     ("u1F728", 0x1F728, estrela_3(), "Terceira Runa d'A Estrela"),
     ("uni5915", 0x5915, estrela_9(), "Nona Runa d'A Estrela"),
+    ("uni2C0E", 0x2C0E, estrela_13(), "Décima Terceira Runa d'A Estrela"),
 ]
