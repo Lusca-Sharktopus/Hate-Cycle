@@ -333,6 +333,13 @@ def diabo_13():
 
 
 
+def estrela_2():
+    """✧ Segunda Runa d'A Estrela: a estrela de quatro pontas em contorno, com os lados retos (cintura média, escolha do autor)."""
+    c, r, k = 350, 350, 100
+    return anel((c, c + r), (c + k, c + k), (c + r, c), (c + k, c - k), (c, c - r), (c - k, c - k), (c - r, c), (c - k, c + k))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -405,4 +412,5 @@ GEOMETRIAS = [
     ("uni5E73", 0x5E73, temperanca_2(), "Segunda Runa d'A Temperança"),
     ("uni5FC3", 0x5FC3, amantes_1(), "Primeira Runa d'Os Amantes"),
     ("u10165", 0x10165, diabo_13(), "Décima Terceira Runa d'O Diabo"),
+    ("uni2727", 0x2727, estrela_2(), "Segunda Runa d'A Estrela"),
 ]
