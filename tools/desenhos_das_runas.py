@@ -473,8 +473,9 @@ def julgamento_15():
 
 
 def julgamento_16():
-    """Ⴤ Décima Sexta Runa d'O Julgamento: o "U" de quinas retas em cima da haste."""
-    return uniao(linha((320, 276), (320, 0)), linha((94, 700), (94, 276), (545, 276), (545, 700)))
+    """Ⴤ Décima Sexta Runa d'O Julgamento: os braços descem retos e se encontram num V em cima da haste (03/12: o "U" de quinas retas
+    ficava igual à 🝘, Décima Segunda d'A Morte)."""
+    return uniao(linha((320, 276), (320, 0)), linha((94, 700), (94, 470), (320, 276), (545, 470), (545, 700)))
 
 
 
