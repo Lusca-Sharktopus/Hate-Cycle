@@ -192,6 +192,17 @@ JUSTICA_3 = {
     "por_cima": [],
 }
 
+# "Décima Terceira Runa d'A Temperança.png" (156 × 217, desenho do autor de 02/12, fundo branco): o "ʒ" de traço reto.
+TEMPERANCA_13 = {
+    "fundo": 217.0, "esquerda": 0.7, "altura": 217.0,
+    "formas": [
+        [(154.9, 0), (21.3, 0), (21.3, 21.9), (110.1, 21.9), (54.2, 93.6), (118.3, 147.6), (118.3, 149.5), (70, 188.9), (14.2, 146), (13.2, 146), (0.7, 162.3), (70, 217), (152.4, 149.5), (150.8, 147.6), (84.2, 90.2)],
+    ],
+    "buracos": [
+    ],
+    "por_cima": [],
+}
+
 
 # (nome do glifo, código Unicode, desenho). O código é o da casa da planilha (presencas.ts); só desenho = área de uso privado (U+E000…).
 GLIFOS = [
@@ -206,6 +217,7 @@ GLIFOS = [
     ("uni16A6", 0x16A6, IMPERADOR),  # ᚦ Primeira Runa d'O Imperador
     ("uni0A32", 0x0A32, RODA_10),    # ਲ Décima Runa d'A Roda da Fortuna (desenho do autor; entra no site na publicação conjunta)
     ("uniE002", 0xE002, JUSTICA_3),  # J Terceira Runa d'A Justiça (desenho do autor; idem)
+    ("uni0292", 0x0292, TEMPERANCA_13),  # ʒ Décima Terceira Runa d'A Temperança (desenho do autor; idem)
 ]
 
 
