@@ -218,6 +218,16 @@ def armenio_feh():
     return uniao(linha((250, 0), (250, 700)), linha((250, 675), (50, 525), (250, 370), (450, 190), (250, 25)), linha((250, 25), (50, 25 + 200 * k)))
 
 
+def ol_chiki_bh(f=0.45):
+    """ᱵ Décima Segunda Runa d'A Temperança: o círculo vira losango, cortado pela haste em pé; como no original, duas aberturas
+    simétricas: a metade da esquerda sai do topo da haste e para antes do pé, a da direita sai do pé e para antes do topo. A haste
+    passa um pouco das pontas do losango (topo e pé retos, sem degrau)."""
+    r = 350 - h
+    e = h * 0.71
+    return uniao(linha((350, 350 + r), (350 - r, 350), (350 - r + f * r, 350 - f * r)), linha((350, 350 - r), (350 + r, 350), (350 + r - f * r, 350 + f * r)),
+                 linha((350, 350 + r + e), (350, 350 - r - e)))
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -273,4 +283,5 @@ GEOMETRIAS = [
     ("uni0556", 0x0556, armenio_feh(), "Sétima Runa d'A Temperança"),
     # ㄘ: a barra de cima e o traço que a corta em três retas (desce para a esquerda, vira para a direita, desce para a esquerda)
     ("uni3118", 0x3118, uniao(linha((20, 560), (680, 560)), linha((370, 700), (230, 320), (590, 320), (400, 0))), "Oitava Runa d'A Temperança"),
+    ("uni1C75", 0x1C75, ol_chiki_bh(), "Décima Segunda Runa d'A Temperança"),
 ]
