@@ -228,6 +228,29 @@ def ol_chiki_bh(f=0.45):
                  linha((350, 350 + r + e), (350, 350 - r - e)))
 
 
+def losango_cortado(corte=0.55, espelhado=False):
+    """Um losango com a ponta da direita cortada (aberto à direita; `espelhado` = aberto à esquerda), como uma linha só. Base da 𑫐,
+    da ☽ e da 𑫋 (o autor, 02/12). Devolve (forma, ponta de cima do corte, ponta de baixo do corte, ponta oposta)."""
+    r = 350 - h
+    s = -1 if espelhado else 1
+    cima, baixo = (350 + s * corte * r, 350 + (1 - corte) * r), (350 + s * corte * r, 350 - (1 - corte) * r)
+    oposta = (350 - s * r, 350)
+    return linha(cima, (350, 350 + r), oposta, (350, 350 - r), baixo), cima, baixo, oposta
+
+
+def estrela_11():
+    """𑫐 Décima Primeira Runa d'A Estrela: o losango com a ponta da direita cortada e a linha em pé no centro (passando um pouco das
+    pontas, para o topo e o pé ficarem retos)."""
+    r = 350 - h
+    return uniao(losango_cortado()[0], linha((350, 350 + r + h * 0.71), (350, 350 - r - h * 0.71)))
+
+
+def diabo_12():
+    """𑫋 Décima Segunda Runa d'O Diabo (o "e"): o mesmo losango cortado e a linha da ponta de cima do corte até a ponta da esquerda."""
+    forma, cima, _, oposta = losango_cortado()
+    return uniao(forma, linha(cima, oposta))
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -286,4 +309,5 @@ GEOMETRIAS = [
     ("uni1C75", 0x1C75, ol_chiki_bh(), "Décima Segunda Runa d'A Temperança"),
     # Ⱊ: o "∩" alto à direita e a caixinha embaixo à esquerda (encostada na perna esquerda do ∩); os cantos redondos viram retos
     ("uni2C1A", 0x2C1A, linha((560, 0), (560, 700 - h), (300, 700 - h), (300, h), (h, h), (h, 300), (300, 300)), "Décima Quarta Runa d'A Temperança"),
+    ("u11AD0", 0x11AD0, estrela_11(), "Décima Primeira Runa d'A Estrela"),
 ]
