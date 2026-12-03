@@ -284,4 +284,6 @@ GEOMETRIAS = [
     # ㄘ: a barra de cima e o traço que a corta em três retas (desce para a esquerda, vira para a direita, desce para a esquerda)
     ("uni3118", 0x3118, uniao(linha((20, 560), (680, 560)), linha((370, 700), (230, 320), (590, 320), (400, 0))), "Oitava Runa d'A Temperança"),
     ("uni1C75", 0x1C75, ol_chiki_bh(), "Décima Segunda Runa d'A Temperança"),
+    # Ⱊ: o "∩" alto à direita e a caixinha embaixo à esquerda (encostada na perna esquerda do ∩); os cantos redondos viram retos
+    ("uni2C1A", 0x2C1A, linha((560, 0), (560, 700 - h), (300, 700 - h), (300, h), (h, h), (h, 300), (300, 300)), "Décima Quarta Runa d'A Temperança"),
 ]
