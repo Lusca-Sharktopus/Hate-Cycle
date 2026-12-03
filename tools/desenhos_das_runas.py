@@ -271,4 +271,6 @@ GEOMETRIAS = [
     ("uniE003", 0xE003, linha((20, 700), (300, 15), (580, 700)), "Quarta Runa d'A Temperança"),       # V
     ("uniE004", 0xE004, linha((40, 700 - h), (560, 700 - h), (40, h), (580, h)), "Oitava Runa d'A Estrela"),  # Z
     ("uni0556", 0x0556, armenio_feh(), "Sétima Runa d'A Temperança"),
+    # ㄘ: a barra de cima e o traço que a corta em três retas (desce para a esquerda, vira para a direita, desce para a esquerda)
+    ("uni3118", 0x3118, uniao(linha((20, 560), (680, 560)), linha((370, 700), (230, 320), (590, 320), (400, 0))), "Oitava Runa d'A Temperança"),
 ]
