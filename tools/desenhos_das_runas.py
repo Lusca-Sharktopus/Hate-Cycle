@@ -381,6 +381,12 @@ def lua_11():
 
 
 
+def lua_15():
+    """♊ Décima Quinta Runa d'A Lua: as barras curvas de cima e de baixo viram retas, e as duas hastes entre elas."""
+    return uniao(linha((50, 700 - h), (680, 700 - h)), linha((50, h), (680, h)), linha((194, 700 - h), (194, h)), linha((536, 700 - h), (536, h)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -460,4 +466,5 @@ GEOMETRIAS = [
     ("uni2646", 0x2646, lua_2(), "Segunda Runa d'A Lua"),
     ("uni6C34", 0x6C34, lua_7(), "Sétima Runa d'A Lua"),
     ("uni16A0", 0x16A0, lua_11(), "Décima Primeira Runa d'A Lua"),
+    ("uni264A", 0x264A, lua_15(), "Décima Quinta Runa d'A Lua"),
 ]
