@@ -418,6 +418,14 @@ def sol_10():
 
 
 
+def sol_13():
+    """光 Décima Terceira Runa d'O Sol: os pontos de cima retos, a haste, a barra, a perna da esquerda numa reta (um pouco mais perto
+    do centro que na Noto) e a da direita em quina, terminando deitada (sem a subidinha do fim)."""
+    return uniao(linha((402, 700), (402, 384)), linha((65, 384), (745, 384)), linha((155, 653), (246, 465)), linha((659, 662), (557, 466)),
+                 linha((330, 384), (108, 25)), linha((499, 384), (499, 30), (740, 30)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -502,4 +510,5 @@ GEOMETRIAS = [
     ("uni1354", 0x1354, sol_7(), "Sétima Runa d'O Sol"),
     ("uniE005", 0xE005, sol_8(), "Oitava Runa d'O Sol"),
     ("uni13D8", 0x13D8, sol_10(), "Décima Runa d'O Sol"),
+    ("uni5149", 0x5149, sol_13(), "Décima Terceira Runa d'O Sol"),
 ]
