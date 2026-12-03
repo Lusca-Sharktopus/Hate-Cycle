@@ -180,6 +180,18 @@ RODA_10 = {
     "por_cima": [],
 }
 
+# "Terceira Runa d'A Justiça.png" (134 × 204, desenho do autor de 02/12, fundo branco): o "J" com o fundo em ângulo. É letra do
+# teclado, então mora no U+E002 (uso privado), não no "J": a letra digitada num comentário continua letra.
+JUSTICA_3 = {
+    "fundo": 204.0, "esquerda": 0.0, "altura": 204.0,
+    "formas": [
+        [(134, 0), (114.1, 0), (114.1, 132.1), (64.6, 176.7), (13.4, 128.6), (0, 142.1), (63.2, 204), (134, 141.1)],
+    ],
+    "buracos": [
+    ],
+    "por_cima": [],
+}
+
 
 # (nome do glifo, código Unicode, desenho). O código é o da casa da planilha (presencas.ts); só desenho = área de uso privado (U+E000…).
 GLIFOS = [
@@ -193,6 +205,7 @@ GLIFOS = [
     ("u10149", 0x10149, SOL_17),     # 𐅉 Décima Sétima Runa d'O Sol
     ("uni16A6", 0x16A6, IMPERADOR),  # ᚦ Primeira Runa d'O Imperador
     ("uni0A32", 0x0A32, RODA_10),    # ਲ Décima Runa d'A Roda da Fortuna (desenho do autor; entra no site na publicação conjunta)
+    ("uniE002", 0xE002, JUSTICA_3),  # J Terceira Runa d'A Justiça (desenho do autor; idem)
 ]
 
 

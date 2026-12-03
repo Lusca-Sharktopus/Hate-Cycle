@@ -13,7 +13,7 @@
 //   - 02/12 (descrições do autor, desenhadas em geometria: o símbolo com os círculos trocados por losangos): ⸸ ♂ 𐩼 ☉ 🜶 ☮ ♅ ♁ Ꮻ Ꭽ Ꮦ Ю Ω 🜤 ⍾ ⚷
 //     ⍕ ♡ ۞ (tools/desenhos_das_runas.py). Ω, Ю e os Cherokee são letras: num comentário, também aparecem com o desenho da runa.
 // Runas que na planilha são LETRAS do teclado (U, J, V, Z, P, D) moram num código de uso privado (U+E001…), com o desenho do autor
-// (ideia dele, 02/12): a letra digitada num comentário continua letra. Hoje: Sexta Runa d'O Eremita "U" → U+E001.
+// (ideia dele, 02/12): a letra digitada num comentário continua letra. Hoje: Sexta Runa d'O Eremita "U" → U+E001, Terceira Runa d'A Justiça "J" → U+E002.
 //
 // Runa nova da planilha (ou desenho novo, zip "Ninth Rune of The Star.png" / "Décima Sétima Runa d'O Sol.png"…): skill hc-runas.
 //
@@ -55,7 +55,7 @@ export const PRESENCAS: readonly Presenca[] = [
   { numero: 8, en: "The Strength", pt: "A Força", cor: "#b81c1c", brilho: "#b81c1c", runas: ["ᚣ", "弓", "♐", "ᚸ", "エ", "ꑭ", "⼒", "Ⱝ"] },
   { numero: 9, en: "The Hermit", pt: "O Eremita", cor: "#bda2da", brilho: "#bda2da", runas: ["🜁", "⍾", "虫", "⍕", "Κ", "\uE001", "ᛏ", "ᚱ", "♅"] },
   { numero: 10, en: "The Wheel of Fortune", pt: "A Roda da Fortuna", cor: "#ff3a84", brilho: "#ff3a84", runas: ["Ω", "𝈒", "🜤", "۞", "ᚹ", "𒇫", "𐅜", "Ⱋ", "𐋄", "ਲ"] },
-  { numero: 11, en: "The Justice", pt: "A Justiça", cor: "#61c0ec", brilho: "#61c0ec", runas: ["Γ", "⌗", "J", "♎", "⋋", "◫", "𐦚", "⑁", "𖩐", "⏃", "ⵇ"] },
+  { numero: 11, en: "The Justice", pt: "A Justiça", cor: "#61c0ec", brilho: "#61c0ec", runas: ["Γ", "⌗", "\uE002", "♎", "⋋", "◫", "𐦚", "⑁", "𖩐", "⏃", "ⵇ"] },
   { numero: 12, en: "The Hanged Man", pt: "O Enforcado", cor: "#116337", brilho: "#116337", runas: ["𑢾", "🝀", "🝂", "Ꮦ", "Ю", "Υ", "♇", "Ж", "ʔ", "⍽", "𐰤", "И"] },
   { numero: 13, en: "The Death", pt: "A Morte", cor: "#870909", brilho: "#870909", runas: ["🜂", "火", "ᚳ", "Σ", "\uE000", "𐌄", "Ξ", "F", "ᛠ", "⧮", "🝃", "🝘", "ᛈ"] },
   { numero: 14, en: "The Temperance", pt: "A Temperança", cor: "#e5ec21", brilho: "#e5ec21", runas: ["ᚫ", "平", "☮", "V", "ᛝ", "𐌎", "Ֆ", "ㄘ", "ⵎ", "𑢬", "⬡", "ᱵ", "ʒ", "Ⱊ"] },
