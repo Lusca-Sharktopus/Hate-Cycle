@@ -210,6 +210,14 @@ def libra(yl=200, perna=45, pe=275):
     return uniao(cima, linha((0, h), (700, h)))
 
 
+def armenio_feh():
+    """Ֆ Sétima Runa d'A Temperança: a haste em pé; em volta dela, 4 linhas formam duas barrigas de três lados (a haste é o terceiro):
+    a de cima à esquerda, a de baixo à direita; e, do pé da haste, a linha que sobe para a esquerda na mesma inclinação da linha de
+    baixo da barriga da direita, espelhada (4 versões, 02/12). As pontas das linhas terminam dentro da haste."""
+    k = (190 - 25) / (450 - 250)
+    return uniao(linha((250, 0), (250, 700)), linha((250, 675), (50, 525), (250, 370), (450, 190), (250, 25)), linha((250, 25), (50, 25 + 200 * k)))
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -262,4 +270,5 @@ GEOMETRIAS = [
     # letras do teclado já retas, em códigos próprios (a letra digitada continua letra): V e Z, nas proporções das letras da fonte
     ("uniE003", 0xE003, linha((20, 700), (300, 15), (580, 700)), "Quarta Runa d'A Temperança"),       # V
     ("uniE004", 0xE004, linha((40, 700 - h), (560, 700 - h), (40, h), (580, h)), "Oitava Runa d'A Estrela"),  # Z
+    ("uni0556", 0x0556, armenio_feh(), "Sétima Runa d'A Temperança"),
 ]
