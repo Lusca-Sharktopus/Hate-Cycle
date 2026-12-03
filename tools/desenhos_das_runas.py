@@ -249,6 +249,9 @@ GEOMETRIAS = [
     ("uni2C1B", 0x2C1B, shta(), "Oitava Runa d'A Roda da Fortuna"),
     ("uni2C1D", 0x2C1D, mundo_16(), "Décima Sexta Runa d'O Mundo"),  # já está em RUNES (era o desenho da Noto); troca na publicação
     ("uni264E", 0x264E, libra(), "Quarta Runa d'A Justiça"),
-    # 𖩐: 3 linhas, a vertical até o meio e o ">" em cima (2ª versão, o autor pediu mais simples)
-    ("u16A50", 0x16A50, linha((h, 0), (h, 330), (400, 515), (h, 700)), "Nona Runa d'A Justiça"),
+    # 𖩐: 3 linhas, a vertical até o meio e o ">" em cima, estreito (o autor pediu mais simples e depois a "barriga" mais estreita)
+    ("u16A50", 0x16A50, linha((h, 0), (h, 330), (270, 515), (h, 700)), "Nona Runa d'A Justiça"),
+    # ♇: a mesma "barriga" estreita saindo da haste, que é uma linha só com ela (o canto de cima em ponta), e a base do "L"
+    ("uni2647", 0x2647, uniao(linha((h, 0), (h, 700 - h), (270, (700 - h + 330) / 2), (h, 330)), linha((0, h), (440, h))),
+     "Sétima Runa d'O Enforcado"),
 ]
