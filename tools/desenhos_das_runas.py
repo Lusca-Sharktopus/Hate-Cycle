@@ -368,6 +368,13 @@ def lua_2():
 
 
 
+def lua_7():
+    """水 Sétima Runa d'A Lua: cada curva vira uma reta; os dois traços da direita soltos (da haste e um do outro, onde o autor pôs) e
+    a haste sem o gancho de baixo."""
+    return uniao(linha((410, 700), (410, 0)), linha((70, 479), (305, 479), (74, 98)), linha((505, 398), (744, 92)), linha((664, 597), (548, 487)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -445,4 +452,5 @@ GEOMETRIAS = [
     ("uni5915", 0x5915, estrela_9(), "Nona Runa d'A Estrela"),
     ("uni2C0E", 0x2C0E, estrela_13(), "Décima Terceira Runa d'A Estrela"),
     ("uni2646", 0x2646, lua_2(), "Segunda Runa d'A Lua"),
+    ("uni6C34", 0x6C34, lua_7(), "Sétima Runa d'A Lua"),
 ]
