@@ -254,4 +254,6 @@ GEOMETRIAS = [
     # ♇: a mesma "barriga" estreita saindo da haste, que é uma linha só com ela (o canto de cima em ponta), e a base do "L"
     ("uni2647", 0x2647, uniao(linha((h, 0), (h, 700 - h), (270, (700 - h + 330) / 2), (h, 330)), linha((0, h), (440, h))),
      "Sétima Runa d'O Enforcado"),
+    # ʔ: um "?" sem o ponto, com ângulos: a ponta da esquerda sobe ao topo, desce em ">" e a haste reta vai até embaixo
+    ("uni0294", 0x0294, linha((40, 520), (200, 700 - h), (400, 500), (220, 320), (220, 0)), "Nona Runa d'O Enforcado"),
 ]
