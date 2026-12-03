@@ -340,6 +340,13 @@ def estrela_2():
 
 
 
+def estrela_3():
+    """🜨 Terceira Runa d'A Estrela: o círculo com a cruz vira o losango com a cruz ligando as pontas."""
+    r = 350 - h
+    return uniao(losango(350, 350, r), linha((350, 350 + r), (350, 350 - r)), linha((350 - r, 350), (350 + r, 350)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -413,4 +420,5 @@ GEOMETRIAS = [
     ("uni5FC3", 0x5FC3, amantes_1(), "Primeira Runa d'Os Amantes"),
     ("u10165", 0x10165, diabo_13(), "Décima Terceira Runa d'O Diabo"),
     ("uni2727", 0x2727, estrela_2(), "Segunda Runa d'A Estrela"),
+    ("u1F728", 0x1F728, estrela_3(), "Terceira Runa d'A Estrela"),
 ]
