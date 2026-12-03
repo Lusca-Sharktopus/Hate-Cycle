@@ -447,6 +447,15 @@ def julgamento_3():
 
 
 
+def julgamento_11():
+    """🜏 Décima Primeira Runa d'O Julgamento: o ∞ vira dois losangos encostados pela ponta (os maiores), e a cruz dupla sai do encontro."""
+    r = 190
+    y2 = 2 * r + h + 110
+    return uniao(losango(350 - r, r + h, r), losango(350 + r, r + h, r), linha((350, r + h), (350, 700)), linha((200, 630), (500, 630)),
+                 linha((200, y2), (500, y2)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -535,4 +544,5 @@ GEOMETRIAS = [
     ("uniFF7B", 0xFF7B, sol_16(), "Décima Sexta Runa d'O Sol"),
     ("u118B4", 0x118B4, sol_19(), "Décima Nona Runa d'O Sol"),
     ("uniE006", 0xE006, julgamento_3(), "Terceira Runa d'O Julgamento"),
+    ("u1F70F", 0x1F70F, julgamento_11(), "Décima Primeira Runa d'O Julgamento"),
 ]
