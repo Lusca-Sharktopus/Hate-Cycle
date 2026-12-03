@@ -504,6 +504,15 @@ def mundo_11():
 
 
 
+def mundo_14():
+    """Ⱌ Décima Quarta Runa d'O Mundo: o "U" vira um V e a barriga uma bandeira triangular com a linha de cima deitada, voltando em
+    diagonal até a linha inclinada."""
+    xb = 385 + (700 - 369) * (545 - 385) / (700 - h)
+    xt = 385 + h * (545 - 385) / (700 - h)
+    return uniao(linha((385, 700), (545, h), (712, 700)), linha((xt, 700 - h), (95, 700 - h), (xb, 369)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -600,4 +609,5 @@ GEOMETRIAS = [
     ("u118BF", 0x118BF, julgamento_20(), "Vigésima Runa d'O Julgamento"),
     ("uni2444", 0x2444, mundo_10(), "Décima Runa d'O Mundo"),
     ("uni30AF", 0x30AF, mundo_11(), "Décima Primeira Runa d'O Mundo"),
+    ("uni2C1C", 0x2C1C, mundo_14(), "Décima Quarta Runa d'O Mundo"),
 ]
