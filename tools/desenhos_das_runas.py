@@ -472,6 +472,12 @@ def julgamento_15():
 
 
 
+def julgamento_16():
+    """Ⴤ Décima Sexta Runa d'O Julgamento: o "U" de quinas retas em cima da haste."""
+    return uniao(linha((320, 276), (320, 0)), linha((94, 700), (94, 276), (545, 276), (545, 700)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -563,4 +569,5 @@ GEOMETRIAS = [
     ("u1F70F", 0x1F70F, julgamento_11(), "Décima Primeira Runa d'O Julgamento"),
     ("u11ACF", 0x11ACF, julgamento_14(), "Décima Quarta Runa d'O Julgamento"),
     ("uni10A7", 0x10A7, julgamento_15(), "Décima Quinta Runa d'O Julgamento"),
+    ("uni10C4", 0x10C4, julgamento_16(), "Décima Sexta Runa d'O Julgamento"),
 ]
