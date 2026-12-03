@@ -395,6 +395,14 @@ def lua_18():
 
 
 
+def sol_7():
+    """ፔ Sétima Runa d'O Sol: a barra de cima reta (sem as pontas curvadas), a haste e a barriga de baixo como um ">" saindo direto da
+    haste (a ponta no meio-termo entre a largura da barriga da Noto e os 45°, escolha do autor)."""
+    meio = (226 + h) / 2
+    return uniao(linha((50, 700 - h), (610, 700 - h)), linha((330, 700), (330, 0)), linha((330, 226), ((554 + 330 + (226 - h) / 2) / 2, meio), (330, h)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -476,4 +484,5 @@ GEOMETRIAS = [
     ("uni16A0", 0x16A0, lua_11(), "Décima Primeira Runa d'A Lua"),
     ("uni264A", 0x264A, lua_15(), "Décima Quinta Runa d'A Lua"),
     ("uni6708", 0x6708, lua_18(), "Décima Oitava Runa d'A Lua"),
+    ("uni1354", 0x1354, sol_7(), "Sétima Runa d'O Sol"),
 ]
