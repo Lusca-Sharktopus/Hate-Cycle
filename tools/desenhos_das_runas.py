@@ -485,6 +485,12 @@ def julgamento_17():
 
 
 
+def julgamento_20():
+    """𑢿 Vigésima Runa d'O Julgamento: a bandeira de cima, a haste e o pé retos; o arco sai deitado da haste e desce reto até o chão."""
+    return uniao(linha((395, 661), (192, 661), (192, 49), (50, 49)), linha((192, 442), (630, 442), (630, h)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -578,4 +584,5 @@ GEOMETRIAS = [
     ("uni10A7", 0x10A7, julgamento_15(), "Décima Quinta Runa d'O Julgamento"),
     ("uni10C4", 0x10C4, julgamento_16(), "Décima Sexta Runa d'O Julgamento"),
     ("uni13E5", 0x13E5, julgamento_17(), "Décima Sétima Runa d'O Julgamento"),
+    ("u118BF", 0x118BF, julgamento_20(), "Vigésima Runa d'O Julgamento"),
 ]
