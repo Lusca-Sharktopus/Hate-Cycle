@@ -322,6 +322,17 @@ def amantes_1():
 
 
 
+def diabo_13():
+    """𐅥 Décima Terceira Runa d'O Diabo: a barra de cima, a haste, o ">" saindo direto da haste (em cima e no pé) e o traço do meio
+    passando pela ponta do ">"."""
+    topo = 700 - h
+    meio = (topo + h) / 2
+    ponta = 387 + (topo - meio)  # 45°
+    return uniao(linha((50, topo), (ponta + 20, topo)), linha((387, 700), (387, 0)), linha((387, topo), (ponta, meio), (387, h)),
+                 linha((387, meio), (ponta + 210, meio)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -393,4 +404,5 @@ GEOMETRIAS = [
     ("uni5F13", 0x5F13, forca_2(), "Segunda Runa d'A Força"),
     ("uni5E73", 0x5E73, temperanca_2(), "Segunda Runa d'A Temperança"),
     ("uni5FC3", 0x5FC3, amantes_1(), "Primeira Runa d'Os Amantes"),
+    ("u10165", 0x10165, diabo_13(), "Décima Terceira Runa d'O Diabo"),
 ]
