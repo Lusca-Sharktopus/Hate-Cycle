@@ -498,6 +498,12 @@ def mundo_10():
 
 
 
+def mundo_11():
+    """ク Décima Primeira Runa d'O Mundo: cada curva da Noto vira uma reta."""
+    return uniao(linha((369, 689), (77, 336)), linha((252, 548), (640, 548), (160, 27)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -593,4 +599,5 @@ GEOMETRIAS = [
     ("uni13E5", 0x13E5, julgamento_17(), "Décima Sétima Runa d'O Julgamento"),
     ("u118BF", 0x118BF, julgamento_20(), "Vigésima Runa d'O Julgamento"),
     ("uni2444", 0x2444, mundo_10(), "Décima Runa d'O Mundo"),
+    ("uni30AF", 0x30AF, mundo_11(), "Décima Primeira Runa d'O Mundo"),
 ]
