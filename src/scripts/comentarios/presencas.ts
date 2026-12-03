@@ -13,7 +13,7 @@
 //   - 02/12 (descrições do autor, desenhadas em geometria: o símbolo com os círculos trocados por losangos): ⸸ ♂ 𐩼 ☉ 🜶 ☮ ♅ ♁ Ꮻ Ꭽ Ꮦ Ю Ω 🜤 ⍾ ⚷
 //     ⍕ ♡ ۞ (tools/desenhos_das_runas.py). Ω, Ю e os Cherokee são letras: num comentário, também aparecem com o desenho da runa.
 // Runas que na planilha são LETRAS do teclado (U, J, V, Z, P, D) moram num código de uso privado (U+E001…), com o desenho do autor
-// (ideia dele, 02/12): a letra digitada num comentário continua letra. Hoje: Sexta Runa d'O Eremita "U" → U+E001, Terceira Runa d'A Justiça "J" → U+E002.
+// (ideia dele, 02/12): a letra digitada num comentário continua letra. Hoje: Sexta Runa d'O Eremita "U" → U+E001, Terceira Runa d'A Justiça "J" → U+E002, Quarta Runa d'A Temperança "V" → U+E003, Oitava Runa d'A Estrela "Z" → U+E004.
 //
 // Runa nova da planilha (ou desenho novo, zip "Ninth Rune of The Star.png" / "Décima Sétima Runa d'O Sol.png"…): skill hc-runas.
 //
@@ -58,10 +58,10 @@ export const PRESENCAS: readonly Presenca[] = [
   { numero: 11, en: "The Justice", pt: "A Justiça", cor: "#61c0ec", brilho: "#61c0ec", runas: ["Γ", "⌗", "\uE002", "♎", "⋋", "◫", "𐦚", "⑁", "𖩐", "⏃", "ⵇ"] },
   { numero: 12, en: "The Hanged Man", pt: "O Enforcado", cor: "#116337", brilho: "#116337", runas: ["𑢾", "🝀", "🝂", "Ꮦ", "Ю", "Υ", "♇", "Ж", "ʔ", "⍽", "𐰤", "И"] },
   { numero: 13, en: "The Death", pt: "A Morte", cor: "#870909", brilho: "#870909", runas: ["🜂", "火", "ᚳ", "Σ", "\uE000", "𐌄", "Ξ", "F", "ᛠ", "⧮", "🝃", "🝘", "ᛈ"] },
-  { numero: 14, en: "The Temperance", pt: "A Temperança", cor: "#e5ec21", brilho: "#e5ec21", runas: ["ᚫ", "平", "☮", "V", "ᛝ", "𐌎", "Ֆ", "ㄘ", "ⵎ", "𑢬", "⬡", "ᱵ", "ʒ", "Ⱊ"] },
+  { numero: 14, en: "The Temperance", pt: "A Temperança", cor: "#e5ec21", brilho: "#e5ec21", runas: ["ᚫ", "平", "☮", "\uE003", "ᛝ", "𐌎", "Ֆ", "ㄘ", "ⵎ", "𑢬", "⬡", "ᱵ", "ʒ", "Ⱊ"] },
   { numero: 15, en: "The Devil", pt: "O Diabo", cor: "#000000", brilho: "#4510cb", runas: ["🜍", "⛧", "卍", "⊥", "🝪", "ᛣ", "П", "Ł", "ᔨ", "⸸", "𐩼", "𑫋", "𐅥", "𐘲", "ᚾ"] },
   { numero: 16, en: "The Tower", pt: "A Torre", cor: "#91d73e", brilho: "#90e358", runas: ["☐", "Η", "⋉", "🝧", "Ѧ", "⬡", "ᛤ", "⛉", "𐌇", "ᛄ", "᭻", "𐌙", "⛩", "ᚬ", "𐅰", "⎍"] },
-  { numero: 17, en: "The Star", pt: "A Estrela", cor: "#c8d2ff", brilho: "#0e2cb0", runas: ["⧰", "✧", "🜨", "√", "⊹", "𐌌", "⚼", "Z", "夕", "‡", "𑫐", "🜎", "Ⰾ", "𐘇", "𐰭", "𐰰", "𐅦"] },
+  { numero: 17, en: "The Star", pt: "A Estrela", cor: "#c8d2ff", brilho: "#0e2cb0", runas: ["⧰", "✧", "🜨", "√", "⊹", "𐌌", "⚼", "\uE004", "夕", "‡", "𑫐", "🜎", "Ⰾ", "𐘇", "𐰭", "𐰰", "𐅦"] },
   { numero: 18, en: "The Moon", pt: "A Lua", cor: "#23e0a4", brilho: "#23e0a4", runas: ["🜄", "♆", "ட", "ᛖ", "ᛡ", "𐰢", "水", "ᛒ", "ᛇ", "世", "ᚠ", "Ꭲ", "♮", "ᛚ", "♊", "⚺", "☽", "月"] },
   { numero: 19, en: "The Sun", pt: "O Sol", cor: "#f38e18", brilho: "#f38e18", runas: ["☼", "ᚿ", "ꮤ", "ᛞ", "☉", "🜶", "ፔ", "P", "ⵅ", "Ꮨ", "Ⰱ", "𐊙", "光", "⌥", "𐰔", "ｻ", "𐅉", "𐩹", "𑢴"] },
   { numero: 20, en: "The Judgement", pt: "O Julgamento", cor: "#fae99b", brilho: "#ffdf48", runas: ["Λ", "🜙", "D", "𑢶", "꓀", "𐱃", "Ϝ", "⌤", "𐙎", "𐅲", "🜏", "𐤎", "𑢥", "𑫏", "Ⴇ", "Ⴤ", "Ꮵ", "Ꮻ", "Ꭽ", "𑢿"] },

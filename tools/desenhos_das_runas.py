@@ -259,4 +259,7 @@ GEOMETRIAS = [
     # 火: a haste do meio, longa, abre-se em duas pernas retas (um "人") e os dois tracinhos dos lados descem para a esquerda (2 versões)
     ("uni706B", 0x706B, uniao(linha((350, 700), (350, 300)), linha((40, 20), (350, 300), (660, 20)), linha((190, 570), (110, 410)),
                               linha((600, 570), (500, 400))), "Segunda Runa d'A Morte"),
+    # letras do teclado já retas, em códigos próprios (a letra digitada continua letra): V e Z, nas proporções das letras da fonte
+    ("uniE003", 0xE003, linha((20, 700), (300, 15), (580, 700)), "Quarta Runa d'A Temperança"),       # V
+    ("uniE004", 0xE004, linha((40, 700 - h), (560, 700 - h), (40, h), (580, h)), "Oitava Runa d'A Estrela"),  # Z
 ]
