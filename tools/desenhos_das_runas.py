@@ -388,9 +388,9 @@ def lua_15():
 
 
 def lua_18():
-    """月 Décima Oitava Runa d'A Lua: a perna da esquerda desce reta e a curva vira diagonal; a da direita desce reta até o pé, sem o
-    gancho; as três barras deitadas."""
-    return uniao(linha((197, 700), (197, 330), (72, 22)), linha((197, 672), (656, 672), (656, 0)), linha((197, 478), (656, 478)),
+    """月 Décima Oitava Runa d'A Lua: a perna da esquerda desce reta e a curva vira diagonal; a da direita desce e vira para a esquerda
+    no pé (o gancho, em quina); as três barras deitadas."""
+    return uniao(linha((197, 700), (197, 330), (72, 22)), linha((197, 672), (656, 672), (656, 36), (470, 36)), linha((197, 478), (656, 478)),
                  linha((178, 283), (656, 283)))
 
 
