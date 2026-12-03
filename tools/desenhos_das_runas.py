@@ -361,6 +361,13 @@ def estrela_13():
 
 
 
+def lua_2():
+    """♆ Segunda Runa d'A Lua: como no círculo mágico "Alterar Memórias" do autor (02/12), a haste longa, mais alta que os dentes, e o
+    garfo de fundo reto, sem setas e sem a barra de baixo."""
+    return uniao(linha((179 + h, 700), (179 + h, 0)), linha((h, 649), (h, 447), (358 + h, 447), (358 + h, 649)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -437,4 +444,5 @@ GEOMETRIAS = [
     ("u1F728", 0x1F728, estrela_3(), "Terceira Runa d'A Estrela"),
     ("uni5915", 0x5915, estrela_9(), "Nona Runa d'A Estrela"),
     ("uni2C0E", 0x2C0E, estrela_13(), "Décima Terceira Runa d'A Estrela"),
+    ("uni2646", 0x2646, lua_2(), "Segunda Runa d'A Lua"),
 ]
