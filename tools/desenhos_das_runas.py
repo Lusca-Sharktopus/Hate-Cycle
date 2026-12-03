@@ -457,10 +457,11 @@ def julgamento_11():
 
 
 def julgamento_14():
-    """𑫏 Décima Quarta Runa d'O Julgamento: o "C" vira um "[" e as duas gotas viram quadrados, tudo em quinas retas."""
-    q = 125
-    return uniao(linha((560, 700 - h), (h, 700 - h), (h, h), (560, h)), anel((300, 700 - h), (560, 700 - h), (560, 700 - h - 2 * q), (300, 700 - h - 2 * q)),
-                 anel((300, h), (560, h), (560, h + 2 * q), (300, h + 2 * q)))
+    """𑫏 Décima Quarta Runa d'O Julgamento: o "C" vira um "<" com os braços a 45°, e o fim de cada braço é um lado de um losango (a
+    ponta da gota da Noto vira a quina de dentro do losango)."""
+    r = 135
+    xt = h + (700 - h - 350)
+    return uniao(linha((xt, 700 - h), (h, 350), (xt, h)), losango(xt, 700 - h - r, r), losango(xt, h + r, r))
 
 
 
