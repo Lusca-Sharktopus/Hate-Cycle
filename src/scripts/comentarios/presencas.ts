@@ -47,7 +47,7 @@ export const PRESENCAS: readonly Presenca[] = [
   { numero: 0, en: "The Fool", pt: "O Louco", runas: [] },
   { numero: 1, en: "The Mage", pt: "O Mago", cor: "#27a2f1", brilho: "#27a2f1", runas: ["🜾"] },
   { numero: 2, en: "The High Priestess", pt: "A Suma Sacerdotisa", cor: "#ffffff", brilho: "#efe034", runas: ["✝", "✡"] },
-  { numero: 3, en: "The Empress", pt: "A Imperatriz", cor: "#6dc2ee", brilho: "#bffcfd", runas: ["ᛁ", "⚴", "ᚻ"] },
+  { numero: 3, en: "The Empress", pt: "A Imperatriz", cor: "#6dc2ee", brilho: "#c4a0ea", runas: ["ᛁ", "⚴", "ᚻ"] },
   { numero: 4, en: "The Emperor", pt: "O Imperador", cor: "#ffffff", brilho: "#6dc2ee", runas: ["ᚦ", "♂", "ᛗ", "ᛋ"] },
   { numero: 5, en: "The Hierophant", pt: "O Hierofante", cor: "#faffda", brilho: "#98ed2b", runas: ["ᚩ", "҂", "𐦝", "✓", "ᛟ"] },
   { numero: 6, en: "The Lovers", pt: "Os Amantes", cor: "#f072ff", brilho: "#f072ff", runas: ["心", "♡", "ᛃ", "𐤉", "𐤚", "₪"] },
