@@ -543,6 +543,24 @@ def torre_6():
 
 
 
+def sol_11():
+    """Ⰱ Décima Primeira Runa d'O Sol: com as quinas retas; a barra do meio continua levemente inclinada, como na Noto."""
+    return uniao(linha((94, 700), (94, 39), (674, 39)), linha((654, 700), (654, 381), (94, 337)), linha((374, 700), (374, 359)))
+
+
+def justica_7():
+    """𐦚 Sétima Runa d'A Justiça: a espiral em quinas retas e a barra de cima reta."""
+    return uniao(linha((70, 670), (805, 670)), linha((82, 0), (82, 517), (790, 517), (790, 46), (407, 46), (407, 340)))
+
+
+def forca_7():
+    """⼒ Sétima Runa d'A Força (力): a barra, a linha inclinada inteira (pouco inclinada, escolha do autor) cruzando a barra e o lado direito descendo com o
+    gancho para a esquerda."""
+    k = 0.3
+    return uniao(linha((65, 510), (665, 510), (632, 40), (425, 40)), linha((300 + k * 210, 700), (300 - k * 468, 22)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -644,4 +662,7 @@ GEOMETRIAS = [
     ("uni221E", 0x221E, mundo_19(), "Décima Nona Runa d'O Mundo"),
     ("uni0B9F", 0x0B9F, lua_3(), "Terceira Runa d'A Lua"),
     ("uniE007", 0xE007, torre_6(), "Sexta Runa d'A Torre"),
+    ("uni2C01", 0x2C01, sol_11(), "Décima Primeira Runa d'O Sol"),
+    ("u1099A", 0x1099A, justica_7(), "Sétima Runa d'A Justiça"),
+    ("uni2F12", 0x2F12, forca_7(), "Sétima Runa d'A Força"),
 ]

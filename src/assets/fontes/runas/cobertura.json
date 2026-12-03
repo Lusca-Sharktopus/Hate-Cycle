@@ -42,6 +42,7 @@
    "26B7",
    "2713",
    "2727",
+   "2C01",
    "2C05",
    "2C0E",
    "2C1A",
@@ -49,6 +50,7 @@
    "2C1C",
    "2C1D",
    "2E38",
+   "2F12",
    "304F",
    "30AF",
    "3118",
@@ -78,6 +80,7 @@
    "10170",
    "10172",
    "1091A",
+   "1099A",
    "1099D",
    "10A7C",
    "118AB",
@@ -98,7 +101,7 @@
    "1F740",
    "1F76A"
   ],
-  "bytes": 4704
+  "bytes": 4788
  },
  {
   "familia": "Noto Sans",
@@ -286,10 +289,9 @@
   "familia": "Noto Sans Glagolitic",
   "arquivo": "noto-sans-glagolitic-glagolitic.woff2",
   "glifos": [
-   "2C01",
    "2C2D"
   ],
-  "bytes": 544
+  "bytes": 432
  },
  {
   "familia": "Noto Sans Tifinagh",
@@ -421,14 +423,6 @@
   "bytes": 416
  },
  {
-  "familia": "Noto Sans Meroitic",
-  "arquivo": "noto-sans-meroitic-meroitic.woff2",
-  "glifos": [
-   "1099A"
-  ],
-  "bytes": 564
- },
- {
   "familia": "Noto Sans KR",
   "arquivo": "noto-sans-kr-101.woff2",
   "glifos": [
@@ -459,13 +453,5 @@
    "534D"
   ],
   "bytes": 572
- },
- {
-  "familia": "Noto Sans KR",
-  "arquivo": "noto-sans-kr-96.woff2",
-  "glifos": [
-   "2F12"
-  ],
-  "bytes": 716
  }
 ]

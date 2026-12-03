@@ -3,8 +3,8 @@
    a primeira família da lista `font-family` de `.runes i` (Runas.astro) que tem o glifo é a que o desenha, como no Google Fonts.
    Os nomes das famílias são os do Google Fonts, para o `font-family` das runas não mudar. Fora de @layer: é só @font-face. */
 
-/* Hate Cycle Runas: ʒ ʔ Ω Ю Ֆ ۞ ਲ ட Ⴇ Ⴤ ፔ Ꭽ Ꮦ Ꮨ Ꮵ Ꮻ ᚠ ᚦ ᱵ ₪ ∞ ⍕ ⍾ ⑄ ☉ ☮ ☼ ☽ ♁ ♂ ♅ ♆ ♇ ♊ ♎ ♡ ⚷ ✓ ✧ Ⰵ Ⰾ Ⱊ Ⱋ Ⱌ Ⱍ ⸸ く ク ㄘ 世 光 夕 山 平 弓 心 月 水 火 虫         ｻ 𐅉 𐅥 𐅦 𐅰 𐅲 𐤚 𐦝 𐩼 𑢫 𑢴 𑢾 𑢿 𑫋 𑫏 𑫐 𒇫 𖩐 🜎 🜏 🜤 🜨 🜶 🜾 🝀 🝪 */
-@font-face { font-family: "Hate Cycle Runas"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/hate-cycle-runas-runas.woff2") format("woff2"); unicode-range: U+292,U+294,U+3A9,U+42E,U+556,U+6DE,U+A32,U+B9F,U+10A7,U+10C4,U+1354,U+13AD,U+13D6,U+13D8,U+13E5,U+13EB,U+16A0,U+16A6,U+1C75,U+20AA,U+221E,U+2355,U+237E,U+2444,U+2609,U+262E,U+263C-263D,U+2641-2642,U+2645-2647,U+264A,U+264E,U+2661,U+26B7,U+2713,U+2727,U+2C05,U+2C0E,U+2C1A-2C1D,U+2E38,U+304F,U+30AF,U+3118,U+4E16,U+5149,U+5915,U+5C71,U+5E73,U+5F13,U+5FC3,U+6708,U+6C34,U+706B,U+866B,U+E000-E007,U+FF7B,U+10149,U+10165-10166,U+10170,U+10172,U+1091A,U+1099D,U+10A7C,U+118AB,U+118B4,U+118BE-118BF,U+11ACB,U+11ACF-11AD0,U+121EB,U+16A50,U+1F70E-1F70F,U+1F724,U+1F728,U+1F736,U+1F73E,U+1F740,U+1F76A; }
+/* Hate Cycle Runas: ʒ ʔ Ω Ю Ֆ ۞ ਲ ட Ⴇ Ⴤ ፔ Ꭽ Ꮦ Ꮨ Ꮵ Ꮻ ᚠ ᚦ ᱵ ₪ ∞ ⍕ ⍾ ⑄ ☉ ☮ ☼ ☽ ♁ ♂ ♅ ♆ ♇ ♊ ♎ ♡ ⚷ ✓ ✧ Ⰱ Ⰵ Ⰾ Ⱊ Ⱋ Ⱌ Ⱍ ⸸ ⼒ く ク ㄘ 世 光 夕 山 平 弓 心 月 水 火 虫         ｻ 𐅉 𐅥 𐅦 𐅰 𐅲 𐤚 𐦚 𐦝 𐩼 𑢫 𑢴 𑢾 𑢿 𑫋 𑫏 𑫐 𒇫 𖩐 🜎 🜏 🜤 🜨 🜶 🜾 🝀 🝪 */
+@font-face { font-family: "Hate Cycle Runas"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/hate-cycle-runas-runas.woff2") format("woff2"); unicode-range: U+292,U+294,U+3A9,U+42E,U+556,U+6DE,U+A32,U+B9F,U+10A7,U+10C4,U+1354,U+13AD,U+13D6,U+13D8,U+13E5,U+13EB,U+16A0,U+16A6,U+1C75,U+20AA,U+221E,U+2355,U+237E,U+2444,U+2609,U+262E,U+263C-263D,U+2641-2642,U+2645-2647,U+264A,U+264E,U+2661,U+26B7,U+2713,U+2727,U+2C01,U+2C05,U+2C0E,U+2C1A-2C1D,U+2E38,U+2F12,U+304F,U+30AF,U+3118,U+4E16,U+5149,U+5915,U+5C71,U+5E73,U+5F13,U+5FC3,U+6708,U+6C34,U+706B,U+866B,U+E000-E007,U+FF7B,U+10149,U+10165-10166,U+10170,U+10172,U+1091A,U+1099A,U+1099D,U+10A7C,U+118AB,U+118B4,U+118BE-118BF,U+11ACB,U+11ACF-11AD0,U+121EB,U+16A50,U+1F70E-1F70F,U+1F724,U+1F728,U+1F736,U+1F73E,U+1F740,U+1F76A; }
 
 /* Noto Sans: Ж И П Т */
 @font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/noto-sans-cyrillic.woff2") format("woff2"); unicode-range: U+416,U+418,U+41F,U+422; }
@@ -42,8 +42,8 @@
 /* Noto Sans Phoenician: 𐤉 𐤎 */
 @font-face { font-family: "Noto Sans Phoenician"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/noto-sans-phoenician-phoenician.woff2") format("woff2"); unicode-range: U+10909,U+1090E; }
 
-/* Noto Sans Glagolitic: Ⰱ Ⱝ */
-@font-face { font-family: "Noto Sans Glagolitic"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/noto-sans-glagolitic-glagolitic.woff2") format("woff2"); unicode-range: U+2C01,U+2C2D; }
+/* Noto Sans Glagolitic: Ⱝ */
+@font-face { font-family: "Noto Sans Glagolitic"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/noto-sans-glagolitic-glagolitic.woff2") format("woff2"); unicode-range: U+2C2D; }
 
 /* Noto Sans Tifinagh: ⵅ ⵇ ⵎ */
 @font-face { font-family: "Noto Sans Tifinagh"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/noto-sans-tifinagh-tifinagh.woff2") format("woff2"); unicode-range: U+2D45,U+2D47,U+2D4E; }
@@ -87,9 +87,6 @@
 /* Noto Sans Carian: 𐋄 */
 @font-face { font-family: "Noto Sans Carian"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/noto-sans-carian-carian.woff2") format("woff2"); unicode-range: U+102C4; }
 
-/* Noto Sans Meroitic: 𐦚 */
-@font-face { font-family: "Noto Sans Meroitic"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/noto-sans-meroitic-meroitic.woff2") format("woff2"); unicode-range: U+1099A; }
-
 /* Noto Sans KR: 土 */
 @font-face { font-family: "Noto Sans KR"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/noto-sans-kr-101.woff2") format("woff2"); unicode-range: U+571F; }
 
@@ -101,6 +98,3 @@
 
 /* Noto Sans KR: 卍 */
 @font-face { font-family: "Noto Sans KR"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/noto-sans-kr-91.woff2") format("woff2"); unicode-range: U+534D; }
-
-/* Noto Sans KR: ⼒ */
-@font-face { font-family: "Noto Sans KR"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fontes/runas/noto-sans-kr-96.woff2") format("woff2"); unicode-range: U+2F12; }
