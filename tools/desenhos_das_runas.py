@@ -433,6 +433,13 @@ def sol_16():
 
 
 
+def sol_19():
+    """𑢴 Décima Nona Runa d'O Sol: o "U" com o fundo em ângulo (como a U, Sexta Runa d'O Eremita) e o traço deitado saindo da haste da
+    direita no meio da altura."""
+    return uniao(linha((220, 479), (553, 479)), linha((92, 700), (92, 200), (322, h), (553, 200), (553, 700)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -519,4 +526,5 @@ GEOMETRIAS = [
     ("uni13D8", 0x13D8, sol_10(), "Décima Runa d'O Sol"),
     ("uni5149", 0x5149, sol_13(), "Décima Terceira Runa d'O Sol"),
     ("uniFF7B", 0xFF7B, sol_16(), "Décima Sexta Runa d'O Sol"),
+    ("u118B4", 0x118B4, sol_19(), "Décima Nona Runa d'O Sol"),
 ]
