@@ -403,6 +403,14 @@ def sol_7():
 
 
 
+def sol_8():
+    """P Oitava Runa d'O Sol (no código U+E005, para a letra P digitada continuar letra): a haste e a barriga QUADRADA (1:1), do lado
+    = a média da largura e da altura da bandeira da ᚹ (Quinta Runa d'A Roda da Fortuna), escolha do autor."""
+    L = (300 + (700 - 225)) / 2
+    return uniao(linha((h, 700), (h, 0)), linha((h, 700 - h), (L - h, 700 - h), (L - h, 700 - L + h), (h, 700 - L + h)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -485,4 +493,5 @@ GEOMETRIAS = [
     ("uni264A", 0x264A, lua_15(), "Décima Quinta Runa d'A Lua"),
     ("uni6708", 0x6708, lua_18(), "Décima Oitava Runa d'A Lua"),
     ("uni1354", 0x1354, sol_7(), "Sétima Runa d'O Sol"),
+    ("uniE005", 0xE005, sol_8(), "Oitava Runa d'O Sol"),
 ]
