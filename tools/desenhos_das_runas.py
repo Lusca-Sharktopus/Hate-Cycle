@@ -514,8 +514,16 @@ def mundo_14():
 
 
 def mundo_17():
-    """Ⰵ Décima Sétima Runa d'O Mundo: a curva do "Э" vira um ">" e a barra do meio chega até a ponta dele."""
-    return uniao(linha((140, 350), (515, 350)), linha((60, 700 - h), (515, 350), (60, h)))
+    """Ⰵ Décima Sétima Runa d'O Mundo: o losango cortado da ☽/𑫐/𑫋, aberto à esquerda como o "Э", e a barra do meio (mais curta) até a
+    ponta da direita."""
+    forma, _, _, oposta = losango_cortado(espelhado=True)
+    return uniao(forma, linha((350 - (350 - h) * 0.35, 350), oposta))
+
+
+def mundo_19():
+    """∞ Décima Nona Runa d'O Mundo: dois losangos encostados pela ponta."""
+    r = 230
+    return uniao(losango(r, r, r - h), losango(3 * r - 2 * h, r, r - h))
 
 
 
@@ -617,4 +625,5 @@ GEOMETRIAS = [
     ("uni30AF", 0x30AF, mundo_11(), "Décima Primeira Runa d'O Mundo"),
     ("uni2C1C", 0x2C1C, mundo_14(), "Décima Quarta Runa d'O Mundo"),
     ("uni2C05", 0x2C05, mundo_17(), "Décima Sétima Runa d'O Mundo"),
+    ("uni221E", 0x221E, mundo_19(), "Décima Nona Runa d'O Mundo"),
 ]
