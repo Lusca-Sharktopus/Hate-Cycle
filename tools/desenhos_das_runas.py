@@ -513,6 +513,12 @@ def mundo_14():
 
 
 
+def mundo_17():
+    """Ⰵ Décima Sétima Runa d'O Mundo: a curva do "Э" vira um ">" e a barra do meio chega até a ponta dele."""
+    return uniao(linha((140, 350), (515, 350)), linha((60, 700 - h), (515, 350), (60, h)))
+
+
+
 # (nome do glifo, código, desenho, nome da runa)
 GEOMETRIAS = [
     ("uni2E38", 0x2E38, cruz_virada(), "Décima Runa d'O Diabo"),
@@ -610,4 +616,5 @@ GEOMETRIAS = [
     ("uni2444", 0x2444, mundo_10(), "Décima Runa d'O Mundo"),
     ("uni30AF", 0x30AF, mundo_11(), "Décima Primeira Runa d'O Mundo"),
     ("uni2C1C", 0x2C1C, mundo_14(), "Décima Quarta Runa d'O Mundo"),
+    ("uni2C05", 0x2C05, mundo_17(), "Décima Sétima Runa d'O Mundo"),
 ]
