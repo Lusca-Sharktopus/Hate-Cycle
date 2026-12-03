@@ -167,6 +167,19 @@ IMPERADOR = {
     "por_cima": [],
 }
 
+# "Décima Runa d'A Roda da Fortuna.png" (230 × 227, desenho do autor de 02/12, fundo branco: o alfa é o escuro da imagem): a barra de
+# cima, as quatro linhas com três ângulos e as duas perninhas. Medida como as do zip (IoU 0,99).
+RODA_10 = {
+    "fundo": 227.0, "esquerda": 0.0, "altura": 227.0,
+    "formas": [
+        [(1.2, 0), (1.2, 28.2), (43.4, 28.2), (58.9, 81.6), (0, 159.8), (78.8, 227), (96.4, 206.8), (96.4, 205.7), (37.9, 155.7), (77.3, 103.6), (114.9, 134.2), (116.4, 134.2), (152.7, 103.6), (192, 154.7), (192, 155.7), (133.6, 205.7), (133.6, 206.8), (150.9, 227), (230, 159.8), (171.1, 81.6), (186.6, 28.2), (228.8, 28.2), (228.8, 0)],
+    ],
+    "buracos": [
+        [(73.1, 31.6), (73.1, 30.6), (156.9, 30.6), (156.9, 31.6), (144.9, 73.7), (114.9, 98.8), (85.1, 73.7)],
+    ],
+    "por_cima": [],
+}
+
 
 # (nome do glifo, código Unicode, desenho). O código é o da casa da planilha (presencas.ts); só desenho = área de uso privado (U+E000…).
 GLIFOS = [
@@ -179,6 +192,7 @@ GLIFOS = [
     ("u10166", 0x10166, ESTRELA),    # 𐅦 Décima Sétima Runa d'A Estrela
     ("u10149", 0x10149, SOL_17),     # 𐅉 Décima Sétima Runa d'O Sol
     ("uni16A6", 0x16A6, IMPERADOR),  # ᚦ Primeira Runa d'O Imperador
+    ("uni0A32", 0x0A32, RODA_10),    # ਲ Décima Runa d'A Roda da Fortuna (desenho do autor; entra no site na publicação conjunta)
 ]
 
 
