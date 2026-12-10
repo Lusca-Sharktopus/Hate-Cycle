@@ -29,7 +29,8 @@ const RE_TAG = /<[^>]+>/gu;
 const RE_LINK_COM_ROTULO = /\[\[[^\]|]+\|([^\]]+)\]\]/gu;
 const RE_LINK_SIMPLES = /\[\[([^\]]+)\]\]/gu;
 const RE_IMAGEM_OU_LINK = /!?\[([^\]]*)\]\([^)]*\)/gu;
-const RE_SINAIS_DE_MARKDOWN = /[*_#>]+/gu;
+// O "_" só sai quando marca ênfase; dentro de palavra fica (@joao_tmzl, snake_case). Correção de 10/12/2026 (igual ao excerpt() do build.py).
+const RE_SINAIS_DE_MARKDOWN = new RegExp(`[*#>]+|(?<![${W}])_+|_+(?![${W}])`, "gu");
 const RE_ESPACOS = new RegExp(`[${S}]+`, "gu");
 
 /** Quantos caracteres tem o resumo automático de uma notícia (o `n=130` do excerpt). */

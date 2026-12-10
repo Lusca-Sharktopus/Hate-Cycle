@@ -3416,13 +3416,13 @@
     "nome": "md-sublinhados",
     "texto": "snake_case_name e a*b*c",
     "limite": 130,
-    "saida": "snakecasename e abc"
+    "saida": "snake_case_name e abc"
    },
    {
     "nome": "md-sublinhados",
     "texto": "snake_case_name e a*b*c",
     "limite": 10,
-    "saida": "snakecasen…"
+    "saida": "snake_case…"
    },
    {
     "nome": "md-sublinhados",
@@ -3440,19 +3440,103 @@
     "nome": "md-sublinhados",
     "texto": "snake_case_name e a*b*c",
     "limite": 50,
-    "saida": "snakecasename e abc"
+    "saida": "snake_case_name e abc"
    },
    {
     "nome": "md-sublinhados",
     "texto": "snake_case_name e a*b*c",
     "limite": 131,
-    "saida": "snakecasename e abc"
+    "saida": "snake_case_name e abc"
    },
    {
     "nome": "md-sublinhados",
     "texto": "snake_case_name e a*b*c",
     "limite": 100000,
-    "saida": "snakecasename e abc"
+    "saida": "snake_case_name e abc"
+   },
+   {
+    "nome": "md-arroba-com-sublinhado",
+    "texto": "personagem do [@joao_tmzl](https://www.instagram.com/joao_tmzl/) no RPG",
+    "limite": 130,
+    "saida": "personagem do @joao_tmzl no RPG"
+   },
+   {
+    "nome": "md-arroba-com-sublinhado",
+    "texto": "personagem do [@joao_tmzl](https://www.instagram.com/joao_tmzl/) no RPG",
+    "limite": 10,
+    "saida": "personagem…"
+   },
+   {
+    "nome": "md-arroba-com-sublinhado",
+    "texto": "personagem do [@joao_tmzl](https://www.instagram.com/joao_tmzl/) no RPG",
+    "limite": 1,
+    "saida": "p…"
+   },
+   {
+    "nome": "md-arroba-com-sublinhado",
+    "texto": "personagem do [@joao_tmzl](https://www.instagram.com/joao_tmzl/) no RPG",
+    "limite": 0,
+    "saida": "…"
+   },
+   {
+    "nome": "md-arroba-com-sublinhado",
+    "texto": "personagem do [@joao_tmzl](https://www.instagram.com/joao_tmzl/) no RPG",
+    "limite": 50,
+    "saida": "personagem do @joao_tmzl no RPG"
+   },
+   {
+    "nome": "md-arroba-com-sublinhado",
+    "texto": "personagem do [@joao_tmzl](https://www.instagram.com/joao_tmzl/) no RPG",
+    "limite": 131,
+    "saida": "personagem do @joao_tmzl no RPG"
+   },
+   {
+    "nome": "md-arroba-com-sublinhado",
+    "texto": "personagem do [@joao_tmzl](https://www.instagram.com/joao_tmzl/) no RPG",
+    "limite": 100000,
+    "saida": "personagem do @joao_tmzl no RPG"
+   },
+   {
+    "nome": "md-sublinhado-de-enfase",
+    "texto": "_ênfase_ e __forte__, a_ b _c e ___tri___ e _ solto",
+    "limite": 130,
+    "saida": "ênfase e forte, a b c e tri e solto"
+   },
+   {
+    "nome": "md-sublinhado-de-enfase",
+    "texto": "_ênfase_ e __forte__, a_ b _c e ___tri___ e _ solto",
+    "limite": 10,
+    "saida": "ênfase e…"
+   },
+   {
+    "nome": "md-sublinhado-de-enfase",
+    "texto": "_ênfase_ e __forte__, a_ b _c e ___tri___ e _ solto",
+    "limite": 1,
+    "saida": "ê…"
+   },
+   {
+    "nome": "md-sublinhado-de-enfase",
+    "texto": "_ênfase_ e __forte__, a_ b _c e ___tri___ e _ solto",
+    "limite": 0,
+    "saida": "…"
+   },
+   {
+    "nome": "md-sublinhado-de-enfase",
+    "texto": "_ênfase_ e __forte__, a_ b _c e ___tri___ e _ solto",
+    "limite": 50,
+    "saida": "ênfase e forte, a b c e tri e solto"
+   },
+   {
+    "nome": "md-sublinhado-de-enfase",
+    "texto": "_ênfase_ e __forte__, a_ b _c e ___tri___ e _ solto",
+    "limite": 131,
+    "saida": "ênfase e forte, a b c e tri e solto"
+   },
+   {
+    "nome": "md-sublinhado-de-enfase",
+    "texto": "_ênfase_ e __forte__, a_ b _c e ___tri___ e _ solto",
+    "limite": 100000,
+    "saida": "ênfase e forte, a b c e tri e solto"
    },
    {
     "nome": "md-hashtag",
@@ -4176,7 +4260,17 @@
    {
     "nome": "md-sublinhados",
     "texto": "snake_case_name e a*b*c",
-    "saida": "snakecasename e abc"
+    "saida": "snake_case_name e abc"
+   },
+   {
+    "nome": "md-arroba-com-sublinhado",
+    "texto": "personagem do [@joao_tmzl](https://www.instagram.com/joao_tmzl/) no RPG",
+    "saida": "personagem do @joao_tmzl no RPG"
+   },
+   {
+    "nome": "md-sublinhado-de-enfase",
+    "texto": "_ênfase_ e __forte__, a_ b _c e ___tri___ e _ solto",
+    "saida": "ênfase e forte, a b c e tri e solto"
    },
    {
     "nome": "md-hashtag",
@@ -6543,6 +6637,16 @@
     "news/2026-08-19-more-amphibious-doodles/pt.md": "Arte Oficial: Mais Rabiscos do Anfíbio",
     "news/2026-11-26-otto-rent-free/en.md": "New Video from the Di Vario Residence…",
     "news/2026-11-26-otto-rent-free/pt.md": "Novo Vídeo da Residência dos di Vario…",
+    "news/2026-12-09-corte-monologo-luz-e-sangue/en.md": "Light & Blood Clip: The Opening…",
+    "news/2026-12-09-corte-monologo-luz-e-sangue/pt.md": "Corte de Luz & Sangue: o Monólogo de…",
+    "news/2026-12-11-corte-giuseppe-luz-e-sangue/en.md": "Light & Blood Clip: The Flashback in…",
+    "news/2026-12-11-corte-giuseppe-luz-e-sangue/pt.md": "Corte de Luz & Sangue: o flashback no…",
+    "news/2026-12-13-corte-ritual-luz-e-sangue/en.md": "Light & Blood Clip: John Botches the…",
+    "news/2026-12-13-corte-ritual-luz-e-sangue/pt.md": "Corte de Luz & Sangue: o John erra o…",
+    "news/2026-12-15-corte-cerbero-luz-e-sangue/en.md": "Light & Blood Clip: The Battle Against…",
+    "news/2026-12-15-corte-cerbero-luz-e-sangue/pt.md": "Corte de Luz & Sangue: a batalha contra…",
+    "news/2026-12-17-corte-vitral-luz-e-sangue/en.md": "Light & Blood Clip: The Stained Glass…",
+    "news/2026-12-17-corte-vitral-luz-e-sangue/pt.md": "Corte de Luz & Sangue: o vitral da…",
     "news/2026-12-25-feliz-natal-di-vario/en.md": "Official Artwork: The di Varios wish…",
     "news/2026-12-25-feliz-natal-di-vario/pt.md": "Arte Oficial: Os di Vario desejam um…",
     "pages/about/en.md": "About the author",
@@ -6740,14 +6844,24 @@
    "news/2025-12-29-dia-29-especulacao-evolutiva/pt.md": "Os homnísios (Homo sapiens) são uma espécie humana nativa de Midgard; é provável que você, que está lendo isto, seja um. Os…",
    "news/2026-06-06-bem-vindos-luz-e-sangue/en.md": "After promises upon promises and dates being pushed back further and further, it’s finally here! In partnership with TV Palavra…",
    "news/2026-06-06-bem-vindos-luz-e-sangue/pt.md": "Mediante promessas e mais promessas e datas sendo empurradas cada vez mais, finalmente está aqui! Em parceria com a TV Palavra…",
-   "news/2026-07-14-ruach-hakodesh/en.md": "This is רוח הקודש, the Pet Raven of John Magnus, a character by @joaotmzl in our Christian RPG, Light & Blood, a collaboration…",
-   "news/2026-07-14-ruach-hakodesh/pt.md": "Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joaotmzl no nosso RPG Cristão, Luz & Sangue, uma…",
+   "news/2026-07-14-ruach-hakodesh/en.md": "This is רוח הקודש, the Pet Raven of John Magnus, a character by @joao_tmzl in our Christian RPG, Light & Blood, a collaboration…",
+   "news/2026-07-14-ruach-hakodesh/pt.md": "Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joao_tmzl no nosso RPG Cristão, Luz & Sangue, uma…",
    "news/2026-08-18-novo-episodio-luz-e-sangue/en.md": "It took a while, but the second episode of Light & Blood is finally out! check it out now on the TV Palavra Viva YouTube channel…",
    "news/2026-08-18-novo-episodio-luz-e-sangue/pt.md": "Demorou um pouco, mas enfim saiu o segundo episódio de Luz & Sangue! confira agora no canal TV Palavra Viva no YouTube ou Assista…",
    "news/2026-08-19-more-amphibious-doodles/en.md": "",
    "news/2026-08-19-more-amphibious-doodles/pt.md": "",
    "news/2026-11-26-otto-rent-free/en.md": "",
    "news/2026-11-26-otto-rent-free/pt.md": "",
+   "news/2026-12-09-corte-monologo-luz-e-sangue/en.md": "Eight truths uphold the world of Light & Blood — and there are those who live to bring it light, and those who live to cast it…",
+   "news/2026-12-09-corte-monologo-luz-e-sangue/pt.md": "Oito verdades sustentam o mundo de Luz & Sangue — e há quem viva para iluminá-lo, e quem viva para lançá-lo em trevas. Este é o…",
+   "news/2026-12-11-corte-giuseppe-luz-e-sangue/en.md": "A sentinel angel has been destroyed in Duckwater, and Giuseppe sends John and Oliver on their first mission without their…",
+   "news/2026-12-11-corte-giuseppe-luz-e-sangue/pt.md": "Um anjo sentinela foi destruído em Duckwater, e Giuseppe manda John e Oliver para a primeira missão sem seus tutores. Só que eles…",
+   "news/2026-12-13-corte-ritual-luz-e-sangue/en.md": "The table’s first critical failure: John draws the wrong rune, takes a flash of light to the face and is found crouching behind a…",
+   "news/2026-12-13-corte-ritual-luz-e-sangue/pt.md": "A primeira falha crítica da mesa: John desenha uma runa errada, toma um clarão na cara e é encontrado de cócoras atrás de uma…",
+   "news/2026-12-15-corte-cerbero-luz-e-sangue/en.md": "Demonic ether takes hold of a wolf, a third eye opens on its forehead — and the table rolls initiative. A piece of the first…",
+   "news/2026-12-15-corte-cerbero-luz-e-sangue/pt.md": "Éter demoníaco toma conta de um lobo, um terceiro olho se abre na testa dele — e a mesa rola iniciativa. Um pedaço da primeira…",
+   "news/2026-12-17-corte-vitral-luz-e-sangue/en.md": "In Duckwater’s cathedral, the Father appears in the stained glass with eleven pairs of arms — and this universe’s Genesis speaks…",
+   "news/2026-12-17-corte-vitral-luz-e-sangue/pt.md": "Na catedral de Duckwater, o Pai aparece no vitral com onze pares de braços — e o Gênesis desse universo fala nas 22 mãos de Deus…",
    "news/2026-12-25-feliz-natal-di-vario/en.md": "And it’s in the Christmas spirit that I bring you this little illustration of the di Vario family, speedpaint and all! I hope…",
    "news/2026-12-25-feliz-natal-di-vario/pt.md": "E é no clima natalino que eu venho trazer essa pequena ilustração da família di Vario, com direito a speedpaint e tudo! espero…",
    "pages/about/en.md": "About the author Affur Akmosh! I'm Lusca Sharktopus, author of the stories you’ll read, watch, listen to and play on this…",
@@ -7235,12 +7349,12 @@
     "tamanho": 1340
    },
    "news/2025-12-06-dia-6-especulacao-evolutiva/en.md": {
-    "sha1": "22cdfdea78921c3b78935092ea9cba430107b21c",
-    "tamanho": 1824
+    "sha1": "bae56b17d00a50dec7c9e522c9d15388268fa8bd",
+    "tamanho": 1825
    },
    "news/2025-12-06-dia-6-especulacao-evolutiva/pt.md": {
-    "sha1": "5f6205656196ecb70d8398ccb123e410ea61f735",
-    "tamanho": 1910
+    "sha1": "455ef443107ff17297a492c3d5b0e54d96756898",
+    "tamanho": 1911
    },
    "news/2025-12-07-dia-7-especulacao-evolutiva/en.md": {
     "sha1": "635d903e0e0b0954077b8b5436fd90a669b64df8",
@@ -7459,12 +7573,12 @@
     "tamanho": 745
    },
    "news/2026-07-14-ruach-hakodesh/en.md": {
-    "sha1": "455f063c4fc55743032b1c3d4fddf8ccdb87ef52",
-    "tamanho": 221
+    "sha1": "72e6ea46bdb47d37f9bddd25248dd041992588c6",
+    "tamanho": 222
    },
    "news/2026-07-14-ruach-hakodesh/pt.md": {
-    "sha1": "28e7630948ec42e7cce05074f8d5889f35c228cd",
-    "tamanho": 224
+    "sha1": "686fcaba59e0f7d77e75a6c66b0228f443adefdc",
+    "tamanho": 225
    },
    "news/2026-08-18-novo-episodio-luz-e-sangue/en.md": {
     "sha1": "717fd814462acccc174aa365711b82b03c5690ac",
@@ -7489,6 +7603,46 @@
    "news/2026-11-26-otto-rent-free/pt.md": {
     "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
     "tamanho": 0
+   },
+   "news/2026-12-09-corte-monologo-luz-e-sangue/en.md": {
+    "sha1": "3ac33b1a9824a5feec82c5813b025bf2b344e32f",
+    "tamanho": 366
+   },
+   "news/2026-12-09-corte-monologo-luz-e-sangue/pt.md": {
+    "sha1": "c10446b42ea536b788bf7f1ae1de43f0489db9f4",
+    "tamanho": 295
+   },
+   "news/2026-12-11-corte-giuseppe-luz-e-sangue/en.md": {
+    "sha1": "d6092b2a4e93d93d6cab002bcc99d1a897786bd1",
+    "tamanho": 425
+   },
+   "news/2026-12-11-corte-giuseppe-luz-e-sangue/pt.md": {
+    "sha1": "14cb443447a87a4ae9bb3e888f446eb22e7e3944",
+    "tamanho": 356
+   },
+   "news/2026-12-13-corte-ritual-luz-e-sangue/en.md": {
+    "sha1": "a4eea95989875199dd1bed05cdf6d697e319b776",
+    "tamanho": 340
+   },
+   "news/2026-12-13-corte-ritual-luz-e-sangue/pt.md": {
+    "sha1": "9b43ceee826633899fc3f0c45d14db00a1ebece4",
+    "tamanho": 290
+   },
+   "news/2026-12-15-corte-cerbero-luz-e-sangue/en.md": {
+    "sha1": "feea684299a55219ac14c4d04ee88dd30d55c483",
+    "tamanho": 291
+   },
+   "news/2026-12-15-corte-cerbero-luz-e-sangue/pt.md": {
+    "sha1": "a7257d65ee17cbfdbc55fafe38e5daddbca86be1",
+    "tamanho": 245
+   },
+   "news/2026-12-17-corte-vitral-luz-e-sangue/en.md": {
+    "sha1": "87be137ebce3ec54d9dac281b432e9cdea341caa",
+    "tamanho": 421
+   },
+   "news/2026-12-17-corte-vitral-luz-e-sangue/pt.md": {
+    "sha1": "57def4feee50f2a884bba34096e27c9e708d4d09",
+    "tamanho": 356
    },
    "news/2026-12-25-feliz-natal-di-vario/en.md": {
     "sha1": "db9233360b15ab4f51a3f49b9b8662987a30112e",
@@ -7835,7 +7989,7 @@
        "url": "/en/news/2026-07-14-ruach-hakodesh/",
        "title": "Official Artwork: רוח הקודש",
        "kind": "tag_news",
-       "text": "This is רוח הקודש, the Pet Raven of John Magnus, a character by @joaotmzl in our Christian RPG, Light & Blood, a collaboration…",
+       "text": "This is רוח הקודש, the Pet Raven of John Magnus, a character by @joao_tmzl in our Christian RPG, Light & Blood, a collaboration…",
        "image": "news/ruach-hakodesh.png",
        "work": null
       },
@@ -8582,7 +8736,7 @@
        "rotulo": "News",
        "data": "Jul 14, 2026",
        "titulo": "Official Artwork: רוח הקודש",
-       "texto": "This is רוח הקודש, the Pet Raven of John Magnus, a character by @joaotmzl in our Christian RPG, Light & Blood, a collaboration…"
+       "texto": "This is רוח הקודש, the Pet Raven of John Magnus, a character by @joao_tmzl in our Christian RPG, Light & Blood, a collaboration…"
       }
      ],
      "sobre": {
@@ -8924,7 +9078,7 @@
        "url": "/pt/news/2026-07-14-ruach-hakodesh/",
        "title": "Arte Oficial: רוח הקודש",
        "kind": "tag_news",
-       "text": "Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joaotmzl no nosso RPG Cristão, Luz & Sangue, uma…",
+       "text": "Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joao_tmzl no nosso RPG Cristão, Luz & Sangue, uma…",
        "image": "news/ruach-hakodesh.png",
        "work": null
       },
@@ -9671,7 +9825,7 @@
        "rotulo": "Notícia",
        "data": "14 de jul. de 2026",
        "titulo": "Arte Oficial: רוח הקודש",
-       "texto": "Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joaotmzl no nosso RPG Cristão, Luz & Sangue, uma…"
+       "texto": "Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joao_tmzl no nosso RPG Cristão, Luz & Sangue, uma…"
       }
      ],
      "sobre": {
@@ -10057,7 +10211,7 @@
       },
       {
        "escondida": false,
-       "busca": "Official Artwork: רוח הקודש Post Official Art Light & Blood Jul 14, 2026 This is רוח הקודש, the Pet Raven of John Magnus, a character by @joaotmzl in our Christian RPG, Light & Blood, a collaboration between TV Palavra Viva and Hᴀᴛᴇ Cʏᴄʟᴇ Productions! Drawing made during today’s Adolas Podcast",
+       "busca": "Official Artwork: רוח הקודש Post Official Art Light & Blood Jul 14, 2026 This is רוח הקודש, the Pet Raven of John Magnus, a character by @joao_tmzl in our Christian RPG, Light & Blood, a collaboration between TV Palavra Viva and Hᴀᴛᴇ Cʏᴄʟᴇ Productions! Drawing made during today’s Adolas Podcast",
        "data": "Jul 14, 2026",
        "titulo": "Official Artwork: רוח הקודש",
        "miniatura": "/news/ruach-hakodesh.png",
@@ -10066,7 +10220,7 @@
         "Official Art",
         "Light & Blood"
        ],
-       "resumo": "This is רוח הקודש, the Pet Raven of John Magnus, a character by @joaotmzl in our Christian RPG, Light & Blood, a collaboration…",
+       "resumo": "This is רוח הקודש, the Pet Raven of John Magnus, a character by @joao_tmzl in our Christian RPG, Light & Blood, a collaboration…",
        "url": "/en/news/2026-07-14-ruach-hakodesh/"
       },
       {
@@ -10422,7 +10576,7 @@
       },
       {
        "escondida": true,
-       "busca": "Day 6 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it Post Worldbuilding Dec 6, 2025 Kilizixæs or swamp zixæs ( Palozixae orientalis ) are a species of zixæ native to the few and far between swampy oasis in the eastern hemisphere of the arid planet of Xaetruxia. They are part of the Xaetruxizoa kingdom, which is the xætruxian equivalent to Earth's animmalia, at least ecologically, which means they're not quite animals, but they're still gonna be referred to as such in this text. Its name, kilizixæ, is a transliteration of the xætruxian name for the animal: C₁₈H₃₄B₂LiNaP₂S; Xætruxians have a smell based language, and this molecule is the pheromone used to refer to this animal. By using the Telepathic Method, linguist, biologist and superhero Lucas di Vario was able to adapt such name to human speech. //Thanks u/OkRefrigerator2644 for the help// P. orientalis lives mostly in shallow waters, where most of its body remains out of the water, grazing in aquatic vegetation. They use their long sails in mating rituals, thermoregulation and intimidation purposes, using it to seem larger to potential threats. Like all the rest of Hexavertebrata, swamp zixæs have one enormous compound eye that covers what could be either considered its chest or its face. Their audio-olfactory organs, characteristics of all hexavertebrates, are highly sensible, giving them amazing senses of hearing and smell. They're highly intelligent and social creatures; more often than not, Xaetruxians, which are also a species of zixæ, have tales about their wisdom and cunning, similarly to how huma",
+       "busca": "Day 6 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it Post Worldbuilding Dec 6, 2025 Kilizixæs or swamp zixæs ( Palozixae orientalis ) are a species of zixæ native to the few and far between swampy oasis in the eastern hemisphere of the arid planet of Xaetruxia. They are part of the Xaetruxizoa kingdom, which is the xætruxian equivalent to Earth's animmalia, at least ecologically, which means they're not quite animals, but they're still gonna be referred to as such in this text. Its name, kilizixæ, is a transliteration of the xætruxian name for the animal: C₁₈H₃₄B₂LiNaP₂S; Xætruxians have a smell based language, and this molecule is the pheromone used to refer to this animal. By using the Telepathic Method, linguist, biologist and superhero Lucas di Vario was able to adapt such name to human speech. //Thanks u/Ok_Refrigerator2644 for the help// P. orientalis lives mostly in shallow waters, where most of its body remains out of the water, grazing in aquatic vegetation. They use their long sails in mating rituals, thermoregulation and intimidation purposes, using it to seem larger to potential threats. Like all the rest of Hexavertebrata, swamp zixæs have one enormous compound eye that covers what could be either considered its chest or its face. Their audio-olfactory organs, characteristics of all hexavertebrates, are highly sensible, giving them amazing senses of hearing and smell. They're highly intelligent and social creatures; more often than not, Xaetruxians, which are also a species of zixæ, have tales about their wisdom and cunning, similarly to how hum",
        "data": "Dec 6, 2025",
        "titulo": "Day 6 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it",
        "miniatura": "/news/dia-6-especulacao-evolutiva.png",
@@ -14078,7 +14232,7 @@
       },
       {
        "escondida": false,
-       "busca": "Arte Oficial: רוח הקודש Post Arte Oficial Luz & Sangue 14 de jul. de 2026 Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joaotmzl no nosso RPG Cristão, Luz & Sangue, uma colaboração da TV Palavra Viva com a Hᴀᴛᴇ Cʏᴄʟᴇ Produções! Desenho feito durante o Adolas Podcast de hoje",
+       "busca": "Arte Oficial: רוח הקודש Post Arte Oficial Luz & Sangue 14 de jul. de 2026 Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joao_tmzl no nosso RPG Cristão, Luz & Sangue, uma colaboração da TV Palavra Viva com a Hᴀᴛᴇ Cʏᴄʟᴇ Produções! Desenho feito durante o Adolas Podcast de hoje",
        "data": "14 de jul. de 2026",
        "titulo": "Arte Oficial: רוח הקודש",
        "miniatura": "/news/ruach-hakodesh.png",
@@ -14087,7 +14241,7 @@
         "Arte Oficial",
         "Luz & Sangue"
        ],
-       "resumo": "Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joaotmzl no nosso RPG Cristão, Luz & Sangue, uma…",
+       "resumo": "Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joao_tmzl no nosso RPG Cristão, Luz & Sangue, uma…",
        "url": "/pt/news/2026-07-14-ruach-hakodesh/"
       },
       {
@@ -14443,7 +14597,7 @@
       },
       {
        "escondida": true,
-       "busca": "Dia 6 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele Post Worldbuilding 6 de dez. de 2025 Os kilizixæs ou zixæs-do-pântano ( Palozixae orientalis ) são uma espécie de zixæ nativa dos poucos e esparsos oásis pantanosos do hemisfério oriental do planeta árido Xaetruxia. Fazem parte do reino Xaetruxizoa, o equivalente xætruxiano de Animalia na Terra, pelo menos ecologicamente, o que significa que não são exatamente animais, mas ainda assim serão chamados assim neste texto. Seu nome, kilizixæ, é uma transliteração do nome xætruxiano do animal: C₁₈H₃₄B₂LiNaP₂S; os xætruxianos têm uma língua baseada em cheiros, e essa molécula é o feromônio usado para se referir a esse animal. Usando o Método Telepático, o lingüísta, biólogo e super-herói Lucas di Vario conseguiu adaptar esse nome para a fala humana. //Obrigado, u/OkRefrigerator2644, pela ajuda// P. orientalis vive principalmente em águas rasas, onde a maior parte do corpo fica fora d'água, pastando em vegetação aquática. Eles usam suas longas velas em rituais de acasalamento, para termorregulação e para intimidação, usando-as para parecerem maiores diante de possíveis ameaças. Como todos os demais Hexavertebrata, os zixæs-do-pântano têm um enorme olho composto que cobre o que poderia ser considerado seu peito ou seu rosto. Seus órgãos áudio-olfativos, característicos de todos os hexavertebrados, são altamente sensíveis, dando-lhes sentidos de audição e olfato incríveis. São criaturas altamente inteligentes e sociais; com freqüência, os xætruxianos, que também são uma espécie de zixæ, têm histórias sobre a sabedoria e a",
+       "busca": "Dia 6 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele Post Worldbuilding 6 de dez. de 2025 Os kilizixæs ou zixæs-do-pântano ( Palozixae orientalis ) são uma espécie de zixæ nativa dos poucos e esparsos oásis pantanosos do hemisfério oriental do planeta árido Xaetruxia. Fazem parte do reino Xaetruxizoa, o equivalente xætruxiano de Animalia na Terra, pelo menos ecologicamente, o que significa que não são exatamente animais, mas ainda assim serão chamados assim neste texto. Seu nome, kilizixæ, é uma transliteração do nome xætruxiano do animal: C₁₈H₃₄B₂LiNaP₂S; os xætruxianos têm uma língua baseada em cheiros, e essa molécula é o feromônio usado para se referir a esse animal. Usando o Método Telepático, o lingüísta, biólogo e super-herói Lucas di Vario conseguiu adaptar esse nome para a fala humana. //Obrigado, u/Ok_Refrigerator2644, pela ajuda// P. orientalis vive principalmente em águas rasas, onde a maior parte do corpo fica fora d'água, pastando em vegetação aquática. Eles usam suas longas velas em rituais de acasalamento, para termorregulação e para intimidação, usando-as para parecerem maiores diante de possíveis ameaças. Como todos os demais Hexavertebrata, os zixæs-do-pântano têm um enorme olho composto que cobre o que poderia ser considerado seu peito ou seu rosto. Seus órgãos áudio-olfativos, característicos de todos os hexavertebrados, são altamente sensíveis, dando-lhes sentidos de audição e olfato incríveis. São criaturas altamente inteligentes e sociais; com freqüência, os xætruxianos, que também são uma espécie de zixæ, têm histórias sobre a sabedoria e ",
        "data": "6 de dez. de 2025",
        "titulo": "Dia 6 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele",
        "miniatura": "/news/dia-6-especulacao-evolutiva.png",
@@ -17926,7 +18080,7 @@
       "titulo": "Official Artwork: רוח הקודש",
       "link": "https://hatecycle.com/en/news/2026-07-14-ruach-hakodesh/",
       "data": "Tue, 14 Jul 2026 00:00:00 +0000",
-      "descricao": "This is רוח הקודש, the Pet Raven of John Magnus, a character by @joaotmzl in our Christian RPG, Light & Blood, a collaboration…"
+      "descricao": "This is רוח הקודש, the Pet Raven of John Magnus, a character by @joao_tmzl in our Christian RPG, Light & Blood, a collaboration…"
      },
      {
       "titulo": "Light & Blood — Luke 10:3",
@@ -18108,7 +18262,7 @@
       "titulo": "Arte Oficial: רוח הקודש",
       "link": "https://hatecycle.com/pt/news/2026-07-14-ruach-hakodesh/",
       "data": "Tue, 14 Jul 2026 00:00:00 +0000",
-      "descricao": "Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joaotmzl no nosso RPG Cristão, Luz & Sangue, uma…"
+      "descricao": "Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joao_tmzl no nosso RPG Cristão, Luz & Sangue, uma…"
      },
      {
       "titulo": "Luz & Sangue — Lucas 10:3",
@@ -18505,6 +18659,51 @@
        "work": null
       },
       {
+       "date": "2026-12-17",
+       "url": "/en/news/2026-12-17-corte-vitral-luz-e-sangue/",
+       "title": "Light & Blood Clip: The Stained Glass of the Holy Trinity",
+       "kind": "tag_news",
+       "text": "In Duckwater’s cathedral, the Father appears in the stained glass with eleven pairs of arms — and this universe’s Genesis speaks…",
+       "image": "news/corte-vitral-luz-e-sangue.png",
+       "work": null
+      },
+      {
+       "date": "2026-12-15",
+       "url": "/en/news/2026-12-15-corte-cerbero-luz-e-sangue/",
+       "title": "Light & Blood Clip: The Battle Against the Cerberus Minion",
+       "kind": "tag_news",
+       "text": "Demonic ether takes hold of a wolf, a third eye opens on its forehead — and the table rolls initiative. A piece of the first…",
+       "image": "news/corte-cerbero-luz-e-sangue.png",
+       "work": null
+      },
+      {
+       "date": "2026-12-13",
+       "url": "/en/news/2026-12-13-corte-ritual-luz-e-sangue/",
+       "title": "Light & Blood Clip: John Botches the Ritual (and Eleanor Catches Him)",
+       "kind": "tag_news",
+       "text": "The table’s first critical failure: John draws the wrong rune, takes a flash of light to the face and is found crouching behind a…",
+       "image": "news/corte-ritual-luz-e-sangue.png",
+       "work": null
+      },
+      {
+       "date": "2026-12-11",
+       "url": "/en/news/2026-12-11-corte-giuseppe-luz-e-sangue/",
+       "title": "Light & Blood Clip: The Flashback in Giuseppe’s Office",
+       "kind": "tag_news",
+       "text": "A sentinel angel has been destroyed in Duckwater, and Giuseppe sends John and Oliver on their first mission without their…",
+       "image": "news/corte-giuseppe-luz-e-sangue.png",
+       "work": null
+      },
+      {
+       "date": "2026-12-09",
+       "url": "/en/news/2026-12-09-corte-monologo-luz-e-sangue/",
+       "title": "Light & Blood Clip: The Opening Monologue",
+       "kind": "tag_news",
+       "text": "Eight truths uphold the world of Light & Blood — and there are those who live to bring it light, and those who live to cast it…",
+       "image": "news/corte-monologo-luz-e-sangue.png",
+       "work": null
+      },
+      {
        "date": "2026-11-26",
        "url": "/en/news/2026-11-26-otto-rent-free/",
        "title": "New Video from the Di Vario Residence: Otto lives in her head rent free",
@@ -18536,7 +18735,7 @@
        "url": "/en/news/2026-07-14-ruach-hakodesh/",
        "title": "Official Artwork: רוח הקודש",
        "kind": "tag_news",
-       "text": "This is רוח הקודש, the Pet Raven of John Magnus, a character by @joaotmzl in our Christian RPG, Light & Blood, a collaboration…",
+       "text": "This is רוח הקודש, the Pet Raven of John Magnus, a character by @joao_tmzl in our Christian RPG, Light & Blood, a collaboration…",
        "image": "news/ruach-hakodesh.png",
        "work": null
       },
@@ -19262,28 +19461,28 @@
        "texto": "And it’s in the Christmas spirit that I bring you this little illustration of the di Vario family, speedpaint and all! I hope…"
       },
       {
-       "url": "/en/news/2026-11-26-otto-rent-free/",
-       "imagem": "/news/otto-rent-free.png",
+       "url": "/en/news/2026-12-17-corte-vitral-luz-e-sangue/",
+       "imagem": "/news/corte-vitral-luz-e-sangue.png",
        "rotulo": "News",
-       "data": "Nov 26, 2026",
-       "titulo": "New Video from the Di Vario Residence: Otto lives in her head rent free",
-       "texto": ""
+       "data": "Dec 17, 2026",
+       "titulo": "Light & Blood Clip: The Stained Glass of the Holy Trinity",
+       "texto": "In Duckwater’s cathedral, the Father appears in the stained glass with eleven pairs of arms — and this universe’s Genesis speaks…"
       },
       {
-       "url": "/en/news/2026-08-19-more-amphibious-doodles/",
-       "imagem": "/news/more-amphibious-doodles.png",
+       "url": "/en/news/2026-12-15-corte-cerbero-luz-e-sangue/",
+       "imagem": "/news/corte-cerbero-luz-e-sangue.png",
        "rotulo": "News",
-       "data": "Aug 19, 2026",
-       "titulo": "Official Artwork: More Amphibious Doodles",
-       "texto": ""
+       "data": "Dec 15, 2026",
+       "titulo": "Light & Blood Clip: The Battle Against the Cerberus Minion",
+       "texto": "Demonic ether takes hold of a wolf, a third eye opens on its forehead — and the table rolls initiative. A piece of the first…"
       },
       {
-       "url": "/en/works/light-and-blood/02/",
-       "imagem": "/covers/EN/Cover%20Light%20%26%20Blood.png",
-       "rotulo": "New episode",
-       "data": "Aug 18, 2026",
-       "titulo": "Light & Blood — 1 Corinthians 2:15",
-       "texto": "The exorcists teach Eleanor about the world they live in and learn about a possible ally on the other side of the river"
+       "url": "/en/news/2026-12-13-corte-ritual-luz-e-sangue/",
+       "imagem": "/news/corte-ritual-luz-e-sangue.png",
+       "rotulo": "News",
+       "data": "Dec 13, 2026",
+       "titulo": "Light & Blood Clip: John Botches the Ritual (and Eleanor Catches Him)",
+       "texto": "The table’s first critical failure: John draws the wrong rune, takes a flash of light to the face and is found crouching behind a…"
       }
      ],
      "sobre": {
@@ -19293,6 +19492,11 @@
      },
      "noticias": [
       "2026-12-25-feliz-natal-di-vario",
+      "2026-12-17-corte-vitral-luz-e-sangue",
+      "2026-12-15-corte-cerbero-luz-e-sangue",
+      "2026-12-13-corte-ritual-luz-e-sangue",
+      "2026-12-11-corte-giuseppe-luz-e-sangue",
+      "2026-12-09-corte-monologo-luz-e-sangue",
       "2026-11-26-otto-rent-free",
       "2026-08-19-more-amphibious-doodles",
       "2026-08-18-novo-episodio-luz-e-sangue",
@@ -19698,6 +19902,51 @@
        "work": null
       },
       {
+       "date": "2026-12-17",
+       "url": "/pt/news/2026-12-17-corte-vitral-luz-e-sangue/",
+       "title": "Corte de Luz & Sangue: o vitral da Santíssima Trindade",
+       "kind": "tag_news",
+       "text": "Na catedral de Duckwater, o Pai aparece no vitral com onze pares de braços — e o Gênesis desse universo fala nas 22 mãos de Deus…",
+       "image": "news/corte-vitral-luz-e-sangue.png",
+       "work": null
+      },
+      {
+       "date": "2026-12-15",
+       "url": "/pt/news/2026-12-15-corte-cerbero-luz-e-sangue/",
+       "title": "Corte de Luz & Sangue: a batalha contra o Minion Cérbero",
+       "kind": "tag_news",
+       "text": "Éter demoníaco toma conta de um lobo, um terceiro olho se abre na testa dele — e a mesa rola iniciativa. Um pedaço da primeira…",
+       "image": "news/corte-cerbero-luz-e-sangue.png",
+       "work": null
+      },
+      {
+       "date": "2026-12-13",
+       "url": "/pt/news/2026-12-13-corte-ritual-luz-e-sangue/",
+       "title": "Corte de Luz & Sangue: o John erra o ritual (e é pego pela Eleanor)",
+       "kind": "tag_news",
+       "text": "A primeira falha crítica da mesa: John desenha uma runa errada, toma um clarão na cara e é encontrado de cócoras atrás de uma…",
+       "image": "news/corte-ritual-luz-e-sangue.png",
+       "work": null
+      },
+      {
+       "date": "2026-12-11",
+       "url": "/pt/news/2026-12-11-corte-giuseppe-luz-e-sangue/",
+       "title": "Corte de Luz & Sangue: o flashback no escritório do Giuseppe",
+       "kind": "tag_news",
+       "text": "Um anjo sentinela foi destruído em Duckwater, e Giuseppe manda John e Oliver para a primeira missão sem seus tutores. Só que eles…",
+       "image": "news/corte-giuseppe-luz-e-sangue.png",
+       "work": null
+      },
+      {
+       "date": "2026-12-09",
+       "url": "/pt/news/2026-12-09-corte-monologo-luz-e-sangue/",
+       "title": "Corte de Luz & Sangue: o Monólogo de Introdução",
+       "kind": "tag_news",
+       "text": "Oito verdades sustentam o mundo de Luz & Sangue — e há quem viva para iluminá-lo, e quem viva para lançá-lo em trevas. Este é o…",
+       "image": "news/corte-monologo-luz-e-sangue.png",
+       "work": null
+      },
+      {
        "date": "2026-11-26",
        "url": "/pt/news/2026-11-26-otto-rent-free/",
        "title": "Novo Vídeo da Residência dos di Vario: Otto mora de graça na cabeça dela",
@@ -19729,7 +19978,7 @@
        "url": "/pt/news/2026-07-14-ruach-hakodesh/",
        "title": "Arte Oficial: רוח הקודש",
        "kind": "tag_news",
-       "text": "Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joaotmzl no nosso RPG Cristão, Luz & Sangue, uma…",
+       "text": "Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joao_tmzl no nosso RPG Cristão, Luz & Sangue, uma…",
        "image": "news/ruach-hakodesh.png",
        "work": null
       },
@@ -20455,28 +20704,28 @@
        "texto": "E é no clima natalino que eu venho trazer essa pequena ilustração da família di Vario, com direito a speedpaint e tudo! espero…"
       },
       {
-       "url": "/pt/news/2026-11-26-otto-rent-free/",
-       "imagem": "/news/otto-rent-free.png",
+       "url": "/pt/news/2026-12-17-corte-vitral-luz-e-sangue/",
+       "imagem": "/news/corte-vitral-luz-e-sangue.png",
        "rotulo": "Notícia",
-       "data": "26 de nov. de 2026",
-       "titulo": "Novo Vídeo da Residência dos di Vario: Otto mora de graça na cabeça dela",
-       "texto": ""
+       "data": "17 de dez. de 2026",
+       "titulo": "Corte de Luz & Sangue: o vitral da Santíssima Trindade",
+       "texto": "Na catedral de Duckwater, o Pai aparece no vitral com onze pares de braços — e o Gênesis desse universo fala nas 22 mãos de Deus…"
       },
       {
-       "url": "/pt/news/2026-08-19-more-amphibious-doodles/",
-       "imagem": "/news/more-amphibious-doodles.png",
+       "url": "/pt/news/2026-12-15-corte-cerbero-luz-e-sangue/",
+       "imagem": "/news/corte-cerbero-luz-e-sangue.png",
        "rotulo": "Notícia",
-       "data": "19 de ago. de 2026",
-       "titulo": "Arte Oficial: Mais Rabiscos do Anfíbio",
-       "texto": ""
+       "data": "15 de dez. de 2026",
+       "titulo": "Corte de Luz & Sangue: a batalha contra o Minion Cérbero",
+       "texto": "Éter demoníaco toma conta de um lobo, um terceiro olho se abre na testa dele — e a mesa rola iniciativa. Um pedaço da primeira…"
       },
       {
-       "url": "/pt/works/light-and-blood/02/",
-       "imagem": "/covers/PT/Capa%20Luz%20%26%20Sangue.png",
-       "rotulo": "Novo episódio",
-       "data": "18 de ago. de 2026",
-       "titulo": "Luz & Sangue — 1 Coríntios 2:15",
-       "texto": "Os exorcistas ensinam sobre o mundo em que vivem para Eleanor, e descobrem um possível aliado do outro lado do rio"
+       "url": "/pt/news/2026-12-13-corte-ritual-luz-e-sangue/",
+       "imagem": "/news/corte-ritual-luz-e-sangue.png",
+       "rotulo": "Notícia",
+       "data": "13 de dez. de 2026",
+       "titulo": "Corte de Luz & Sangue: o John erra o ritual (e é pego pela Eleanor)",
+       "texto": "A primeira falha crítica da mesa: John desenha uma runa errada, toma um clarão na cara e é encontrado de cócoras atrás de uma…"
       }
      ],
      "sobre": {
@@ -20486,6 +20735,11 @@
      },
      "noticias": [
       "2026-12-25-feliz-natal-di-vario",
+      "2026-12-17-corte-vitral-luz-e-sangue",
+      "2026-12-15-corte-cerbero-luz-e-sangue",
+      "2026-12-13-corte-ritual-luz-e-sangue",
+      "2026-12-11-corte-giuseppe-luz-e-sangue",
+      "2026-12-09-corte-monologo-luz-e-sangue",
       "2026-11-26-otto-rent-free",
       "2026-08-19-more-amphibious-doodles",
       "2026-08-18-novo-episodio-luz-e-sangue",
@@ -20995,6 +21249,71 @@
       },
       {
        "escondida": false,
+       "busca": "Light & Blood Clip: The Stained Glass of the Holy Trinity Clip Light & Blood Dec 17, 2026 In Duckwater’s cathedral, the Father appears in the stained glass with eleven pairs of arms — and this universe’s Genesis speaks of the 22 hands of God. The GM explains how that ties into the 22 Presences that grant people superpowers. Another vertical clip from the first episode of our Christian RPG, posted in collaboration with Adolas Podcast on Instagram and TikTok! (Audio in Portuguese, with Portuguese subtitles.)",
+       "data": "Dec 17, 2026",
+       "titulo": "Light & Blood Clip: The Stained Glass of the Holy Trinity",
+       "miniatura": "/news/corte-vitral-luz-e-sangue.png",
+       "tags": [
+        "Clip",
+        "Light & Blood"
+       ],
+       "resumo": "In Duckwater’s cathedral, the Father appears in the stained glass with eleven pairs of arms — and this universe’s Genesis speaks…",
+       "url": "/en/news/2026-12-17-corte-vitral-luz-e-sangue/"
+      },
+      {
+       "escondida": false,
+       "busca": "Light & Blood Clip: The Battle Against the Cerberus Minion Clip Light & Blood Dec 15, 2026 Demonic ether takes hold of a wolf, a third eye opens on its forehead — and the table rolls initiative. A piece of the first battle of our Christian RPG, in a vertical clip posted in collaboration with Adolas Podcast on Instagram and TikTok! (Audio in Portuguese, with Portuguese subtitles.)",
+       "data": "Dec 15, 2026",
+       "titulo": "Light & Blood Clip: The Battle Against the Cerberus Minion",
+       "miniatura": "/news/corte-cerbero-luz-e-sangue.png",
+       "tags": [
+        "Clip",
+        "Light & Blood"
+       ],
+       "resumo": "Demonic ether takes hold of a wolf, a third eye opens on its forehead — and the table rolls initiative. A piece of the first…",
+       "url": "/en/news/2026-12-15-corte-cerbero-luz-e-sangue/"
+      },
+      {
+       "escondida": false,
+       "busca": "Light & Blood Clip: John Botches the Ritual (and Eleanor Catches Him) Clip Light & Blood Dec 13, 2026 The table’s first critical failure: John draws the wrong rune, takes a flash of light to the face and is found crouching behind a rock by Officer Eleanor. Another vertical clip from the first episode of our Christian RPG, posted in collaboration with Adolas Podcast on Instagram and TikTok! (Audio in Portuguese, with Portuguese subtitles.)",
+       "data": "Dec 13, 2026",
+       "titulo": "Light & Blood Clip: John Botches the Ritual (and Eleanor Catches Him)",
+       "miniatura": "/news/corte-ritual-luz-e-sangue.png",
+       "tags": [
+        "Clip",
+        "Light & Blood"
+       ],
+       "resumo": "The table’s first critical failure: John draws the wrong rune, takes a flash of light to the face and is found crouching behind a…",
+       "url": "/en/news/2026-12-13-corte-ritual-luz-e-sangue/"
+      },
+      {
+       "escondida": false,
+       "busca": "Light & Blood Clip: The Flashback in Giuseppe’s Office Clip Light & Blood Dec 11, 2026 A sentinel angel has been destroyed in Duckwater, and Giuseppe sends John and Oliver on their first mission without their mentors. Except they are not going alone — and, before they leave, Giuseppe makes very clear what he expects of them. Another vertical clip from the first episode of our Christian RPG, posted in collaboration with Adolas Podcast on Instagram and TikTok! (Audio in Portuguese, with Portuguese subtitles.)",
+       "data": "Dec 11, 2026",
+       "titulo": "Light & Blood Clip: The Flashback in Giuseppe’s Office",
+       "miniatura": "/news/corte-giuseppe-luz-e-sangue.png",
+       "tags": [
+        "Clip",
+        "Light & Blood"
+       ],
+       "resumo": "A sentinel angel has been destroyed in Duckwater, and Giuseppe sends John and Oliver on their first mission without their…",
+       "url": "/en/news/2026-12-11-corte-giuseppe-luz-e-sangue/"
+      },
+      {
+       "escondida": false,
+       "busca": "Light & Blood Clip: The Opening Monologue Clip Light & Blood Dec 9, 2026 Eight truths uphold the world of Light & Blood — and there are those who live to bring it light, and those who live to cast it into darkness. This is the monologue that opens the first episode of our Christian RPG, now as a vertical clip, posted in collaboration with Adolas Podcast on YouTube, Instagram and TikTok! (Audio in Portuguese, with Portuguese subtitles.)",
+       "data": "Dec 9, 2026",
+       "titulo": "Light & Blood Clip: The Opening Monologue",
+       "miniatura": "/news/corte-monologo-luz-e-sangue.png",
+       "tags": [
+        "Clip",
+        "Light & Blood"
+       ],
+       "resumo": "Eight truths uphold the world of Light & Blood — and there are those who live to bring it light, and those who live to cast it…",
+       "url": "/en/news/2026-12-09-corte-monologo-luz-e-sangue/"
+      },
+      {
+       "escondida": false,
        "busca": "New Video from the Di Vario Residence: Otto lives in her head rent free New Video Hello? Di Vario Residence Nov 26, 2026 ",
        "data": "Nov 26, 2026",
        "titulo": "New Video from the Di Vario Residence: Otto lives in her head rent free",
@@ -21034,7 +21353,7 @@
       },
       {
        "escondida": false,
-       "busca": "Official Artwork: רוח הקודש Post Official Art Light & Blood Jul 14, 2026 This is רוח הקודש, the Pet Raven of John Magnus, a character by @joaotmzl in our Christian RPG, Light & Blood, a collaboration between TV Palavra Viva and Hᴀᴛᴇ Cʏᴄʟᴇ Productions! Drawing made during today’s Adolas Podcast",
+       "busca": "Official Artwork: רוח הקודש Post Official Art Light & Blood Jul 14, 2026 This is רוח הקודש, the Pet Raven of John Magnus, a character by @joao_tmzl in our Christian RPG, Light & Blood, a collaboration between TV Palavra Viva and Hᴀᴛᴇ Cʏᴄʟᴇ Productions! Drawing made during today’s Adolas Podcast",
        "data": "Jul 14, 2026",
        "titulo": "Official Artwork: רוח הקודש",
        "miniatura": "/news/ruach-hakodesh.png",
@@ -21043,11 +21362,11 @@
         "Official Art",
         "Light & Blood"
        ],
-       "resumo": "This is רוח הקודש, the Pet Raven of John Magnus, a character by @joaotmzl in our Christian RPG, Light & Blood, a collaboration…",
+       "resumo": "This is רוח הקודש, the Pet Raven of John Magnus, a character by @joao_tmzl in our Christian RPG, Light & Blood, a collaboration…",
        "url": "/en/news/2026-07-14-ruach-hakodesh/"
       },
       {
-       "escondida": false,
+       "escondida": true,
        "busca": "Welcome to Light & Blood! New Work Light & Blood Jun 6, 2026 After promises upon promises and dates being pushed back further and further, it’s finally here! In partnership with TV Palavra Viva and Adolas Podcast, I bring you Light & Blood, an RPG campaign aimed at a Christian audience, but perfectly enjoyable by everyone! The Christian community has historically been quite averse to the RPG medium. Fear campaigns in the 90s created a very particular view in the church’s collective consciousness of what is nothing more than an art form; a medium through which stories can be told. After all, if Christian books and movies are widely consumed and recognized as ways of glorifying the name of the Lᴏʀᴅ, I can’t see how a tabletop RPG can’t serve the same purpose!!",
        "data": "Jun 6, 2026",
        "titulo": "Welcome to Light & Blood!",
@@ -21060,7 +21379,7 @@
        "url": "/en/news/2026-06-06-bem-vindos-luz-e-sangue/"
       },
       {
-       "escondida": false,
+       "escondida": true,
        "busca": "Day 29 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it Post Worldbuilding Dec 29, 2025 Homnisians (Homo sapiens) are a human species native to Midgard; chances are that you, reading this, is one. Homnisians are what many pre-arcane resurgence fantasy media, such as Lord of The Rings and Dungeons & Dragons used to call just “humans”; this was shortly the case in the real world when other sapient races came into public knowledge, but awareness was quickly raised that races such as elves, dwarves, giants, fairies, valkyries and abarimon were also human, and should be called so. This was easier by disequating the idea of “human” with the idea of “person”; goblins, hobgoblins, dragons, thalassymbiotes, articulate and children of Hastris, for instance, are people, despite not being human. While most sapient races have distinct magical powers, homnisians don’t. At least not inherent to the species as a whole; All fairies are selenomancers and all abarimon are pyromancers, but homnisians lack this level of consistency; not only many homnisians are trivials or depend of Academic Magic to use magic, but the ones who do possess any arcane powers, very greatly on which are those. Some magical products, such as Sincronicity and Thanatomancy only ever occur in homnisians, since they’re the only products of their respective presences, and no sapient race has a natural affinity with The Wheel of Fortune or The Hanged Man. Every living being, at the beginning of its life, goes through something known as the Arcane Susceptibility Period. This is a point in the creature’s lifespa",
        "data": "Dec 29, 2025",
        "titulo": "Day 29 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it",
@@ -21073,7 +21392,7 @@
        "url": "/en/news/2025-12-29-dia-29-especulacao-evolutiva/"
       },
       {
-       "escondida": false,
+       "escondida": true,
        "busca": "Day 28 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it Post Worldbuilding Dec 28, 2025 The krifurra worms (subfamily Cryptoverminae ) are the basis of the entirety of the Great Grotto System’s ecosystem. They are worms of the family Siboglinidae, the same family as the giant tube worms, and, like their abyssal cousins, they are capable of chemosynthesis. This makes them autotrophs, even in an environment completely devoid of sunlight such as the GGS. There are quite literally hundreds of species of krifurra throughout the Great Grotto System, serving the ecological role of “flora” within the caves. Goblins, Hobgoblins and Kobolds living in the System have, after ages of imprisonment, learned to harvest and cultivate them, developing a unique form of agriculture entirely based on these organisms. Because of this, when the grottic races finally achieved freedom from their cavernous sealment in 2024 and the grottic language was forced to adopt and create words for concepts that did not exist within the GGS, the term chosen for plants was katrikrifurra /ka.tri.ˈkri.ɸu.χa/, literally “outside-world krifurra”. Krifurra vary greatly in shape, form, size and coloration, but some traits remain consistent across all species. Every krifurra possesses a segmented, flexible body adapted to anchor itself to stone, sediment or other krifurra colonies, and all rely on dense populations of symbiotic bacteria housed within specialized tissues. These bacteria convert sulfur compounds, methane or metal-rich fluids into usable energy. Instead of leaves or stems, many krifurra devel",
        "data": "Dec 28, 2025",
        "titulo": "Day 28 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it",
@@ -21086,7 +21405,7 @@
        "url": "/en/news/2025-12-28-dia-28-especulacao-evolutiva/"
       },
       {
-       "escondida": false,
+       "escondida": true,
        "busca": "Day 27 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it Post Worldbuilding Dec 27, 2025 The qilin ( Hydropotes inermis × Shen long ) is one of the primary examples of how dragonborn work. During the arcane collapse, many of the hunted species developed something called Transformative Biomancy: the capacity to have two distinct forms one can use magic to alternate between; usually one of them being a human or “normal” animal, as to hide from trivials in plain sight. This isn’t really biomancy; it’s actually the only form of Arcane magic without an element; it seems to evolve as true biomancy first and then it stops “counting” towards Thester’s 1st law. Dragons, being the first to develop this capacity, are infamous for interbreeding with the species they mimic; cockatrices will breed with normal chicken, jormungandrs with whales, and British mountain dragons with humans. Dragonborn and Thunderborn even consistently prefer their mothers’ forms: that is, if their mother was human, they regard their human form as their “true” form; if she was a dragon (or a thunderbird, in the case of Thunderborn) that will be the preferred form of the Dragon/Thunderborn. This is because the mother’s species determines the form in which a Dragonborn is born. A Dragonborn born to a dragon mother and a human father will have hatched from an egg and will be born in its draconic form; otherwise, it would not be capable of breaking the eggshell with its egg tooth. Dragonborn born to human mothers, on the other hand, develop in their mothers’ wombs in their human forms, as they would othe",
        "data": "Dec 27, 2025",
        "titulo": "Day 27 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it",
@@ -21099,7 +21418,7 @@
        "url": "/en/news/2025-12-27-dia-27-especulacao-evolutiva/"
       },
       {
-       "escondida": false,
+       "escondida": true,
        "busca": "Day 26 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it Post Worldbuilding Dec 26, 2025 The true unicorn ( Equus unicornius ), often just called unicorn, is a species of equid native to all of Alfheim, formerly found in Europe on Earth, but driven to extinction there shortly after the Arcane Collapse. True unicorns are called like that as opposed to the auruk's unicorn ( Unicornius auruki ), which, while also being a perissodactyl, is more closely related to rhinos than to horses. For a long time, it was thought that rhinos and auruk's unicorns were the origin to the unicorn myth, until 21st century explorers discovered true unicorns on the planet of Alfheim. Unicorns have a unique relationship with the peoples of the fae planet. Fairies are often seen flying around them and landing on them, especially at their horns, and the unicorn doesn’t seem startled at all by that; they can, apparently, taste the magic that emanates from the horn through the palms of their hands and sole of their feet. Unicorns are innate Selenomancers – Moon Magic users – and use their horns as conduits. Because of that, many hunt them to use their horns to make wands and staves, though protection efforts have been shown to be successful. All elves have to go through a process called the Alf’turr , in which all of the elven anatomical traits of an individual, which is born indistinguishable from a homnisian, manifest. This consists of a series of tasks an elf has to complete to earn his “elvenhood” on the eyes of The Moon, and the elf may choose which of the tasks they’ll do as to earn en",
        "data": "Dec 26, 2025",
        "titulo": "Day 26 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it",
@@ -21399,7 +21718,7 @@
       },
       {
        "escondida": true,
-       "busca": "Day 6 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it Post Worldbuilding Dec 6, 2025 Kilizixæs or swamp zixæs ( Palozixae orientalis ) are a species of zixæ native to the few and far between swampy oasis in the eastern hemisphere of the arid planet of Xaetruxia. They are part of the Xaetruxizoa kingdom, which is the xætruxian equivalent to Earth's animmalia, at least ecologically, which means they're not quite animals, but they're still gonna be referred to as such in this text. Its name, kilizixæ, is a transliteration of the xætruxian name for the animal: C₁₈H₃₄B₂LiNaP₂S; Xætruxians have a smell based language, and this molecule is the pheromone used to refer to this animal. By using the Telepathic Method, linguist, biologist and superhero Lucas di Vario was able to adapt such name to human speech. //Thanks u/OkRefrigerator2644 for the help// P. orientalis lives mostly in shallow waters, where most of its body remains out of the water, grazing in aquatic vegetation. They use their long sails in mating rituals, thermoregulation and intimidation purposes, using it to seem larger to potential threats. Like all the rest of Hexavertebrata, swamp zixæs have one enormous compound eye that covers what could be either considered its chest or its face. Their audio-olfactory organs, characteristics of all hexavertebrates, are highly sensible, giving them amazing senses of hearing and smell. They're highly intelligent and social creatures; more often than not, Xaetruxians, which are also a species of zixæ, have tales about their wisdom and cunning, similarly to how huma",
+       "busca": "Day 6 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it Post Worldbuilding Dec 6, 2025 Kilizixæs or swamp zixæs ( Palozixae orientalis ) are a species of zixæ native to the few and far between swampy oasis in the eastern hemisphere of the arid planet of Xaetruxia. They are part of the Xaetruxizoa kingdom, which is the xætruxian equivalent to Earth's animmalia, at least ecologically, which means they're not quite animals, but they're still gonna be referred to as such in this text. Its name, kilizixæ, is a transliteration of the xætruxian name for the animal: C₁₈H₃₄B₂LiNaP₂S; Xætruxians have a smell based language, and this molecule is the pheromone used to refer to this animal. By using the Telepathic Method, linguist, biologist and superhero Lucas di Vario was able to adapt such name to human speech. //Thanks u/Ok_Refrigerator2644 for the help// P. orientalis lives mostly in shallow waters, where most of its body remains out of the water, grazing in aquatic vegetation. They use their long sails in mating rituals, thermoregulation and intimidation purposes, using it to seem larger to potential threats. Like all the rest of Hexavertebrata, swamp zixæs have one enormous compound eye that covers what could be either considered its chest or its face. Their audio-olfactory organs, characteristics of all hexavertebrates, are highly sensible, giving them amazing senses of hearing and smell. They're highly intelligent and social creatures; more often than not, Xaetruxians, which are also a species of zixæ, have tales about their wisdom and cunning, similarly to how hum",
        "data": "Dec 6, 2025",
        "titulo": "Day 6 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it",
        "miniatura": "/news/dia-6-especulacao-evolutiva.png",
@@ -22102,10 +22421,175 @@
       ],
       "comentarios": "news/2026-12-25-feliz-natal-di-vario",
       "anterior": {
+       "url": "/en/news/2026-12-17-corte-vitral-luz-e-sangue/",
+       "titulo": "Light & Blood Clip: The Stained Glass of the Holy Trinity"
+      },
+      "proximo": null,
+      "voltar": {
+       "url": "/en/news/",
+       "rotulo": "All news"
+      }
+     }
+    },
+    "/en/news/2026-12-17-corte-vitral-luz-e-sangue/": {
+     "lang": "en",
+     "titulo": "Light & Blood Clip: The Stained Glass of the Holy Trinity",
+     "cls": "news-page",
+     "desc": "",
+     "imagem": "",
+     "noindex": false,
+     "alt": {
+      "en": "/en/news/2026-12-17-corte-vitral-luz-e-sangue/",
+      "pt": "/pt/news/2026-12-17-corte-vitral-luz-e-sangue/"
+     },
+     "noticia": {
+      "data": "Dec 17, 2026",
+      "h1": "Light & Blood Clip: The Stained Glass of the Holy Trinity",
+      "tags": [
+       "Clip",
+       "Light & Blood"
+      ],
+      "comentarios": "news/2026-12-17-corte-vitral-luz-e-sangue",
+      "anterior": {
+       "url": "/en/news/2026-12-15-corte-cerbero-luz-e-sangue/",
+       "titulo": "Light & Blood Clip: The Battle Against the Cerberus Minion"
+      },
+      "proximo": {
+       "url": "/en/news/2026-12-25-feliz-natal-di-vario/",
+       "titulo": "Official Artwork: The di Varios wish everyone a Merry Christmas!"
+      },
+      "voltar": {
+       "url": "/en/news/",
+       "rotulo": "All news"
+      }
+     }
+    },
+    "/en/news/2026-12-15-corte-cerbero-luz-e-sangue/": {
+     "lang": "en",
+     "titulo": "Light & Blood Clip: The Battle Against the Cerberus Minion",
+     "cls": "news-page",
+     "desc": "",
+     "imagem": "",
+     "noindex": false,
+     "alt": {
+      "en": "/en/news/2026-12-15-corte-cerbero-luz-e-sangue/",
+      "pt": "/pt/news/2026-12-15-corte-cerbero-luz-e-sangue/"
+     },
+     "noticia": {
+      "data": "Dec 15, 2026",
+      "h1": "Light & Blood Clip: The Battle Against the Cerberus Minion",
+      "tags": [
+       "Clip",
+       "Light & Blood"
+      ],
+      "comentarios": "news/2026-12-15-corte-cerbero-luz-e-sangue",
+      "anterior": {
+       "url": "/en/news/2026-12-13-corte-ritual-luz-e-sangue/",
+       "titulo": "Light & Blood Clip: John Botches the Ritual (and Eleanor Catches Him)"
+      },
+      "proximo": {
+       "url": "/en/news/2026-12-17-corte-vitral-luz-e-sangue/",
+       "titulo": "Light & Blood Clip: The Stained Glass of the Holy Trinity"
+      },
+      "voltar": {
+       "url": "/en/news/",
+       "rotulo": "All news"
+      }
+     }
+    },
+    "/en/news/2026-12-13-corte-ritual-luz-e-sangue/": {
+     "lang": "en",
+     "titulo": "Light & Blood Clip: John Botches the Ritual (and Eleanor Catches Him)",
+     "cls": "news-page",
+     "desc": "",
+     "imagem": "",
+     "noindex": false,
+     "alt": {
+      "en": "/en/news/2026-12-13-corte-ritual-luz-e-sangue/",
+      "pt": "/pt/news/2026-12-13-corte-ritual-luz-e-sangue/"
+     },
+     "noticia": {
+      "data": "Dec 13, 2026",
+      "h1": "Light & Blood Clip: John Botches the Ritual (and Eleanor Catches Him)",
+      "tags": [
+       "Clip",
+       "Light & Blood"
+      ],
+      "comentarios": "news/2026-12-13-corte-ritual-luz-e-sangue",
+      "anterior": {
+       "url": "/en/news/2026-12-11-corte-giuseppe-luz-e-sangue/",
+       "titulo": "Light & Blood Clip: The Flashback in Giuseppe’s Office"
+      },
+      "proximo": {
+       "url": "/en/news/2026-12-15-corte-cerbero-luz-e-sangue/",
+       "titulo": "Light & Blood Clip: The Battle Against the Cerberus Minion"
+      },
+      "voltar": {
+       "url": "/en/news/",
+       "rotulo": "All news"
+      }
+     }
+    },
+    "/en/news/2026-12-11-corte-giuseppe-luz-e-sangue/": {
+     "lang": "en",
+     "titulo": "Light & Blood Clip: The Flashback in Giuseppe’s Office",
+     "cls": "news-page",
+     "desc": "",
+     "imagem": "",
+     "noindex": false,
+     "alt": {
+      "en": "/en/news/2026-12-11-corte-giuseppe-luz-e-sangue/",
+      "pt": "/pt/news/2026-12-11-corte-giuseppe-luz-e-sangue/"
+     },
+     "noticia": {
+      "data": "Dec 11, 2026",
+      "h1": "Light & Blood Clip: The Flashback in Giuseppe’s Office",
+      "tags": [
+       "Clip",
+       "Light & Blood"
+      ],
+      "comentarios": "news/2026-12-11-corte-giuseppe-luz-e-sangue",
+      "anterior": {
+       "url": "/en/news/2026-12-09-corte-monologo-luz-e-sangue/",
+       "titulo": "Light & Blood Clip: The Opening Monologue"
+      },
+      "proximo": {
+       "url": "/en/news/2026-12-13-corte-ritual-luz-e-sangue/",
+       "titulo": "Light & Blood Clip: John Botches the Ritual (and Eleanor Catches Him)"
+      },
+      "voltar": {
+       "url": "/en/news/",
+       "rotulo": "All news"
+      }
+     }
+    },
+    "/en/news/2026-12-09-corte-monologo-luz-e-sangue/": {
+     "lang": "en",
+     "titulo": "Light & Blood Clip: The Opening Monologue",
+     "cls": "news-page",
+     "desc": "",
+     "imagem": "",
+     "noindex": false,
+     "alt": {
+      "en": "/en/news/2026-12-09-corte-monologo-luz-e-sangue/",
+      "pt": "/pt/news/2026-12-09-corte-monologo-luz-e-sangue/"
+     },
+     "noticia": {
+      "data": "Dec 9, 2026",
+      "h1": "Light & Blood Clip: The Opening Monologue",
+      "tags": [
+       "Clip",
+       "Light & Blood"
+      ],
+      "comentarios": "news/2026-12-09-corte-monologo-luz-e-sangue",
+      "anterior": {
        "url": "/en/news/2026-11-26-otto-rent-free/",
        "titulo": "New Video from the Di Vario Residence: Otto lives in her head rent free"
       },
-      "proximo": null,
+      "proximo": {
+       "url": "/en/news/2026-12-11-corte-giuseppe-luz-e-sangue/",
+       "titulo": "Light & Blood Clip: The Flashback in Giuseppe’s Office"
+      },
       "voltar": {
        "url": "/en/news/",
        "rotulo": "All news"
@@ -22136,8 +22620,8 @@
        "titulo": "Official Artwork: More Amphibious Doodles"
       },
       "proximo": {
-       "url": "/en/news/2026-12-25-feliz-natal-di-vario/",
-       "titulo": "Official Artwork: The di Varios wish everyone a Merry Christmas!"
+       "url": "/en/news/2026-12-09-corte-monologo-luz-e-sangue/",
+       "titulo": "Light & Blood Clip: The Opening Monologue"
       },
       "voltar": {
        "url": "/en/news/",
@@ -25221,6 +25705,71 @@
       },
       {
        "escondida": false,
+       "busca": "Corte de Luz & Sangue: o vitral da Santíssima Trindade Corte Luz & Sangue 17 de dez. de 2026 Na catedral de Duckwater, o Pai aparece no vitral com onze pares de braços — e o Gênesis desse universo fala nas 22 mãos de Deus. O Mestre explica o que isso tem a ver com as 22 Presenças que dão superpoderes às pessoas. Mais um corte vertical do primeiro episódio do nosso RPG cristão, postado em colaboração com o Adolas Podcast no Instagram e no TikTok!",
+       "data": "17 de dez. de 2026",
+       "titulo": "Corte de Luz & Sangue: o vitral da Santíssima Trindade",
+       "miniatura": "/news/corte-vitral-luz-e-sangue.png",
+       "tags": [
+        "Corte",
+        "Luz & Sangue"
+       ],
+       "resumo": "Na catedral de Duckwater, o Pai aparece no vitral com onze pares de braços — e o Gênesis desse universo fala nas 22 mãos de Deus…",
+       "url": "/pt/news/2026-12-17-corte-vitral-luz-e-sangue/"
+      },
+      {
+       "escondida": false,
+       "busca": "Corte de Luz & Sangue: a batalha contra o Minion Cérbero Corte Luz & Sangue 15 de dez. de 2026 Éter demoníaco toma conta de um lobo, um terceiro olho se abre na testa dele — e a mesa rola iniciativa. Um pedaço da primeira batalha do nosso RPG cristão, num corte vertical postado em colaboração com o Adolas Podcast no Instagram e no TikTok!",
+       "data": "15 de dez. de 2026",
+       "titulo": "Corte de Luz & Sangue: a batalha contra o Minion Cérbero",
+       "miniatura": "/news/corte-cerbero-luz-e-sangue.png",
+       "tags": [
+        "Corte",
+        "Luz & Sangue"
+       ],
+       "resumo": "Éter demoníaco toma conta de um lobo, um terceiro olho se abre na testa dele — e a mesa rola iniciativa. Um pedaço da primeira…",
+       "url": "/pt/news/2026-12-15-corte-cerbero-luz-e-sangue/"
+      },
+      {
+       "escondida": false,
+       "busca": "Corte de Luz & Sangue: o John erra o ritual (e é pego pela Eleanor) Corte Luz & Sangue 13 de dez. de 2026 A primeira falha crítica da mesa: John desenha uma runa errada, toma um clarão na cara e é encontrado de cócoras atrás de uma pedra pela policial Eleanor. Mais um corte vertical do primeiro episódio do nosso RPG cristão, postado em colaboração com o Adolas Podcast no Instagram e no TikTok!",
+       "data": "13 de dez. de 2026",
+       "titulo": "Corte de Luz & Sangue: o John erra o ritual (e é pego pela Eleanor)",
+       "miniatura": "/news/corte-ritual-luz-e-sangue.png",
+       "tags": [
+        "Corte",
+        "Luz & Sangue"
+       ],
+       "resumo": "A primeira falha crítica da mesa: John desenha uma runa errada, toma um clarão na cara e é encontrado de cócoras atrás de uma…",
+       "url": "/pt/news/2026-12-13-corte-ritual-luz-e-sangue/"
+      },
+      {
+       "escondida": false,
+       "busca": "Corte de Luz & Sangue: o flashback no escritório do Giuseppe Corte Luz & Sangue 11 de dez. de 2026 Um anjo sentinela foi destruído em Duckwater, e Giuseppe manda John e Oliver para a primeira missão sem seus tutores. Só que eles não vão sozinhos — e, antes de se despedir, o Giuseppe deixa bem claro o que espera deles. Mais um corte vertical do primeiro episódio do nosso RPG cristão, postado em colaboração com o Adolas Podcast no Instagram e no TikTok!",
+       "data": "11 de dez. de 2026",
+       "titulo": "Corte de Luz & Sangue: o flashback no escritório do Giuseppe",
+       "miniatura": "/news/corte-giuseppe-luz-e-sangue.png",
+       "tags": [
+        "Corte",
+        "Luz & Sangue"
+       ],
+       "resumo": "Um anjo sentinela foi destruído em Duckwater, e Giuseppe manda John e Oliver para a primeira missão sem seus tutores. Só que eles…",
+       "url": "/pt/news/2026-12-11-corte-giuseppe-luz-e-sangue/"
+      },
+      {
+       "escondida": false,
+       "busca": "Corte de Luz & Sangue: o Monólogo de Introdução Corte Luz & Sangue 9 de dez. de 2026 Oito verdades sustentam o mundo de Luz & Sangue — e há quem viva para iluminá-lo, e quem viva para lançá-lo em trevas. Este é o monólogo que abre o primeiro episódio do nosso RPG cristão, agora num corte vertical, postado em colaboração com o Adolas Podcast no YouTube, no Instagram e no TikTok!",
+       "data": "9 de dez. de 2026",
+       "titulo": "Corte de Luz & Sangue: o Monólogo de Introdução",
+       "miniatura": "/news/corte-monologo-luz-e-sangue.png",
+       "tags": [
+        "Corte",
+        "Luz & Sangue"
+       ],
+       "resumo": "Oito verdades sustentam o mundo de Luz & Sangue — e há quem viva para iluminá-lo, e quem viva para lançá-lo em trevas. Este é o…",
+       "url": "/pt/news/2026-12-09-corte-monologo-luz-e-sangue/"
+      },
+      {
+       "escondida": false,
        "busca": "Novo Vídeo da Residência dos di Vario: Otto mora de graça na cabeça dela Vídeo Novo Alô? Residência dos di Vario 26 de nov. de 2026 ",
        "data": "26 de nov. de 2026",
        "titulo": "Novo Vídeo da Residência dos di Vario: Otto mora de graça na cabeça dela",
@@ -25260,7 +25809,7 @@
       },
       {
        "escondida": false,
-       "busca": "Arte Oficial: רוח הקודש Post Arte Oficial Luz & Sangue 14 de jul. de 2026 Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joaotmzl no nosso RPG Cristão, Luz & Sangue, uma colaboração da TV Palavra Viva com a Hᴀᴛᴇ Cʏᴄʟᴇ Produções! Desenho feito durante o Adolas Podcast de hoje",
+       "busca": "Arte Oficial: רוח הקודש Post Arte Oficial Luz & Sangue 14 de jul. de 2026 Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joao_tmzl no nosso RPG Cristão, Luz & Sangue, uma colaboração da TV Palavra Viva com a Hᴀᴛᴇ Cʏᴄʟᴇ Produções! Desenho feito durante o Adolas Podcast de hoje",
        "data": "14 de jul. de 2026",
        "titulo": "Arte Oficial: רוח הקודש",
        "miniatura": "/news/ruach-hakodesh.png",
@@ -25269,11 +25818,11 @@
         "Arte Oficial",
         "Luz & Sangue"
        ],
-       "resumo": "Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joaotmzl no nosso RPG Cristão, Luz & Sangue, uma…",
+       "resumo": "Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joao_tmzl no nosso RPG Cristão, Luz & Sangue, uma…",
        "url": "/pt/news/2026-07-14-ruach-hakodesh/"
       },
       {
-       "escondida": false,
+       "escondida": true,
        "busca": "Bem Vindos a Luz & Sangue! Nova Obra Luz & Sangue 6 de jun. de 2026 Mediante promessas e mais promessas e datas sendo empurradas cada vez mais, finalmente está aqui! Em parceria com a TV Palavra Viva e o Adolas Podcast, venho vos trazer Luz & Sangue, uma Campanha de RPG voltada a um público cristão, mas perfeitamente aproveitável por todos! A comunidade cristã é, historicamente, bastante aversa ao meio de RPG. Campanhas de medo nos anos 90 criaram uma visão muito particular no consciente coletivo da igreja em relação àquilo que nada mais é do que uma forma de arte; um meio por onde histórias podem ser contadas. Afinal, se livros e filmes cristãos são amplamente consumidos e reconhecidos como formas de glorificar o nome do Sᴇɴʜᴏʀ, não consigo ver como uma mesa de RPG não pode cumprir o mesmo propósito!!",
        "data": "6 de jun. de 2026",
        "titulo": "Bem Vindos a Luz & Sangue!",
@@ -25286,7 +25835,7 @@
        "url": "/pt/news/2026-06-06-bem-vindos-luz-e-sangue/"
       },
       {
-       "escondida": false,
+       "escondida": true,
        "busca": "Dia 29 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele Post Worldbuilding 29 de dez. de 2025 Os homnísios (Homo sapiens) são uma espécie humana nativa de Midgard; é provável que você, que está lendo isto, seja um. Os homnísios são o que muitas mídias de fantasia anteriores à ressurgência arcana, como O Senhor dos Anéis e Dungeons & Dragons, chamavam apenas de “humanos”; isso foi brevemente verdade no mundo real quando outras raças sapientes se tornaram de conhecimento público, mas logo se difundiu a consciência de que raças como elfos, anões, gigantes, fadas, valquírias e abarimon também eram humanas e deveriam ser chamadas assim. Isso foi facilitado ao dissociar a ideia de “humano” da ideia de “pessoa”; goblins, hobgoblins, dragões, talassimbiontes, articulados e filhos de Hastris, por exemplo, são pessoas, apesar de não serem humanos. Embora a maioria das raças sapientes tenha poderes mágicos distintos, os homnísios não têm. Pelo menos não inerentes à espécie como um todo; todas as fadas são selenomantes e todos os abarimon são piromantes, mas os homnísios não têm esse nível de consistência; não só muitos homnísios são triviais ou dependem de Magia Acadêmica para usar magia, como os que possuem algum poder arcano variam muito quanto a quais são. Alguns produtos mágicos, como a Sincronicidade e a Tanatomancia, só ocorrem em homnísios, já que são os únicos produtos de suas respectivas presenças, e nenhuma raça sapiente tem afinidade natural com a Roda da Fortuna ou o Enforcado. Todo ser vivo, no início da vida, passa por algo conhecido como Período de Suscetibilidade",
        "data": "29 de dez. de 2025",
        "titulo": "Dia 29 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele",
@@ -25299,7 +25848,7 @@
        "url": "/pt/news/2025-12-29-dia-29-especulacao-evolutiva/"
       },
       {
-       "escondida": false,
+       "escondida": true,
        "busca": "Dia 28 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele Post Worldbuilding 28 de dez. de 2025 Os vermes krifurra (subfamília Cryptoverminae ) são a base de todo o ecossistema do Grande Sistema de Grutas. São vermes da família Siboglinidae, a mesma dos vermes-tubulares-gigantes, e, como seus primos abissais, são capazes de quimiossíntese. Isso os torna autótrofos, mesmo em um ambiente completamente desprovido de luz solar como o GSG. Existem literalmente centenas de espécies de krifurra por todo o Grande Sistema de Grutas, desempenhando o papel ecológico de “flora” dentro das cavernas. Goblins, Hobgoblins e Kobolds que vivem no Sistema aprenderam, após eras de aprisionamento, a colhê-los e cultivá-los, desenvolvendo uma forma única de agricultura inteiramente baseada nesses organismos. Por causa disso, quando as raças gróticas finalmente alcançaram a liberdade de seu confinamento nas cavernas, em 2024, e a língua grótica foi forçada a adotar e criar palavras para conceitos que não existiam dentro do GSG, o termo escolhido para plantas foi katrikrifurra /ka.tri.ˈkri.ɸu.χa/, literalmente “krifurra do mundo de fora”. Os krifurra variam muito em formato, forma, tamanho e coloração, mas algumas características permanecem consistentes em todas as espécies. Todo krifurra possui um corpo segmentado e flexível, adaptado para se ancorar em pedra, sedimento ou outras colônias de krifurra, e todos dependem de densas populações de bactérias simbiontes alojadas em tecidos especializados. Essas bactérias convertem compostos de enxofre, metano ou fluidos ricos em metais em energia uti",
        "data": "28 de dez. de 2025",
        "titulo": "Dia 28 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele",
@@ -25312,7 +25861,7 @@
        "url": "/pt/news/2025-12-28-dia-28-especulacao-evolutiva/"
       },
       {
-       "escondida": false,
+       "escondida": true,
        "busca": "Dia 27 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele Post Worldbuilding 27 de dez. de 2025 O qilin ( Hydropotes inermis × Shen long ) é um dos principais exemplos de como funcionam os draconato. Durante o colapso arcano, muitas das espécies caçadas desenvolveram algo chamado Biomancia Transformativa: a capacidade de ter duas formas distintas entre as quais se pode alternar por meio de magia; geralmente uma delas sendo humana ou de um animal “normal”, para se esconder dos triviais à vista de todos. Isso não é realmente biomancia; é, na verdade, a única forma de magia Arcana sem elemento; parece evoluir como biomancia verdadeira primeiro e depois deixa de “contar” para a 1ª lei de Thester. Os dragões, sendo os primeiros a desenvolver essa capacidade, são famosos por cruzar com as espécies que imitam; as cocatrizes cruzam com galinhas comuns, as jormungandrs com baleias e os dragões-das-montanhas-britânicos com humanos. Draconato e Trovonato chegam a preferir consistentemente a forma de suas mães: ou seja, se a mãe era humana, consideram a forma humana sua forma “verdadeira”; se era um dragão (ou um pássaro-trovão, no caso dos Trovonato), essa será a forma preferida do Draconato/Trovonato. Isso porque a espécie da mãe determina a forma com que um Draconato nasce. Um Draconato filho de mãe dragão e pai humano terá eclodido de um ovo e nascerá em sua forma dracônica; do contrário, não seria capaz de quebrar a casca com seu dente de ovo. Já os Draconato nascidos de mães humanas se desenvolvem no útero das mães em suas formas humanas, já que, do contrário, seriam incapaze",
        "data": "27 de dez. de 2025",
        "titulo": "Dia 27 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele",
@@ -25325,7 +25874,7 @@
        "url": "/pt/news/2025-12-27-dia-27-especulacao-evolutiva/"
       },
       {
-       "escondida": false,
+       "escondida": true,
        "busca": "Dia 26 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele Post Worldbuilding 26 de dez. de 2025 O unicórnio verdadeiro ( Equus unicornius ), muitas vezes chamado apenas de unicórnio, é uma espécie de eqüídeo nativa de todo Alfheim, antes encontrada na Europa, na Terra, mas levada à extinção lá pouco depois do Colapso Arcano. Os unicórnios verdadeiros são chamados assim em oposição ao unicórnio-de-auruk ( Unicornius auruki ), que, embora também seja um perissodáctilo, é mais próximo dos rinocerontes que dos cavalos. Por muito tempo, achou-se que os rinocerontes e os unicórnios-de-auruk eram a origem do mito do unicórnio, até que exploradores do século XXI descobriram unicórnios verdadeiros no planeta Alfheim. Os unicórnios têm uma relação única com os povos do planeta feérico. Fadas costumam ser vistas voando ao redor deles e pousando neles, especialmente nos chifres, e o unicórnio não parece nem um pouco assustado com isso; elas conseguem, aparentemente, sentir o gosto da magia que emana do chifre pelas palmas das mãos e pelas solas dos pés. Os unicórnios são Selenomantes inatos – usuários de Magia de Lua – e usam seus chifres como condutores. Por isso, muitos os caçam para usar seus chifres na fabricação de varinhas e cajados, embora os esforços de proteção tenham se mostrado bem-sucedidos. Todos os elfos precisam passar por um processo chamado Alf'turr , no qual todos os traços anatômicos élficos de um indivíduo, que nasce indistingüível de um homnisiano, se manifestam. Ele consiste em uma série de tarefas que um elfo precisa cumprir para ganhar sua “elficidade” aos o",
        "data": "26 de dez. de 2025",
        "titulo": "Dia 26 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele",
@@ -25625,7 +26174,7 @@
       },
       {
        "escondida": true,
-       "busca": "Dia 6 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele Post Worldbuilding 6 de dez. de 2025 Os kilizixæs ou zixæs-do-pântano ( Palozixae orientalis ) são uma espécie de zixæ nativa dos poucos e esparsos oásis pantanosos do hemisfério oriental do planeta árido Xaetruxia. Fazem parte do reino Xaetruxizoa, o equivalente xætruxiano de Animalia na Terra, pelo menos ecologicamente, o que significa que não são exatamente animais, mas ainda assim serão chamados assim neste texto. Seu nome, kilizixæ, é uma transliteração do nome xætruxiano do animal: C₁₈H₃₄B₂LiNaP₂S; os xætruxianos têm uma língua baseada em cheiros, e essa molécula é o feromônio usado para se referir a esse animal. Usando o Método Telepático, o lingüísta, biólogo e super-herói Lucas di Vario conseguiu adaptar esse nome para a fala humana. //Obrigado, u/OkRefrigerator2644, pela ajuda// P. orientalis vive principalmente em águas rasas, onde a maior parte do corpo fica fora d'água, pastando em vegetação aquática. Eles usam suas longas velas em rituais de acasalamento, para termorregulação e para intimidação, usando-as para parecerem maiores diante de possíveis ameaças. Como todos os demais Hexavertebrata, os zixæs-do-pântano têm um enorme olho composto que cobre o que poderia ser considerado seu peito ou seu rosto. Seus órgãos áudio-olfativos, característicos de todos os hexavertebrados, são altamente sensíveis, dando-lhes sentidos de audição e olfato incríveis. São criaturas altamente inteligentes e sociais; com freqüência, os xætruxianos, que também são uma espécie de zixæ, têm histórias sobre a sabedoria e a",
+       "busca": "Dia 6 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele Post Worldbuilding 6 de dez. de 2025 Os kilizixæs ou zixæs-do-pântano ( Palozixae orientalis ) são uma espécie de zixæ nativa dos poucos e esparsos oásis pantanosos do hemisfério oriental do planeta árido Xaetruxia. Fazem parte do reino Xaetruxizoa, o equivalente xætruxiano de Animalia na Terra, pelo menos ecologicamente, o que significa que não são exatamente animais, mas ainda assim serão chamados assim neste texto. Seu nome, kilizixæ, é uma transliteração do nome xætruxiano do animal: C₁₈H₃₄B₂LiNaP₂S; os xætruxianos têm uma língua baseada em cheiros, e essa molécula é o feromônio usado para se referir a esse animal. Usando o Método Telepático, o lingüísta, biólogo e super-herói Lucas di Vario conseguiu adaptar esse nome para a fala humana. //Obrigado, u/Ok_Refrigerator2644, pela ajuda// P. orientalis vive principalmente em águas rasas, onde a maior parte do corpo fica fora d'água, pastando em vegetação aquática. Eles usam suas longas velas em rituais de acasalamento, para termorregulação e para intimidação, usando-as para parecerem maiores diante de possíveis ameaças. Como todos os demais Hexavertebrata, os zixæs-do-pântano têm um enorme olho composto que cobre o que poderia ser considerado seu peito ou seu rosto. Seus órgãos áudio-olfativos, característicos de todos os hexavertebrados, são altamente sensíveis, dando-lhes sentidos de audição e olfato incríveis. São criaturas altamente inteligentes e sociais; com freqüência, os xætruxianos, que também são uma espécie de zixæ, têm histórias sobre a sabedoria e ",
        "data": "6 de dez. de 2025",
        "titulo": "Dia 6 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele",
        "miniatura": "/news/dia-6-especulacao-evolutiva.png",
@@ -26328,10 +26877,175 @@
       ],
       "comentarios": "news/2026-12-25-feliz-natal-di-vario",
       "anterior": {
+       "url": "/pt/news/2026-12-17-corte-vitral-luz-e-sangue/",
+       "titulo": "Corte de Luz & Sangue: o vitral da Santíssima Trindade"
+      },
+      "proximo": null,
+      "voltar": {
+       "url": "/pt/news/",
+       "rotulo": "Todas as notícias"
+      }
+     }
+    },
+    "/pt/news/2026-12-17-corte-vitral-luz-e-sangue/": {
+     "lang": "pt",
+     "titulo": "Corte de Luz & Sangue: o vitral da Santíssima Trindade",
+     "cls": "news-page",
+     "desc": "",
+     "imagem": "",
+     "noindex": false,
+     "alt": {
+      "en": "/en/news/2026-12-17-corte-vitral-luz-e-sangue/",
+      "pt": "/pt/news/2026-12-17-corte-vitral-luz-e-sangue/"
+     },
+     "noticia": {
+      "data": "17 de dez. de 2026",
+      "h1": "Corte de Luz & Sangue: o vitral da Santíssima Trindade",
+      "tags": [
+       "Corte",
+       "Luz & Sangue"
+      ],
+      "comentarios": "news/2026-12-17-corte-vitral-luz-e-sangue",
+      "anterior": {
+       "url": "/pt/news/2026-12-15-corte-cerbero-luz-e-sangue/",
+       "titulo": "Corte de Luz & Sangue: a batalha contra o Minion Cérbero"
+      },
+      "proximo": {
+       "url": "/pt/news/2026-12-25-feliz-natal-di-vario/",
+       "titulo": "Arte Oficial: Os di Vario desejam um Feliz Natal a Todos!"
+      },
+      "voltar": {
+       "url": "/pt/news/",
+       "rotulo": "Todas as notícias"
+      }
+     }
+    },
+    "/pt/news/2026-12-15-corte-cerbero-luz-e-sangue/": {
+     "lang": "pt",
+     "titulo": "Corte de Luz & Sangue: a batalha contra o Minion Cérbero",
+     "cls": "news-page",
+     "desc": "",
+     "imagem": "",
+     "noindex": false,
+     "alt": {
+      "en": "/en/news/2026-12-15-corte-cerbero-luz-e-sangue/",
+      "pt": "/pt/news/2026-12-15-corte-cerbero-luz-e-sangue/"
+     },
+     "noticia": {
+      "data": "15 de dez. de 2026",
+      "h1": "Corte de Luz & Sangue: a batalha contra o Minion Cérbero",
+      "tags": [
+       "Corte",
+       "Luz & Sangue"
+      ],
+      "comentarios": "news/2026-12-15-corte-cerbero-luz-e-sangue",
+      "anterior": {
+       "url": "/pt/news/2026-12-13-corte-ritual-luz-e-sangue/",
+       "titulo": "Corte de Luz & Sangue: o John erra o ritual (e é pego pela Eleanor)"
+      },
+      "proximo": {
+       "url": "/pt/news/2026-12-17-corte-vitral-luz-e-sangue/",
+       "titulo": "Corte de Luz & Sangue: o vitral da Santíssima Trindade"
+      },
+      "voltar": {
+       "url": "/pt/news/",
+       "rotulo": "Todas as notícias"
+      }
+     }
+    },
+    "/pt/news/2026-12-13-corte-ritual-luz-e-sangue/": {
+     "lang": "pt",
+     "titulo": "Corte de Luz & Sangue: o John erra o ritual (e é pego pela Eleanor)",
+     "cls": "news-page",
+     "desc": "",
+     "imagem": "",
+     "noindex": false,
+     "alt": {
+      "en": "/en/news/2026-12-13-corte-ritual-luz-e-sangue/",
+      "pt": "/pt/news/2026-12-13-corte-ritual-luz-e-sangue/"
+     },
+     "noticia": {
+      "data": "13 de dez. de 2026",
+      "h1": "Corte de Luz & Sangue: o John erra o ritual (e é pego pela Eleanor)",
+      "tags": [
+       "Corte",
+       "Luz & Sangue"
+      ],
+      "comentarios": "news/2026-12-13-corte-ritual-luz-e-sangue",
+      "anterior": {
+       "url": "/pt/news/2026-12-11-corte-giuseppe-luz-e-sangue/",
+       "titulo": "Corte de Luz & Sangue: o flashback no escritório do Giuseppe"
+      },
+      "proximo": {
+       "url": "/pt/news/2026-12-15-corte-cerbero-luz-e-sangue/",
+       "titulo": "Corte de Luz & Sangue: a batalha contra o Minion Cérbero"
+      },
+      "voltar": {
+       "url": "/pt/news/",
+       "rotulo": "Todas as notícias"
+      }
+     }
+    },
+    "/pt/news/2026-12-11-corte-giuseppe-luz-e-sangue/": {
+     "lang": "pt",
+     "titulo": "Corte de Luz & Sangue: o flashback no escritório do Giuseppe",
+     "cls": "news-page",
+     "desc": "",
+     "imagem": "",
+     "noindex": false,
+     "alt": {
+      "en": "/en/news/2026-12-11-corte-giuseppe-luz-e-sangue/",
+      "pt": "/pt/news/2026-12-11-corte-giuseppe-luz-e-sangue/"
+     },
+     "noticia": {
+      "data": "11 de dez. de 2026",
+      "h1": "Corte de Luz & Sangue: o flashback no escritório do Giuseppe",
+      "tags": [
+       "Corte",
+       "Luz & Sangue"
+      ],
+      "comentarios": "news/2026-12-11-corte-giuseppe-luz-e-sangue",
+      "anterior": {
+       "url": "/pt/news/2026-12-09-corte-monologo-luz-e-sangue/",
+       "titulo": "Corte de Luz & Sangue: o Monólogo de Introdução"
+      },
+      "proximo": {
+       "url": "/pt/news/2026-12-13-corte-ritual-luz-e-sangue/",
+       "titulo": "Corte de Luz & Sangue: o John erra o ritual (e é pego pela Eleanor)"
+      },
+      "voltar": {
+       "url": "/pt/news/",
+       "rotulo": "Todas as notícias"
+      }
+     }
+    },
+    "/pt/news/2026-12-09-corte-monologo-luz-e-sangue/": {
+     "lang": "pt",
+     "titulo": "Corte de Luz & Sangue: o Monólogo de Introdução",
+     "cls": "news-page",
+     "desc": "",
+     "imagem": "",
+     "noindex": false,
+     "alt": {
+      "en": "/en/news/2026-12-09-corte-monologo-luz-e-sangue/",
+      "pt": "/pt/news/2026-12-09-corte-monologo-luz-e-sangue/"
+     },
+     "noticia": {
+      "data": "9 de dez. de 2026",
+      "h1": "Corte de Luz & Sangue: o Monólogo de Introdução",
+      "tags": [
+       "Corte",
+       "Luz & Sangue"
+      ],
+      "comentarios": "news/2026-12-09-corte-monologo-luz-e-sangue",
+      "anterior": {
        "url": "/pt/news/2026-11-26-otto-rent-free/",
        "titulo": "Novo Vídeo da Residência dos di Vario: Otto mora de graça na cabeça dela"
       },
-      "proximo": null,
+      "proximo": {
+       "url": "/pt/news/2026-12-11-corte-giuseppe-luz-e-sangue/",
+       "titulo": "Corte de Luz & Sangue: o flashback no escritório do Giuseppe"
+      },
       "voltar": {
        "url": "/pt/news/",
        "rotulo": "Todas as notícias"
@@ -26362,8 +27076,8 @@
        "titulo": "Arte Oficial: Mais Rabiscos do Anfíbio"
       },
       "proximo": {
-       "url": "/pt/news/2026-12-25-feliz-natal-di-vario/",
-       "titulo": "Arte Oficial: Os di Vario desejam um Feliz Natal a Todos!"
+       "url": "/pt/news/2026-12-09-corte-monologo-luz-e-sangue/",
+       "titulo": "Corte de Luz & Sangue: o Monólogo de Introdução"
       },
       "voltar": {
        "url": "/pt/news/",
@@ -29127,6 +29841,36 @@
       "descricao": "And it’s in the Christmas spirit that I bring you this little illustration of the di Vario family, speedpaint and all! I hope…"
      },
      {
+      "titulo": "Light & Blood Clip: The Stained Glass of the Holy Trinity",
+      "link": "https://hatecycle.com/en/news/2026-12-17-corte-vitral-luz-e-sangue/",
+      "data": "Thu, 17 Dec 2026 00:00:00 +0000",
+      "descricao": "In Duckwater’s cathedral, the Father appears in the stained glass with eleven pairs of arms — and this universe’s Genesis speaks…"
+     },
+     {
+      "titulo": "Light & Blood Clip: The Battle Against the Cerberus Minion",
+      "link": "https://hatecycle.com/en/news/2026-12-15-corte-cerbero-luz-e-sangue/",
+      "data": "Tue, 15 Dec 2026 00:00:00 +0000",
+      "descricao": "Demonic ether takes hold of a wolf, a third eye opens on its forehead — and the table rolls initiative. A piece of the first…"
+     },
+     {
+      "titulo": "Light & Blood Clip: John Botches the Ritual (and Eleanor Catches Him)",
+      "link": "https://hatecycle.com/en/news/2026-12-13-corte-ritual-luz-e-sangue/",
+      "data": "Sun, 13 Dec 2026 00:00:00 +0000",
+      "descricao": "The table’s first critical failure: John draws the wrong rune, takes a flash of light to the face and is found crouching behind a…"
+     },
+     {
+      "titulo": "Light & Blood Clip: The Flashback in Giuseppe’s Office",
+      "link": "https://hatecycle.com/en/news/2026-12-11-corte-giuseppe-luz-e-sangue/",
+      "data": "Fri, 11 Dec 2026 00:00:00 +0000",
+      "descricao": "A sentinel angel has been destroyed in Duckwater, and Giuseppe sends John and Oliver on their first mission without their…"
+     },
+     {
+      "titulo": "Light & Blood Clip: The Opening Monologue",
+      "link": "https://hatecycle.com/en/news/2026-12-09-corte-monologo-luz-e-sangue/",
+      "data": "Wed, 09 Dec 2026 00:00:00 +0000",
+      "descricao": "Eight truths uphold the world of Light & Blood — and there are those who live to bring it light, and those who live to cast it…"
+     },
+     {
       "titulo": "New Video from the Di Vario Residence: Otto lives in her head rent free",
       "link": "https://hatecycle.com/en/news/2026-11-26-otto-rent-free/",
       "data": "Thu, 26 Nov 2026 00:00:00 +0000",
@@ -29148,7 +29892,7 @@
       "titulo": "Official Artwork: רוח הקודש",
       "link": "https://hatecycle.com/en/news/2026-07-14-ruach-hakodesh/",
       "data": "Tue, 14 Jul 2026 00:00:00 +0000",
-      "descricao": "This is רוח הקודש, the Pet Raven of John Magnus, a character by @joaotmzl in our Christian RPG, Light & Blood, a collaboration…"
+      "descricao": "This is רוח הקודש, the Pet Raven of John Magnus, a character by @joao_tmzl in our Christian RPG, Light & Blood, a collaboration…"
      },
      {
       "titulo": "Light & Blood — Luke 10:3",
@@ -29269,36 +30013,6 @@
       "link": "https://hatecycle.com/en/news/2025-12-14-nova-arte-oficial/",
       "data": "Sun, 14 Dec 2025 00:00:00 +0000",
       "descricao": ""
-     },
-     {
-      "titulo": "Day 13 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it",
-      "link": "https://hatecycle.com/en/news/2025-12-13-dia-13-especulacao-evolutiva/",
-      "data": "Sat, 13 Dec 2025 00:00:00 +0000",
-      "descricao": "The Gnoll ostrich ( Struthio domestica ) is a domesticated species of ostrich selectively bred by the Ghnolli people of Angola…"
-     },
-     {
-      "titulo": "Day 12 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it",
-      "link": "https://hatecycle.com/en/news/2025-12-12-dia-12-especulacao-evolutiva/",
-      "data": "Fri, 12 Dec 2025 00:00:00 +0000",
-      "descricao": "The Foderoceratops girassolensis is a species of fossorial ceratopsian dinosaur only found in the island of Girassol, in the…"
-     },
-     {
-      "titulo": "Day 11 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it",
-      "link": "https://hatecycle.com/en/news/2025-12-11-dia-11-especulacao-evolutiva/",
-      "data": "Thu, 11 Dec 2025 00:00:00 +0000",
-      "descricao": "The pitcher floater ( Alpheus sarcophaga ) is a plant species from the family Araceae. It is a close relative to plants of the…"
-     },
-     {
-      "titulo": "Day 10 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it",
-      "link": "https://hatecycle.com/en/news/2025-12-10-dia-10-especulacao-evolutiva/",
-      "data": "Wed, 10 Dec 2025 00:00:00 +0000",
-      "descricao": "The vampyre octopus ( Hemoctopus vampyricus ) is a species of ceratoctopodid octopus found in the atlantic ocean. Its genus is…"
-     },
-     {
-      "titulo": "Day 9 of Drawing a Spec Evo creature from Hᴀᴛᴇ Cʏᴄʟᴇ every day because i bought a new sketchbook and i don't know what else to do with it",
-      "link": "https://hatecycle.com/en/news/2025-12-09-dia-9-especulacao-evolutiva/",
-      "data": "Tue, 09 Dec 2025 00:00:00 +0000",
-      "descricao": "Cobra mushrooms ( Ophiomycena spp. ) are a genus of gilled mushroom from the Agaricaceae family found throughout almost the…"
      }
     ],
     "pt": [
@@ -29307,6 +30021,36 @@
       "link": "https://hatecycle.com/pt/news/2026-12-25-feliz-natal-di-vario/",
       "data": "Fri, 25 Dec 2026 00:00:00 +0000",
       "descricao": "E é no clima natalino que eu venho trazer essa pequena ilustração da família di Vario, com direito a speedpaint e tudo! espero…"
+     },
+     {
+      "titulo": "Corte de Luz & Sangue: o vitral da Santíssima Trindade",
+      "link": "https://hatecycle.com/pt/news/2026-12-17-corte-vitral-luz-e-sangue/",
+      "data": "Thu, 17 Dec 2026 00:00:00 +0000",
+      "descricao": "Na catedral de Duckwater, o Pai aparece no vitral com onze pares de braços — e o Gênesis desse universo fala nas 22 mãos de Deus…"
+     },
+     {
+      "titulo": "Corte de Luz & Sangue: a batalha contra o Minion Cérbero",
+      "link": "https://hatecycle.com/pt/news/2026-12-15-corte-cerbero-luz-e-sangue/",
+      "data": "Tue, 15 Dec 2026 00:00:00 +0000",
+      "descricao": "Éter demoníaco toma conta de um lobo, um terceiro olho se abre na testa dele — e a mesa rola iniciativa. Um pedaço da primeira…"
+     },
+     {
+      "titulo": "Corte de Luz & Sangue: o John erra o ritual (e é pego pela Eleanor)",
+      "link": "https://hatecycle.com/pt/news/2026-12-13-corte-ritual-luz-e-sangue/",
+      "data": "Sun, 13 Dec 2026 00:00:00 +0000",
+      "descricao": "A primeira falha crítica da mesa: John desenha uma runa errada, toma um clarão na cara e é encontrado de cócoras atrás de uma…"
+     },
+     {
+      "titulo": "Corte de Luz & Sangue: o flashback no escritório do Giuseppe",
+      "link": "https://hatecycle.com/pt/news/2026-12-11-corte-giuseppe-luz-e-sangue/",
+      "data": "Fri, 11 Dec 2026 00:00:00 +0000",
+      "descricao": "Um anjo sentinela foi destruído em Duckwater, e Giuseppe manda John e Oliver para a primeira missão sem seus tutores. Só que eles…"
+     },
+     {
+      "titulo": "Corte de Luz & Sangue: o Monólogo de Introdução",
+      "link": "https://hatecycle.com/pt/news/2026-12-09-corte-monologo-luz-e-sangue/",
+      "data": "Wed, 09 Dec 2026 00:00:00 +0000",
+      "descricao": "Oito verdades sustentam o mundo de Luz & Sangue — e há quem viva para iluminá-lo, e quem viva para lançá-lo em trevas. Este é o…"
      },
      {
       "titulo": "Novo Vídeo da Residência dos di Vario: Otto mora de graça na cabeça dela",
@@ -29330,7 +30074,7 @@
       "titulo": "Arte Oficial: רוח הקודש",
       "link": "https://hatecycle.com/pt/news/2026-07-14-ruach-hakodesh/",
       "data": "Tue, 14 Jul 2026 00:00:00 +0000",
-      "descricao": "Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joaotmzl no nosso RPG Cristão, Luz & Sangue, uma…"
+      "descricao": "Este é רוח הקודש, o Corvo de Estimação de John Magnus, personagem do @joao_tmzl no nosso RPG Cristão, Luz & Sangue, uma…"
      },
      {
       "titulo": "Luz & Sangue — Lucas 10:3",
@@ -29451,36 +30195,6 @@
       "link": "https://hatecycle.com/pt/news/2025-12-14-nova-arte-oficial/",
       "data": "Sun, 14 Dec 2025 00:00:00 +0000",
       "descricao": ""
-     },
-     {
-      "titulo": "Dia 13 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele",
-      "link": "https://hatecycle.com/pt/news/2025-12-13-dia-13-especulacao-evolutiva/",
-      "data": "Sat, 13 Dec 2025 00:00:00 +0000",
-      "descricao": "O avestruz gnoll ( Struthio domestica ) é uma espécie domesticada de avestruz, criada seletivamente pelo povo Ghnolli de Angola…"
-     },
-     {
-      "titulo": "Dia 12 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele",
-      "link": "https://hatecycle.com/pt/news/2025-12-12-dia-12-especulacao-evolutiva/",
-      "data": "Fri, 12 Dec 2025 00:00:00 +0000",
-      "descricao": "O Foderoceratops girassolensis é uma espécie de dinossauro ceratopsídeo fossorial encontrada apenas na ilha de Girassol, no…"
-     },
-     {
-      "titulo": "Dia 11 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele",
-      "link": "https://hatecycle.com/pt/news/2025-12-11-dia-11-especulacao-evolutiva/",
-      "data": "Thu, 11 Dec 2025 00:00:00 +0000",
-      "descricao": "O nepente d'água ( Alpheus sarcophaga ) é uma espécie de planta da família Araceae. É uma parente próxima de plantas do gênero…"
-     },
-     {
-      "titulo": "Dia 10 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele",
-      "link": "https://hatecycle.com/pt/news/2025-12-10-dia-10-especulacao-evolutiva/",
-      "data": "Wed, 10 Dec 2025 00:00:00 +0000",
-      "descricao": "O polvo-vampiro ( Hemoctopus vampyricus ) é uma espécie de polvo ceratoctopodídeo encontrada no oceano Atlântico. Seu gênero é o…"
-     },
-     {
-      "titulo": "Dia 9 desenhando uma criatura de Especulação Evolutiva de Hᴀᴛᴇ Cʏᴄʟᴇ todos os dias por que eu comprei um caderno novo e eu não sei o que mais fazer com ele",
-      "link": "https://hatecycle.com/pt/news/2025-12-09-dia-9-especulacao-evolutiva/",
-      "data": "Tue, 09 Dec 2025 00:00:00 +0000",
-      "descricao": "Os cogumelos-cobra ( Ophiomycena spp. ) são um gênero de cogumelo de lamelas da família Agaricaceae encontrado em quase todo o…"
      }
     ]
    }

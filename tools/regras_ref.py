@@ -121,7 +121,8 @@ EXCERPT_CASOS = [
     ("link-wiki-rotulo-vazio", "Veja [[a|]] [[|b]] [[]] fim"), ("link-wiki-barra-no-fim", "[[works/x/]] fim"),
     ("link-wiki-duplo", "[[a/b/c]] [[d]] [[e|f|g]]"), ("md-link", "Leia [o conto](https://x.com/a) hoje"), ("md-imagem", "Olhe ![a imagem](a.png) aqui"),
     ("md-imagem-vazia", "![](a.png) e [](b) fim"), ("md-link-parenteses", "[a](b(c)) fim"), ("md-sinais", "# Título\n\n> citação *com* _ênfase_ e **negrito**"),
-    ("md-lista", "- um\n- dois\n* três"), ("md-sublinhados", "snake_case_name e a*b*c"), ("md-hashtag", "#tag e ##outra"),
+    ("md-lista", "- um\n- dois\n* três"), ("md-sublinhados", "snake_case_name e a*b*c"), ("md-arroba-com-sublinhado", "personagem do [@joao_tmzl](https://www.instagram.com/joao_tmzl/) no RPG"),
+    ("md-sublinhado-de-enfase", "_ênfase_ e __forte__, a_ b _c e ___tri___ e _ solto"), ("md-hashtag", "#tag e ##outra"),
     ("tudo-junto", "{{embed:x}}<div>a</div>[[works/o|obra]] **negrito** [l](u) ![i](p) # t\n\n> q"), ("quebras-crlf", "linha1\r\nlinha2\rlinha3\n\nlinha4"),
     ("tabs", "a\tb\t\tc"), ("versalete", "O mundo de Hᴀᴛᴇ Cʏᴄʟᴇ é um mundo"), ("so-html", "<div>nada</div>"), ("so-embed", "{{embed:https://x.com}}"),
     ("zalgo", "t̷e̷x̷t̷o̷ ̷g̷l̷i̷t̷c̷h̷"), ("emoji-zwj", "👨‍👩‍👧‍👦 família " * 12), ("bom-no-meio", "a﻿b"), ("ls-ps", "a b c"),

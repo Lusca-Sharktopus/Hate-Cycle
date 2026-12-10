@@ -450,7 +450,8 @@ def excerpt(body, n=130):
     t = re.sub(r"\[\[[^\]|]+\|([^\]]+)\]\]", r"\1", t)
     t = re.sub(r"\[\[([^\]]+)\]\]", lambda m: m.group(1).split("/")[-1], t)
     t = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", t)
-    t = re.sub(r"[*_#>]+", "", t)
+    # o "_" só sai quando marca ênfase; dentro de palavra fica (@joao_tmzl, snake_case). Correção de 10/12/2026.
+    t = re.sub(r"[*#>]+|(?<!\w)_+|_+(?!\w)", "", t)
     t = re.sub(r"\s+", " ", t).strip()
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(" ,;:.-") + "…"
 
