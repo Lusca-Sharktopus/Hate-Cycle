@@ -165,7 +165,8 @@ describe("o código do script", () => {
   test.each(arquivos)("%s: só importa os arquivos da própria pasta (nada de src/lib nem config.json)", (nome) => {
     const codigo = readFileSync(join(PASTA, nome), "utf8");
     const imports = [...codigo.matchAll(/^\s*import\s[^;]*?from\s+"([^"]+)"|^\s*import\s+"([^"]+)"/gm)].map((m) => m[1] ?? m[2]);
-    for (const i of imports) expect(i, nome).toMatch(/^\.\/(regras|bloco)$/);
+    // Modelo F (11/12/2026): o marca-página dos quadrinhos (./marca) usa as regras e os desenhos do marca-página (sem imports) e o ícone
+    for (const i of imports) expect(i, nome).toMatch(/^\.\/(regras|bloco|marca)$|^\.\.\/marcaPagina\/(regras|desenhos)$|^\.\.\/\.\.\/assets\/marca-pagina\/hc-branco\.png\?url$/);
     if (nome === "regras.ts") expect(imports).toEqual([]);
   });
 });

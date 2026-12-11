@@ -11,15 +11,17 @@
 // conversas "sumirem" (invariante 2 do CLAUDE.md); o teste tests/paginas.test.ts compara a lista inteira com a baseline.
 import type { SecaoDeComentarios } from "../lib/comentarios";
 import CaixaDeComentarios from "./CaixaDeComentarios.astro";
+import GavetaDeComentarios from "./GavetaDeComentarios.astro";
 
 interface Props {
   secao: SecaoDeComentarios;
 }
 
 const { secao: s } = Astro.props;
+const lang = Astro.url.pathname.startsWith("/en/") ? "en" : "pt";
 ---
 
-{s.tipo === "aviso" ? <section class="hc-comments"><p class="c-note">{s.texto}</p></section> : <CaixaDeComentarios idDaPagina={s.idDaPagina} titulo={s.titulo} configuracao={s.configuracao} />}
+{s.tipo === "aviso" ? <section class="hc-comments"><p class="c-note">{s.texto}</p></section> : <CaixaDeComentarios idDaPagina={s.idDaPagina} titulo={s.titulo} configuracao={s.configuracao} />}<GavetaDeComentarios lang={lang} />
 
 <style is:global>
   @layer site {

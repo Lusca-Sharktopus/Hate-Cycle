@@ -1,0 +1,45 @@
+/* O marcador do marca-página (a aba com a logo, o losango e o cadeado) e o aviso "Você voltou ao seu marca-página".
+   Compartilhado pelo marca-página dos textos (MarcaPagina.astro) e pelo dos quadrinhos (Folheador.astro). Modelo F, 11/12/2026. */
+@layer site {
+    /* o marcador: a ponta (losango menta, que aponta para o texto) e a aba com a logo (degradê verde → ciano, como no modelo do autor) */
+    .mp-marcador {
+      position: absolute; z-index: 3; width: var(--mp-s, 64px); height: calc(var(--mp-s, 64px) * 1.15); padding: 0; border: 0; background: none;
+      transform: translateY(-50%); cursor: grab; touch-action: none; transition: top .25s ease, opacity .2s;
+    }
+    .mp-marcador.mp-arrastando { cursor: grabbing; transition: none; }
+    .mp-marcador.mp-vazio { opacity: .4; }
+    .mp-marcador.mp-vazio:hover, .mp-marcador.mp-vazio:focus-visible { opacity: .85; }
+    .mp-ponta {
+      position: absolute; left: 0; top: 50%; width: calc(var(--mp-s, 64px) * .5); aspect-ratio: 1; background: #1fe0b0; border-radius: 4px;
+      transform: translate(-45%, -50%) rotate(45deg); box-shadow: 0 2px 8px #0003;
+    }
+    .mp-aba {
+      position: absolute; inset: 0; display: grid; place-items: center; border-radius: 0 6px 6px 0;
+      background: linear-gradient(135deg, #19e38a, #0be6f0); box-shadow: 0 4px 14px #0004;
+    }
+    .mp-aba img { width: 72%; height: auto; pointer-events: none; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #00e9fd); }
+    .mp-marcador:hover .mp-aba, .mp-marcador:focus-visible .mp-aba { box-shadow: 0 0 16px var(--cyan); }
+    /* Modelo F: o marcador segue a leitura sem a transição (senão ele "atrasa" atrás da rolagem); trancado, o cadeado aparece na frente
+       da logo e a logo fica mais apagada */
+    .mp-marcador { transition: opacity .2s; cursor: pointer; }
+    .mp-cadeado { position: absolute; left: 50%; top: 54%; width: 58%; height: auto; transform: translate(-50%, -50%); opacity: 0; transition: opacity .15s;
+      filter: drop-shadow(0 0 2px #fffffff2) drop-shadow(0 1px 3px #0000005a); pointer-events: none; }
+    .mp-trancado .mp-cadeado { opacity: 1; }
+    .mp-trancado .mp-aba img { opacity: .45; }
+    .mp-marcador.mp-vazio { opacity: .55; }
+
+    /* o aviso "Você voltou ao seu marca-página · Ir ao início" */
+    .mp-aviso {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 10px;
+      padding: 4px 4px 4px 14px; border: 1px solid #2ee0b066; border-radius: 999px; background: #271b39; color: #ece6f5;
+      box-shadow: 0 8px 22px #00000059; font-size: .9rem; white-space: nowrap; animation: mp-entra .25s ease-out; transition: opacity .3s;
+    }
+    .mp-aviso svg { width: 16px; height: 16px; fill: none; stroke: var(--mint); stroke-width: 2.2; flex: none; }
+    .mp-aviso button { height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: #2ee0b029; color: var(--mint); font: 600 .9rem var(--font-text); cursor: pointer; }
+    .mp-aviso button:hover { background: #2ee0b04d; }
+    .mp-aviso-saindo { opacity: 0; }
+    @keyframes mp-entra { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translateX(-50%); } }
+    @media (max-width: 700px) { .mp-aviso { top: 12px; font-size: .8rem; } }
+
+    @media (prefers-reduced-motion: reduce) { .mp-marcador, .mp-aviso { transition: none; animation: none; } }
+}

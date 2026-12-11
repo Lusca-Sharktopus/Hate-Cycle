@@ -33,7 +33,16 @@ const release = c.ordem.release === undefined ? undefined : String(c.ordem.relea
   try {
     const marcas = Object.entries(lerMarcas(localStorage.getItem(CHAVE_DAS_MARCAS))).sort((a, b) => b[1].t - a[1].t);
     document.querySelectorAll<HTMLElement>(".work-card[data-obra]").forEach((el) => {
-      const g = marcas.find(([id]) => id.startsWith(`works/${el.dataset["obra"]}/`))?.[1].g;
+      const obra = el.dataset["obra"] ?? "";
+      const marca = marcas.find(([id]) => id.startsWith(`works/${obra}/`));
+      if (!marca) return;
+      // a capa e o título levam direto ao capítulo/episódio do marca-página (só quando o cartão já levava à própria obra)
+      const lang = document.documentElement.lang.toLowerCase().startsWith("pt") ? "pt" : "en";
+      const destino = `/${lang}/${marca[0]}/?retomar`;
+      el.querySelectorAll<HTMLAnchorElement>(".wc-link, h3 > a, .wc-sobre > a.button").forEach((a) => {
+        if (a.getAttribute("href")?.startsWith(`/${lang}/works/${obra}/`)) a.setAttribute("href", destino);
+      });
+      const g = marca[1].g;
       const barra = el.querySelector<HTMLElement>(".wc-progresso");
       if (!barra || typeof g !== "number") return;
       barra.hidden = false;

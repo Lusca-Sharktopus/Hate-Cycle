@@ -51,7 +51,7 @@ const continuarJson = JSON.stringify(Object.fromEntries(Object.entries(continuar
     const [id, m] = primeira;
     const c = capitulos[id]!;
     const link = secao.querySelector<HTMLAnchorElement>(".continuar")!;
-    link.href = c.url;
+    link.href = `${c.url}?retomar`;
     const capa = secao.querySelector<HTMLImageElement>(".continuar-capa")!;
     if (c.imagem) capa.src = c.imagem; else capa.remove();
     secao.querySelector(".continuar-obra")!.textContent = c.obra;
@@ -63,10 +63,12 @@ const continuarJson = JSON.stringify(Object.fromEntries(Object.entries(continuar
     secao.hidden = false;
   }
   // a barrinha em cada capa: o progresso do marca-página mais recente daquela obra
-  for (const el of document.querySelectorAll<HTMLElement>("[data-obra]")) {
+  for (const el of document.querySelectorAll<HTMLElement>("a.historia[data-obra]")) {
     const daObra = recentes.find(([id]) => id.startsWith(`works/${el.dataset["obra"]}/`));
+    const url = daObra ? capitulos[daObra[0]]?.url : undefined;
+    if (url && (el as HTMLAnchorElement).getAttribute("href")?.startsWith(url.split("/").slice(0, 4).join("/") + "/")) (el as HTMLAnchorElement).href = `${url}?retomar`;
     const g = daObra?.[1].g;
-    const barra = el.querySelector<HTMLElement>(".historia-progresso, .wc-progresso");
+    const barra = el.querySelector<HTMLElement>(".historia-progresso");
     if (barra && typeof g === "number") {
       barra.hidden = false;
       (barra.firstElementChild as HTMLElement).style.width = `${Math.round(g * 100)}%`;

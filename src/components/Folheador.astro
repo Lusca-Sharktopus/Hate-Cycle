@@ -12,6 +12,7 @@
 import type { Folheador } from "../lib/folheador";
 import { assetUrl } from "../lib/assets";
 import Seta from "./Seta.astro";
+import "../styles/marcador.css";
 
 interface Props {
   folheador: Folheador;
@@ -37,7 +38,7 @@ const [anterior, proxima] = setas.map(({ direcao, seta }) => ({
 }));
 ---
 
-<div class="folheador" data-folheador data-total={f.total}><div class="fl-palco">{anterior && <a class={anterior.class} href={anterior.href} title={anterior.title} aria-label={anterior["aria-label"]} aria-hidden={anterior["aria-hidden"]} data-rotulo-pagina={anterior["data-rotulo-pagina"]} data-capitulo={anterior["data-capitulo"]} data-rotulo-capitulo={anterior["data-rotulo-capitulo"]}><Seta direcao="prev" /></a>}<div class="comic">{paginas.map((p) => <img src={assetUrl(p.arquivo)} alt={p.alt} loading="lazy" />)}</div>{proxima && <a class={proxima.class} href={proxima.href} title={proxima.title} aria-label={proxima["aria-label"]} aria-hidden={proxima["aria-hidden"]} data-rotulo-pagina={proxima["data-rotulo-pagina"]} data-capitulo={proxima["data-capitulo"]} data-rotulo-capitulo={proxima["data-rotulo-capitulo"]}><Seta direcao="next" /></a>}</div><nav class={f.total > 10 ? "fl-runas muitas" : "fl-runas"} aria-label={f.rotuloDasRunas}>{f.runas.map((r) => <a class="fl-runa" href={r.href} title={r.rotulo} aria-label={r.rotulo} aria-current={r.numero === 1 ? "page" : undefined}><span aria-hidden="true">{r.runa}</span></a>)}</nav><p class="sr-only" data-fl-status aria-live="polite"></p><noscript><style is:inline>.folheador .comic>img{display:block!important}.folheador .fl-seta,.folheador .fl-runas{display:none!important}</style></noscript></div>
+<div class="folheador" data-folheador data-total={f.total}><div class="fl-palco">{anterior && <a class={anterior.class} href={anterior.href} title={anterior.title} aria-label={anterior["aria-label"]} aria-hidden={anterior["aria-hidden"]} data-rotulo-pagina={anterior["data-rotulo-pagina"]} data-capitulo={anterior["data-capitulo"]} data-rotulo-capitulo={anterior["data-rotulo-capitulo"]}><Seta direcao="prev" /></a>}<div class="comic">{paginas.map((p) => <img src={assetUrl(p.arquivo)} alt={p.alt} loading="lazy" />)}</div>{proxima && <a class={proxima.class} href={proxima.href} title={proxima.title} aria-label={proxima["aria-label"]} aria-hidden={proxima["aria-hidden"]} data-rotulo-pagina={proxima["data-rotulo-pagina"]} data-capitulo={proxima["data-capitulo"]} data-rotulo-capitulo={proxima["data-rotulo-capitulo"]}><Seta direcao="next" /></a>}</div><nav class={`fl-runas${f.total > 10 ? " muitas" : ""}${f.bolinhas ? " fl-bolinhas" : ""}`} aria-label={f.rotuloDasRunas}>{f.runas.map((r) => <a class="fl-runa" href={r.href} title={r.rotulo} aria-label={r.rotulo} aria-current={r.numero === 1 ? "page" : undefined}><span aria-hidden="true">{r.runa}</span></a>)}</nav><p class="sr-only" data-fl-status aria-live="polite"></p><noscript><style is:inline>.folheador .comic>img{display:block!important}.folheador .fl-seta,.folheador .fl-runas{display:none!important}</style></noscript></div>
 
 <script>
   import "../scripts/folheador/index";
@@ -84,6 +85,22 @@ const [anterior, proxima] = setas.map(({ direcao, seta }) => ({
       .fl-seta.prev { grid-area: p; }
       .fl-seta.next { grid-area: n; justify-self: end; }
     }
+    /* Modelo F (11/12/2026, pedido do autor): bolinhas no lugar das runas (1º capítulo da Beira): cheia = já lida, maior = a atual */
+    .fl-runas.fl-bolinhas { flex-wrap: wrap; gap: 8px; max-width: 760px; }
+    .fl-bolinhas .fl-runa {
+      flex: none; width: 11px; min-width: 0; height: 11px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid var(--green);
+      background: transparent; opacity: .7; font-size: 0;
+    }
+    .fl-bolinhas .fl-runa:has(~ [aria-current="page"]) { background: var(--green); opacity: .85; }
+    .fl-bolinhas .fl-runa[aria-current="page"] { background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 8px var(--cyan); transform: scale(1.45); opacity: 1; }
+    .reader-box:has(> .folheador) .fl-bolinhas .fl-runa { color: inherit; }
+    .reader-box:has(> .folheador) .fl-bolinhas .fl-runa[aria-current="page"] { text-shadow: none; }
+    .fl-contagem { margin: .5rem 0 0; text-align: center; font-size: .82rem; color: var(--muted); }
+    /* o marcador do marca-página do quadrinho (Modelo F): a aba na borda direita da folha, na altura do meio da página */
+    .reader-box:has(> .folheador) { position: relative; }
+    .fl-marcador.mp-marcador { --mp-s: 88px; position: absolute; right: calc(-1 * var(--mp-s)); left: auto; }
+    @media (max-width: 1240px) { .fl-marcador.mp-marcador { --mp-s: 56px; } }
+    @media (max-width: 1100px) { .fl-marcador.mp-marcador { --mp-s: 30px; right: -12px; } }
     @media (prefers-reduced-motion: reduce) {
       .fl-runa { transition: none; }
     }

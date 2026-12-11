@@ -1,0 +1,133 @@
+---
+// Modelo F (11/12/2026, pedido do autor: "no celular faça com que comentários sejam abertos vindo pela lateral, parecido com os
+// comentários da KariKari"). No celular (até 700 px), a caixa de comentários sai do fim da página e vira uma gaveta que entra pela
+// direita: no lugar dela fica o botão "Comentários"; o botão da barra de leitura também a abre (evento hc-abrir-comentarios), e um
+// endereço com #comentarios (os avisos do sino) a abre sozinho. Fecha no ×, no fundo escurecido ou com Esc. No computador nada muda.
+// Só mexe em classes e atributos; o texto vem dos atributos data-* (nada de HTML do visitante aqui).
+import type { Lang } from "../lib/config";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const T = lang === "pt" ? { abrir: "Comentários", fechar: "Fechar os comentários" } : { abrir: "Comments", fechar: "Close comments" };
+---
+
+<template id="gc-textos" data-abrir={T.abrir} data-fechar={T.fechar}></template>
+
+<script>
+  import { desenhoDaSeta, desenhoDoBalao } from "../scripts/marcaPagina/desenhos";
+  const textos = document.getElementById("gc-textos")?.dataset ?? {};
+  const secao = document.querySelector<HTMLElement>(".hc-comments");
+  const gaveta = secao?.closest<HTMLElement>(".reader-box") ?? secao;
+  const celular = window.matchMedia("(max-width: 700px)");
+  if (secao && gaveta) {
+    const raiz = document.documentElement;
+    // o botão que fica no lugar da caixa
+    const abrir = document.createElement("button");
+    abrir.type = "button";
+    abrir.className = "gc-abrir";
+    abrir.setAttribute("aria-expanded", "false");
+    const rotulo = document.createElement("span");
+    rotulo.textContent = textos["abrir"] ?? "";
+    abrir.append(desenhoDoBalao(), rotulo, desenhoDaSeta("gc-seta"));
+    // o × no topo da gaveta e o fundo escurecido
+    const fechar = document.createElement("button");
+    fechar.type = "button";
+    fechar.className = "gc-fechar";
+    fechar.setAttribute("aria-label", textos["fechar"] ?? "");
+    fechar.textContent = "×";
+    const fundo = document.createElement("div");
+    fundo.className = "gc-fundo";
+    fundo.hidden = true;
+
+    const ligar = () => {
+      const naGaveta = celular.matches;
+      raiz.classList.toggle("comentarios-na-gaveta", naGaveta);
+      gaveta.classList.toggle("gc-gaveta", naGaveta);
+      if (naGaveta) {
+        // a gaveta vai para o fim do <body> (dentro do <main>, ela ficaria por baixo do cabeçalho e do fundo escurecido); o botão
+        // fica no lugar dela, e é para lá que ela volta no computador
+        if (!abrir.isConnected) gaveta.before(abrir);
+        if (!fechar.isConnected) gaveta.prepend(fechar);
+        if (!fundo.isConnected) document.body.appendChild(fundo);
+        if (gaveta.parentElement !== document.body) document.body.appendChild(gaveta);
+        gaveta.setAttribute("role", "dialog");
+        gaveta.setAttribute("aria-label", textos["abrir"] ?? "");
+      } else {
+        fecharGaveta();
+        if (abrir.isConnected) abrir.after(gaveta);
+        abrir.remove();
+        fechar.remove();
+        fundo.remove();
+        gaveta.removeAttribute("role");
+        gaveta.removeAttribute("aria-label");
+      }
+    };
+    function abrirGaveta(): void {
+      if (!celular.matches) return;
+      gaveta!.classList.add("gc-aberta");
+      fundo.hidden = false;
+      raiz.classList.add("gc-travada");
+      abrir.setAttribute("aria-expanded", "true");
+      window.setTimeout(() => fechar.focus(), 50);
+    }
+    function fecharGaveta(): void {
+      if (!gaveta!.classList.contains("gc-aberta")) return;
+      gaveta!.classList.remove("gc-aberta");
+      fundo.hidden = true;
+      raiz.classList.remove("gc-travada");
+      abrir.setAttribute("aria-expanded", "false");
+      if (celular.matches) abrir.focus();
+    }
+    abrir.addEventListener("click", abrirGaveta);
+    fechar.addEventListener("click", fecharGaveta);
+    fundo.addEventListener("click", fecharGaveta);
+    document.addEventListener("keydown", (e) => {
+      // Esc fecha a gaveta, mas não quando uma janela (login, conta) está aberta por cima
+      if (e.key === "Escape" && !document.querySelector(".c-modal")) fecharGaveta();
+    });
+    document.addEventListener("hc-abrir-comentarios", abrirGaveta);
+    celular.addEventListener("change", ligar);
+    ligar();
+    if (location.hash === "#comentarios") abrirGaveta();
+    window.addEventListener("hashchange", () => {
+      if (location.hash === "#comentarios") abrirGaveta();
+    });
+  }
+</script>
+
+<style is:global>
+  @layer site {
+    .gc-abrir, .gc-fechar, .gc-fundo { display: none; }
+    @media (max-width: 700px) {
+      .gc-abrir {
+        display: flex; align-items: center; gap: .6rem; width: calc(100% - 2rem); max-width: 1000px; margin: 0 auto 1.5rem; padding: .9rem 1.1rem;
+        border: 0; border-radius: 16px; background: var(--sheet); color: var(--green); font: 600 1.05rem var(--font-head); text-align: left;
+        box-shadow: 0 8px 22px #0003; cursor: pointer;
+      }
+      .gc-abrir svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; flex: none; }
+      .gc-abrir span { flex: 1; }
+      .gc-abrir .gc-seta { width: 18px; height: 18px; }
+      /* a gaveta: a caixa de comentários inteira, presa à direita, fora da tela até abrir */
+      .reader-box.gc-gaveta, .hc-comments.gc-gaveta {
+        position: fixed; top: 0; right: 0; bottom: 0; z-index: 900; width: min(92vw, 440px); max-width: none; margin: 0; border-radius: 22px 0 0 22px;
+        overflow-y: auto; overscroll-behavior: contain; padding: 1.2rem 1.1rem calc(1.5rem + env(safe-area-inset-bottom));
+        transform: translateX(105%); visibility: hidden; transition: transform .28s ease, visibility 0s linear .28s; box-shadow: -12px 0 30px #0006;
+      }
+      .gc-gaveta.gc-aberta { transform: none; visibility: visible; transition: transform .28s ease; }
+      .gc-gaveta .hc-comments { margin-top: 0; }
+      .gc-gaveta .hc-comments h2 { margin-right: 3rem; }
+      .gc-fechar {
+        display: grid; place-items: center; position: sticky; top: 0; float: right; z-index: 2; width: 2.4rem; height: 2.4rem; margin: -.2rem -.2rem 0 0;
+        border: 0; border-radius: 50%; background: var(--superficie); color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer;
+      }
+      .gc-fundo { display: block; position: fixed; inset: 0; z-index: 899; background: #0d0a1499; }
+      body > .gc-gaveta { color: var(--ink); font-family: var(--font-text); }
+      .gc-fundo[hidden] { display: none; }
+      html.gc-travada, html.gc-travada body { overflow: hidden; }
+    }
+    @media (max-width: 700px) and (prefers-reduced-motion: reduce) { .reader-box.gc-gaveta, .hc-comments.gc-gaveta { transition: none; } }
+  }
+</style>

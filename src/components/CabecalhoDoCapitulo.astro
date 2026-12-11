@@ -3,15 +3,50 @@
 // o aviso do capítulo (`chapter_note`; a data saiu a pedido do autor: "retire as datas de debaixo dos nomes dos capítulos"), e a linha
 // fina (hr.thin) LOGO ABAIXO DA LOGO, antes do título ("realmente logo abaixo da logo", 28/10), em todo formato; sem logo, ela vem
 // depois do título/aviso (onde o texto sempre a teve). Só desenha: tudo vem decidido em `cabecalho` (src/lib/leitura.ts → cabecalhoDoCapitulo, build.py ~792–799).
+//
+// Modelo F (11/12/2026, pedidos do autor): nos capítulos de TEXTO, a capa da obra no topo da folha, com a logo em branco por cima e o ano
+// e o tipo embaixo ("2025 · Conto"); nas outras histórias (vídeo, quadrinho) não há capa: a logo (monocromática; branca no tema escuro),
+// o ano e o tipo, a linha fina e o título.
 import { assetUrl } from "../lib/assets";
 import type { CabecalhoDoCapitulo } from "../lib/leitura";
 
 interface Props {
   cabecalho: CabecalhoDoCapitulo;
+  /** Modelo F: "Episódio 2" / "Capítulo 1" em cima do título (vídeo e quadrinho); some se o título já é isso. */
+  numero?: string | null | undefined;
 }
 
-const { cabecalho: c } = Astro.props;
+const { cabecalho: c, numero } = Astro.props;
+const rotulo = numero && numero !== c.titulo && c.classeDoTitulo !== "sr-only" ? numero : null;
 const logo = c.logo ? { src: assetUrl(c.logo.arquivo), alt: c.logo.alt } : null;
+const capa = c.capa ? assetUrl(c.capa) : null;
 ---
 
-{logo && (c.linkDaLogo ? <a href={c.linkDaLogo}><img class="title-image" src={logo.src} alt={logo.alt} /></a> : <img class="title-image" src={logo.src} alt={logo.alt} />)}{logo && <hr class="thin" />}<h1 class={c.classeDoTitulo}>{c.titulo}</h1>{c.aviso && <p class="chapter-note">{c.aviso}</p>}{!logo && <hr class="thin" />}
+{capa ? <section class="cap-heroi"><img class="cap-heroi-capa" src={capa} alt="" /><span class="cap-heroi-sombra" aria-hidden="true"></span><div class="cap-heroi-texto">{logo && (c.linkDaLogo ? <a href={c.linkDaLogo}><img class="title-image cap-heroi-logo" src={logo.src} alt={logo.alt} /></a> : <img class="title-image cap-heroi-logo" src={logo.src} alt={logo.alt} />)}{c.meta && <span class="cap-meta">{c.meta}</span>}</div></section> : <Fragment>{logo && (c.linkDaLogo ? <a href={c.linkDaLogo}><img class="title-image" src={logo.src} alt={logo.alt} /></a> : <img class="title-image" src={logo.src} alt={logo.alt} />)}{c.meta && <p class="cap-meta">{c.meta}</p>}</Fragment>}{logo && !capa && <hr class="thin" />}{rotulo && <p class="cap-numero">{rotulo}</p>}<h1 class={c.classeDoTitulo}>{c.titulo}</h1>{c.aviso && <p class="chapter-note">{c.aviso}</p>}{(!logo || capa) && c.classeDoTitulo !== "sr-only" && <hr class="thin" />}
+
+<style is:global>
+  @layer site {
+    /* a capa no topo da folha (capítulos de texto): ocupa a largura da folha, colada nas bordas de cima */
+    .cap-heroi {
+      position: relative; height: 460px; overflow: hidden; background: #1d1528;
+      margin: calc(-1 * clamp(1.4rem, 5vw, 3.5rem)) calc(-1 * clamp(1.4rem, 5vw, 3.5rem)) 2.2rem; border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
+    }
+    .cap-heroi-capa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+    .cap-heroi-sombra { position: absolute; inset: 0; background: linear-gradient(180deg, #140d1e40 0%, #140d1e00 25%, #140d1e26 50%, #140d1ee6 100%); }
+    .cap-heroi-texto { position: absolute; left: 1rem; right: 1rem; bottom: 34px; display: flex; flex-direction: column; align-items: center; gap: .75rem; text-align: center; }
+    .cap-heroi .title-image.cap-heroi-logo { margin: 0; height: auto; width: min(440px, 80%); max-height: 160px; object-fit: contain; filter: brightness(0) invert(1) drop-shadow(0 2px 10px #0009); }
+    .cap-heroi-texto a { display: contents; }
+    .cap-meta { margin: -1rem 0 1.3rem; text-align: center; font-size: .85rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+    .cap-heroi .cap-meta { margin: 0; color: #e4ddef; }
+    @media (max-width: 700px) {
+      .cap-heroi { height: 380px; }
+      .cap-heroi-capa { object-position: center 78%; }
+      .cap-heroi-texto { bottom: 20px; gap: .5rem; }
+      .cap-heroi .title-image.cap-heroi-logo { width: min(280px, 80%); }
+      .cap-heroi .cap-meta { font-size: .72rem; }
+    }
+    .cap-numero { margin: -1rem 0 .2rem; text-align: center; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+    /* tema escuro: a logo monocromática (preta) das histórias sem capa fica branca */
+    :root[data-tema="escuro"] .reader-box .title-image:not(.cap-heroi-logo) { filter: invert(1); }
+  }
+</style>

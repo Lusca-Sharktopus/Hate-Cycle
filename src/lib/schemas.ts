@@ -434,6 +434,8 @@ export function criarSchemas(indice: Indice) {
       youtube: idDoYoutube().optional(),
       pages: listaDeTextos().optional(),
       pages_glob: texto().optional(),
+      /** Modelo F (11/12/2026): true = no leitor página a página, bolinhas no lugar das runas (uma por página, quantas houver). */
+      page_dots: simNao().optional(),
       _origem: origemDoCapitulo,
     }),
 

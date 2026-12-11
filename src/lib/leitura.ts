@@ -10,11 +10,12 @@
 // arrow(), draft_banner() (~600–613). O que já era regra de capítulo (título, número, anterior/próximo, "voltar à obra",
 // ID dos comentários) continua em src/lib/capitulos.ts (paginasDosCapitulos, T10) e é reaproveitado aqui.
 import { alternativasDoCapitulo, type Alternativas } from "./alternativas";
+import { numeroDoCapitulo, tituloDoCapitulo } from "./capitulos";
 import { paginasDosCapitulos, tipoDaObra, type CapituloDeLeitura, type PaginaDoCapitulo, type Vizinho } from "./capitulos";
 import type { SecaoDeComentarios } from "./comentarios";
-import { langs, t, type Lang, type Translatable } from "./config";
+import { langs, t, tk, type Lang, type Translatable } from "./config";
 import { pyStrip } from "./frontmatter";
-import { logoDaObra, tituloDaObra, urlDaObra, type ObraComDados } from "./obras";
+import { capaDaObra, logoDaObra, ROTULOS_DE_MIDIA, tituloDaObra, urlDaObra, urlDoCapitulo, type ObraComDados } from "./obras";
 import { folheadorDoCapitulo, type Folheador } from "./folheador";
 import { janelaDoJogo, type JanelaDoJogo } from "./jogo";
 import { paginasDoQuadrinho } from "./quadrinhos";
@@ -35,7 +36,7 @@ export interface ObraParaLer extends ObraComDados {
 
 /** Um capítulo, com o texto e o que só o leitor usa (páginas de quadrinho). */
 export interface CapituloParaLer extends CapituloDeLeitura {
-  data: CapituloDeLeitura["data"] & { pages?: readonly string[] | undefined; pages_glob?: string | undefined };
+  data: CapituloDeLeitura["data"] & { pages?: readonly string[] | undefined; pages_glob?: string | undefined; page_dots?: boolean | undefined };
   /** O Markdown cru (o build.py só mostra o texto se ele tiver algo além de espaços). */
   body?: string | undefined;
   /** O HTML do texto, feito pelo carregador (src/lib/leitor.ts → corpos.ts → markdown.ts), sem versalete. */
@@ -88,6 +89,23 @@ export interface CabecalhoDoCapitulo {
   /** (28/10) O aviso sob o título, no lugar onde ficava a data: `chapter_note` do work.json, só no idioma escrito ("Turn Close Captions on!"
    *  em Luz & Sangue e O Pêndulo, só em inglês). null = sem aviso. */
   aviso: string | null;
+  /** Modelo F (11/12/2026, pedido do autor): o ano e o tipo de história sob a logo ("2025 · Conto"); "" = nada a mostrar. */
+  meta: string;
+  /** Modelo F: a capa da obra no topo dos capítulos de TEXTO (as outras histórias ficam só com a logo); null = sem capa no topo. */
+  capa: string | null;
+}
+
+/** Modelo F: um episódio da lista de episódios (obras em vídeo). */
+export interface EpisodioDaLista {
+  url: string;
+  titulo: string;
+  /** "Episódio 2" */
+  rotulo: string;
+  /** O vídeo do YouTube (a miniatura vem de lá); "" = sem vídeo. */
+  youtube: string;
+  /** O ID do marca-página/comentários: works/<obra>/<pasta>. */
+  id: string;
+  atual: boolean;
 }
 
 export type ConteudoDoCapitulo =
@@ -118,6 +136,11 @@ export interface LeituraDoCapitulo {
   avisoDeRascunho: string | null;
   cabecalho: CabecalhoDoCapitulo;
   conteudo: ConteudoDoCapitulo;
+  /** Modelo F (11/12/2026): o título da obra (barra de leitura) e "Episódio 2" / "Capítulo 1" (null em obra de capítulo único). */
+  tituloDaObra: string;
+  rotuloDoNumero: string | null;
+  /** Modelo F: a lista de episódios das obras em vídeo (embaixo do vídeo e na barra), na ordem; vazia nos outros formatos. */
+  episodios: EpisodioDaLista[];
   /** A seção de comentários (src/lib/comentarios.ts); null = nenhuma (a caixinha de baixo fica vazia, como no site atual). */
   comentarios: SecaoDeComentarios | null;
   /** O texto do autor tem uma carta que vira (.flip-card)? Então a página leva o script dela. */
@@ -176,7 +199,7 @@ export function avisoDoCapitulo(nota: Translatable | undefined, lang: Lang): str
   return texto && texto.trim() ? texto : null;
 }
 
-export function cabecalhoDoCapitulo(obra: ObraParaLer, lang: Lang, p: PaginaDoCapitulo): CabecalhoDoCapitulo {
+export function cabecalhoDoCapitulo(obra: ObraParaLer, lang: Lang, p: PaginaDoCapitulo, dataDoCapitulo?: string): CabecalhoDoCapitulo {
   const unico = obra.data.oneshot === true;
   const logo = logoDaObra(obra, lang);
   return {
@@ -186,7 +209,17 @@ export function cabecalhoDoCapitulo(obra: ObraParaLer, lang: Lang, p: PaginaDoCa
     classeDoTitulo: unico && logo ? "sr-only" : "chapter-title",
     data: p.data,
     aviso: avisoDoCapitulo(obra.data.chapter_note, lang),
+    meta: metaDoCapitulo(obra, lang, dataDoCapitulo ?? p.data?.iso),
+    capa: p.formato === "prose" ? capaDaObra(obra, lang) || null : null,
   };
+}
+
+/** Modelo F: "2025 · Conto" (o ano da data do capítulo e o tipo da obra; o que faltar some). */
+export function metaDoCapitulo(obra: ObraParaLer, lang: Lang, data: string | undefined): string {
+  const ano = /^(\d{4})-/.exec(data ?? "")?.[1] ?? "";
+  const media = (obra.data as { media?: string | undefined }).media;
+  const tipo = media ? ROTULOS_DE_MIDIA[lang][media] ?? "" : "";
+  return [ano, tipo].filter(Boolean).join(" · ");
 }
 
 /** O miolo conforme o formato (quadrinho, vídeo ou prosa): build() linhas ~800–824. */
@@ -250,6 +283,7 @@ export function leiturasDaObra<C extends CapituloParaLer>(
         p.anterior && anterior ? { ...p.anterior, paginas: quantasPaginas(anterior) } : null,
         p.proximo ? { ...p.proximo, paginas: 0 } : null,
         p.url,
+        c.data.page_dots === true,
       );
     }
     return {
@@ -263,8 +297,21 @@ export function leiturasDaObra<C extends CapituloParaLer>(
       alternativas: comNulos(alternativasDoCapitulo(obra.data._origem.slug, p.pasta, listadosPorIdioma)),
       classeDoCorpo: `reader reader-${tipoDaObra(obra)}`,
       avisoDeRascunho: c.data.draft === true ? t(lang, "draft") : null,
-      cabecalho: cabecalhoDoCapitulo(obra, lang, p),
+      cabecalho: cabecalhoDoCapitulo(obra, lang, p, c.data.date),
       conteudo,
+      tituloDaObra: tituloDaObra(obra, lang),
+      rotuloDoNumero: obra.data.oneshot === true ? null : `${tk(lang, "chapter", obra.data.kind)} ${numeroDoCapitulo(c)}`,
+      episodios:
+        conteudo.formato === "video" && obra.data.oneshot !== true
+          ? doIdioma.listados.map((x) => ({
+              url: urlDoCapitulo(x),
+              titulo: tituloDoCapitulo(x, obra),
+              rotulo: `${tk(lang, "chapter", obra.data.kind)} ${numeroDoCapitulo(x)}`,
+              youtube: (x.data as { youtube?: string | undefined }).youtube ?? "",
+              id: `works/${slug}/${x.data._origem.capitulo}`,
+              atual: x === c,
+            }))
+          : [],
       comentarios: ferramentas.comentarios(lang, p.idDosComentarios),
       temCartaQueVira: usaClasse(nota, "flip-card"),
       temPostsAlternados: usaClasse(nota, "embed-alt"),

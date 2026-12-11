@@ -1,0 +1,96 @@
+---
+// Modelo F (11/12/2026, pedido do autor): a lista de episódios das obras em vídeo (Luz & Sangue), embaixo do vídeo. Cada episódio com a
+// miniatura do YouTube, o número e o título; o atual fica marcado. O <script> guarda neste navegador o episódio aberto (o marca-página do
+// vídeo, na mesma chave dos textos) e escreve "Assistindo agora" / "Visto" em cada um. Quem chega pela capa ou pelo "Continuar lendo"
+// com `?retomar` vê o aviso "Você parou no Episódio 2 · Ir ao início".
+import type { EpisodioDaLista } from "../lib/leitura";
+import type { Lang } from "../lib/config";
+import "../styles/marcador.css";
+
+interface Props {
+  episodios: EpisodioDaLista[];
+  lang: Lang;
+}
+
+const { episodios, lang } = Astro.props;
+const T = lang === "pt" ? { titulo: "Episódios", agora: "Assistindo agora", visto: "Visto" } : { titulo: "Episodes", agora: "Watching now", visto: "Watched" };
+---
+
+<section class="episodios" data-agora={T.agora} data-visto={T.visto} data-primeiro={episodios[0]?.url}><h2>{T.titulo}</h2><div class="ep-grade">{episodios.map((e) => <a class="ep" href={e.url} aria-current={e.atual ? "page" : undefined} data-id={e.id} data-rotulo={e.rotulo}><span class="ep-miniatura">{e.youtube ? <img src={`https://i.ytimg.com/vi/${e.youtube}/mqdefault.jpg`} alt="" loading="lazy" referrerpolicy="no-referrer" /> : <span class="ep-sem-imagem"></span>}<svg class="ep-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg><span class="ep-visto" hidden><span></span></span></span><span class="ep-texto"><span class="ep-num">{e.rotulo}</span><span class="ep-titulo">{e.titulo}</span><span class="ep-status"></span></span></a>)}</div></section>
+
+<script>
+  import { CHAVE_DAS_MARCAS, lerMarcas, textosDoIdioma } from "../scripts/marcaPagina/regras";
+  import { mostrarAviso } from "../scripts/marcaPagina/desenhos";
+  const secao = document.querySelector<HTMLElement>(".episodios");
+  if (secao) {
+    const eps = [...secao.querySelectorAll<HTMLAnchorElement>(".ep")];
+    const atual = eps.find((e) => e.getAttribute("aria-current") === "page");
+    let marcas: ReturnType<typeof lerMarcas> = {};
+    try {
+      marcas = lerMarcas(localStorage.getItem(CHAVE_DAS_MARCAS));
+    } catch {
+      /* sem armazenamento */
+    }
+    // o episódio aberto vira o marca-página da obra
+    if (atual?.dataset["id"]) {
+      marcas[atual.dataset["id"]] = { p: 0, f: 0, t: Date.now(), g: Math.round(((eps.indexOf(atual) + 1) / eps.length) * 1000) / 1000 };
+      try {
+        localStorage.setItem(CHAVE_DAS_MARCAS, JSON.stringify(marcas));
+      } catch {
+        /* sem armazenamento */
+      }
+    }
+    for (const e of eps) {
+      const status = e.querySelector<HTMLElement>(".ep-status");
+      const visto = e.querySelector<HTMLElement>(".ep-visto");
+      if (e === atual) {
+        if (status) status.textContent = secao.dataset["agora"] ?? "";
+      } else if (e.dataset["id"] && marcas[e.dataset["id"]]) {
+        if (status) status.textContent = secao.dataset["visto"] ?? "";
+        if (visto) visto.hidden = false;
+      }
+    }
+    // chegou com ?retomar (a capa ou o "Continuar lendo" levaram ao episódio do marca-página): o aviso, e o endereço fica limpo
+    if (new URLSearchParams(location.search).has("retomar")) {
+      history.replaceState(null, "", location.pathname + location.hash);
+      const T = textosDoIdioma(document.documentElement.lang || "pt");
+      const primeiro = secao.dataset["primeiro"];
+      if (atual && primeiro && atual.getAttribute("href") !== primeiro) {
+        const inicio = document.createElement("a");
+        inicio.href = primeiro;
+        inicio.className = "mp-aviso-link";
+        inicio.textContent = T.inicio;
+        mostrarAviso(T.parouNoEpisodio(atual.dataset["rotulo"] ?? ""), inicio);
+      }
+    }
+  }
+</script>
+
+<style is:global>
+  @layer site {
+    .episodios { margin: 1.8rem 0 0; padding-top: 1.3rem; border-top: 1px solid var(--linha); }
+    .episodios h2 { margin: 0 0 .8rem; font-size: 1.6rem; }
+    .ep-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .ep { display: flex; gap: 14px; align-items: center; padding: 10px; border-radius: 14px; background: var(--superficie); border: 1px solid var(--linha); color: inherit; text-decoration: none; }
+    .ep:hover { box-shadow: 0 0 12px #00e9fd66; color: inherit; }
+    .ep[aria-current="page"] { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+    .ep-miniatura { position: relative; flex: none; width: 160px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; display: grid; place-items: center;
+      background: radial-gradient(120% 95% at 28% 22%, #3b2b57 0%, #1c1429 60%, #0d0914 100%); }
+    .ep-miniatura img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ep-play { position: relative; width: 26px; height: 26px; fill: #ffffffcc; filter: drop-shadow(0 1px 4px #0008); }
+    .ep-visto { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #ffffff40; }
+    .ep-visto[hidden] { display: none; }
+    .ep-visto > span { display: block; width: 100%; height: 100%; background: var(--cyan); }
+    .ep-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .ep-num { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); }
+    .ep-titulo { font: 600 1.2rem/1.1 var(--font-head); color: var(--green); }
+    .ep-status { font-size: .8rem; color: var(--muted); }
+    .ep-status:empty { display: none; }
+    .mp-aviso-link { height: 36px; padding: 0 12px; border-radius: 999px; background: #2ee0b029; color: var(--mint); font-weight: 600; display: flex; align-items: center; text-decoration: none; }
+    @media (max-width: 700px) {
+      .ep-grade { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .ep-miniatura { width: 120px; }
+      .ep-titulo { font-size: 1.05rem; }
+    }
+  }
+</style>

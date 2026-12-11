@@ -134,7 +134,9 @@ describe("segurança: o código que vai para o navegador", () => {
   test("regras.ts não importa nada; index.ts só importa as regras, a conexão compartilhada e o ícone; ninguém lê src/lib nem o config.json", () => {
     const imports = (a: string) => [...ler(a).matchAll(/\bimport\b[^"']*["']([^"']+)["']/g)].map((m) => m[1]);
     expect(imports("src/scripts/marcaPagina/regras.ts")).toEqual([]);
-    expect(imports("src/scripts/marcaPagina/index.ts").sort()).toEqual(["../../assets/marca-pagina/hc-branco.png?url", "../supabase/cliente", "./regras"]);
+    expect(imports("src/scripts/marcaPagina/index.ts").sort()).toEqual(["../../assets/marca-pagina/hc-branco.png?url", "../supabase/cliente", "./desenhos", "./regras"]);
+    // Modelo F: os desenhos (SVG por createElementNS) também não importam nada
+    expect(imports("src/scripts/marcaPagina/desenhos.ts")).toEqual([]);
     expect(imports("src/scripts/supabase/cliente.ts")).toEqual(["@supabase/supabase-js"]);
   });
   test("o marca-página só fala com a tabela bookmarks", () => {

@@ -32,7 +32,7 @@ const DIRECOES = ["prev", "next"] as const;
 ---
 
 {/* Atenção às quebras de linha: o HTML sai exatamente como está escrito (compressHTML: false). */}
-<section class="reader-box paper story-order" data-story-order data-ordem={b.ordemInicial} aria-labelledby={ID_DO_TITULO} style={`--so-em:${b.emDosRotulos};--so-em-1:${b.emDoMaiorRotulo}`}><div class="so-top"><p class="so-title" id={ID_DO_TITULO}>{b.titulo}</p><div class="so-pick"><span class="so-valor" aria-hidden="true">{nomeDaInicial}</span><select class="so-select" aria-labelledby={ID_DO_TITULO} disabled>{b.opcoes.map((o) => <option value={o.valor} selected={o.valor === b.ordemInicial}>{o.rotulo}</option>)}</select></div></div>{ORDENS.map((ordem) => <div class="so-order" data-ordem={ordem} hidden={ordem !== b.ordemInicial}>{DIRECOES.map((direcao) => { const lado = direcao === "prev" ? b.listas[ordem].anterior : b.listas[ordem].proximo; return lado ? <LadoDaOrdem lado={lado} direcao={direcao} /> : <span class={`so-lugar ${direcao}`} aria-hidden="true"><span class="so-art"></span><span class="so-label">&nbsp;<svg class="so-arrow" viewBox="0 0 120 14"></svg></span></span>; })}{b.listas[ordem].foraDaOrdem && <p class="so-note">{b.avisosDeForaDaOrdem[ordem]}</p>}</div>)}</section>
+<section class="reader-box paper story-order" data-story-order data-ordem={b.ordemInicial} aria-labelledby={ID_DO_TITULO} style={`--so-em:${b.emDosRotulos};--so-em-1:${b.emDoMaiorRotulo}`}><div class="so-top"><p class="so-title" id={ID_DO_TITULO}>{b.titulo}</p><div class="so-pick"><span class="so-valor" aria-hidden="true">{nomeDaInicial}</span><select class="so-select" aria-labelledby={ID_DO_TITULO} disabled>{b.opcoes.map((o) => <option value={o.valor} selected={o.valor === b.ordemInicial}>{o.rotulo}</option>)}</select></div><div class="so-botoes" role="group" aria-labelledby={ID_DO_TITULO}>{b.opcoes.map((o) => <button type="button" class="so-botao" data-ordem={o.valor} aria-pressed={o.valor === b.ordemInicial ? "true" : "false"} disabled>{o.rotulo}</button>)}</div></div>{ORDENS.map((ordem) => <div class="so-order" data-ordem={ordem} hidden={ordem !== b.ordemInicial}>{DIRECOES.map((direcao) => { const lado = direcao === "prev" ? b.listas[ordem].anterior : b.listas[ordem].proximo; return lado ? <LadoDaOrdem lado={lado} direcao={direcao} /> : <span class={`so-lugar ${direcao}`} aria-hidden="true"><span class="so-art"></span><span class="so-label">&nbsp;<svg class="so-arrow" viewBox="0 0 120 14"></svg></span></span>; })}{b.listas[ordem].foraDaOrdem && <p class="so-note">{b.avisosDeForaDaOrdem[ordem]}</p>}</div>)}</section>
 
 <script>
   import "../scripts/ordem/index";
@@ -63,6 +63,18 @@ const DIRECOES = ["prev", "next"] as const;
     .so-select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; font: inherit; cursor: pointer; appearance: none; }
     .so-select:disabled { cursor: default; }
     .so-pick:has(.so-select:focus-visible) { outline: 3px solid var(--teal); outline-offset: 4px; border-radius: 8px; }
+    /* Modelo F (11/12/2026, pedido do autor): no lugar do menu, dois botões (Cronológica | Lançamento). O <select> continua no HTML,
+       escondido: é nele que o script guarda a escolha (os botões só o mudam). A caixa fica de papel nos dois temas. */
+    .so-pick { display: none; }
+    .so-botoes { display: inline-flex; gap: 3px; margin-top: .45rem; padding: 3px; border-radius: 999px; background: #135c481a; pointer-events: auto; }
+    .so-botao { border: 0; border-radius: 999px; padding: .45rem 1rem; background: transparent; color: var(--green); font: 600 clamp(.85rem, 1.6vw, 1rem) var(--font-text); white-space: nowrap; cursor: pointer; }
+    .so-botao[aria-pressed="true"] { background: var(--green); color: #fff; box-shadow: 0 2px 6px #0003; }
+    .so-botao:disabled { cursor: default; }
+    .so-botao:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+    :root[data-tema="escuro"] .reader-box.story-order {
+      --sheet: #ececec; --paper: url("/Backgrounds/paper-texture.avif"); --green: #135c48; --teal: #25737a; --ink: #14101c; --muted: #5b5468;
+      color-scheme: light; color: var(--green);
+    }
 
     /* (T17i) capítulo de QUADRINHO: a regra `.reader-comic .reader-box:first-of-type` do Leitor (a folha escura das páginas) pegava este
        bloco, que é a primeira <section> da página: ele ficava roxo-noite, com o rótulo verde quase invisível e outra margem (e a caixa de

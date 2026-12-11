@@ -40,6 +40,8 @@ export interface SetaDoFolheador {
 
 export interface Folheador {
   total: number;
+  /** Modelo F (11/12/2026): bolinhas no lugar das runas (capítulo com `page_dots: true`): cheia = já lida, maior = a atual. */
+  bolinhas: boolean;
   /** O nome da fileira de runas ("Páginas do capítulo"). */
   rotuloDasRunas: string;
   runas: RunaDaPagina[];
@@ -64,8 +66,10 @@ export function glifoDaRuna(runa: string): string {
  * para a mensagem de erro. ERRO (o build pára) se o capítulo não tiver exatamente uma página por runa: o autor combinou que todo
  * capítulo tem o mesmo número de páginas, e uma runa sobrando (ou faltando) seria um capítulo pela metade sem ninguém perceber.
  */
-export function folheadorDoCapitulo(lang: Lang, runas: readonly string[] | undefined, paginas: number, anterior: CapituloVizinho | null, proximo: CapituloVizinho | null, onde: string): Folheador | null {
+export function folheadorDoCapitulo(lang: Lang, runas: readonly string[] | undefined, paginas: number, anterior: CapituloVizinho | null, proximo: CapituloVizinho | null, onde: string, bolinhas = false): Folheador | null {
   if (!runas) return null;
+  // Modelo F: com bolinhas (capítulo com `page_dots: true`), uma bolinha por página, quantas forem (o 1º capítulo da Beira, ~40 páginas)
+  if (bolinhas) runas = Array.from({ length: paginas }, () => "");
   if (paginas !== runas.length) {
     throw new Error(`${onde}: o capítulo tem ${paginas} página(s), mas o work.json → page_runes tem ${runas.length} runa(s). O leitor página a página precisa de uma runa por página (confira o pages/pages_glob do capítulo e a lista page_runes).`);
   }
@@ -75,6 +79,7 @@ export function folheadorDoCapitulo(lang: Lang, runas: readonly string[] | undef
   const inicial = setasDaPagina(1, paginas, { capituloAnterior, proximoCapitulo, paginaAnterior: t.paginaAnterior, proximaPagina: t.proximaPagina });
   return {
     total: paginas,
+    bolinhas,
     rotuloDasRunas: t.runas,
     runas: runas.map((runa, i) => ({ numero: i + 1, runa: glifoDaRuna(runa), href: fragmentoDaPagina(i + 1), rotulo: rotuloDaPagina(t.pagina, i + 1, paginas) })),
     anterior: { inicial: inicial.anterior, rotuloDaPagina: t.paginaAnterior, capitulo: capituloAnterior },

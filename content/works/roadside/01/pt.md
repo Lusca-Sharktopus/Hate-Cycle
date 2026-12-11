@@ -6,4 +6,6 @@ title: A Garotinha dos Olhos Vermelhos
 pages:
   - comics/roadside/01/01.png
 pages_glob: comics/provisorio/pagina placeholder [2-8].png
+# Modelo F (11/12/2026, pedido do autor): bolinhas no lugar das runas d'A Força, uma por página (o capítulo deve ter ~40).
+page_dots: true
 ---

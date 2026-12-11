@@ -20,6 +20,8 @@ import Comentarios from "./Comentarios.astro";
 import Folheador from "./Folheador.astro";
 import JanelaDoJogo from "./JanelaDoJogo.astro";
 import MarcaPagina from "./MarcaPagina.astro";
+import BarraDeLeitura from "./BarraDeLeitura.astro";
+import ListaDeEpisodios from "./ListaDeEpisodios.astro";
 import Pager from "./Pager.astro";
 import PostsAlternados from "./PostsAlternados.astro";
 import ProximaHistoria from "./ProximaHistoria.astro";
@@ -36,13 +38,15 @@ const c = l.conteudo;
 ---
 
 {c.formato === "prose" && <div class="reader-box paper">{l.avisoDeRascunho && <p class="draft-banner">{l.avisoDeRascunho}</p>}<CabecalhoDoCapitulo cabecalho={l.cabecalho} />{c.jogo && <JanelaDoJogo jogo={c.jogo} />}<div class={c.fonteTimes ? "prose story font-times" : "prose story"}><Fragment set:html={textoDoAutor(c.nota)} /></div>{c.paginador && <Pager paginador={c.paginador} />}</div>}
-{c.formato === "video" && <div class="reader-box paper">{l.avisoDeRascunho && <p class="draft-banner">{l.avisoDeRascunho}</p>}<CabecalhoDoCapitulo cabecalho={l.cabecalho} />{c.lados ? <div class="player-row">{c.lados.anterior ? <a class="side-btn prev" rel="prev" href={c.lados.anterior.url} title={c.lados.anterior.rotulo} aria-label={c.lados.anterior.rotulo}><Seta direcao="prev" /></a> : <span class="side-btn prev ghost"></span>}<div class="video-wrapper"><iframe src={`https://www.youtube.com/embed/${c.youtube}`} allowfullscreen title={c.tituloDoVideo}></iframe></div>{c.lados.proximo ? <a class="side-btn next" rel="next" href={c.lados.proximo.url} title={c.lados.proximo.rotulo} aria-label={c.lados.proximo.rotulo}><Seta direcao="next" /></a> : <span class="side-btn next ghost"></span>}</div> : <div class="video-wrapper"><iframe src={`https://www.youtube.com/embed/${c.youtube}`} allowfullscreen title={c.tituloDoVideo}></iframe></div>}{c.nota && <div class="prose"><Fragment set:html={textoDoAutor(c.nota)} /></div>}{c.paginador && <Pager paginador={c.paginador} />}</div>}
-{c.formato === "comic" && <div class="reader-box">{l.avisoDeRascunho && <p class="draft-banner">{l.avisoDeRascunho}</p>}<CabecalhoDoCapitulo cabecalho={l.cabecalho} />{c.paginador && <Pager paginador={c.paginador} />}{c.folheador ? <Folheador folheador={c.folheador} paginas={c.paginas} /> : <div class="comic">{c.paginas.map((p) => <img src={assetUrl(p.arquivo)} alt={p.alt} loading="lazy" />)}</div>}{c.nota && <div class="author-note prose"><Fragment set:html={textoDoAutor(c.nota)} /></div>}{c.paginador && <Pager paginador={c.paginador} />}</div>}
+{c.formato === "video" && <div class="reader-box paper">{l.avisoDeRascunho && <p class="draft-banner">{l.avisoDeRascunho}</p>}<CabecalhoDoCapitulo cabecalho={l.cabecalho} numero={l.rotuloDoNumero} />{c.lados ? <div class="player-row">{c.lados.anterior ? <a class="side-btn prev" rel="prev" href={c.lados.anterior.url} title={c.lados.anterior.rotulo} aria-label={c.lados.anterior.rotulo}><Seta direcao="prev" /></a> : <span class="side-btn prev ghost"></span>}<div class="video-wrapper"><iframe src={`https://www.youtube.com/embed/${c.youtube}`} allowfullscreen title={c.tituloDoVideo}></iframe></div>{c.lados.proximo ? <a class="side-btn next" rel="next" href={c.lados.proximo.url} title={c.lados.proximo.rotulo} aria-label={c.lados.proximo.rotulo}><Seta direcao="next" /></a> : <span class="side-btn next ghost"></span>}</div> : <div class="video-wrapper"><iframe src={`https://www.youtube.com/embed/${c.youtube}`} allowfullscreen title={c.tituloDoVideo}></iframe></div>}{c.youtube && <div class="ep-acoes"><a class="ep-youtube" href={`https://www.youtube.com/watch?v=${c.youtube}`} target="_blank" rel="noopener noreferrer">{l.lang === "pt" ? "Assista no YouTube" : "Watch on YouTube"}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg></a></div>}{c.nota && <div class="prose"><Fragment set:html={textoDoAutor(c.nota)} /></div>}{l.episodios.length > 1 && <ListaDeEpisodios episodios={l.episodios} lang={l.lang} />}{c.paginador && <Pager paginador={c.paginador} />}</div>}
+{c.formato === "comic" && <div class="reader-box">{l.avisoDeRascunho && <p class="draft-banner">{l.avisoDeRascunho}</p>}<CabecalhoDoCapitulo cabecalho={l.cabecalho} numero={l.rotuloDoNumero} />{c.paginador && <Pager paginador={c.paginador} />}{c.folheador ? <Folheador folheador={c.folheador} paginas={c.paginas} /> : <div class="comic">{c.paginas.map((p) => <img src={assetUrl(p.arquivo)} alt={p.alt} loading="lazy" />)}</div>}{c.nota && <div class="author-note prose"><Fragment set:html={textoDoAutor(c.nota)} /></div>}{c.paginador && <Pager paginador={c.paginador} />}</div>}
 {ordem && <ProximaHistoria bloco={ordem} />}
 <div class="reader-box paper slim">{l.comentarios && <Comentarios secao={l.comentarios} />}</div>
 {l.temCartaQueVira && <CartaQueVira />}
 {l.temPostsAlternados && <PostsAlternados />}
 {c.formato === "prose" && <MarcaPagina />}
+{c.formato === "prose" && <BarraDeLeitura titulo={l.tituloDaObra} lang={l.lang} />}
+{c.formato === "video" && l.episodios.length > 1 && <BarraDeLeitura titulo={`${l.tituloDaObra} · ${l.rotuloDoNumero ?? ""}`} lang={l.lang} episodios={{ total: l.episodios.length, atual: l.episodios.findIndex((e) => e.atual) + 1 }} />}
 
 <style is:global>
   @layer site {
@@ -64,7 +68,7 @@ const c = l.conteudo;
     .chapter-title { text-align: center; font-size: clamp(1.25rem, 2.6vw, 1.6rem); margin-bottom: 1rem; }
     hr.thin { width: 80%; border: 0; border-top: 1px solid #0003; margin: 0 auto 2rem; }
     .reader .prose { max-width: none; }
-    .story { font-size: 1.04rem; line-height: 1.9; color: #0e0e0e; }
+    .story { font-size: calc(1.04rem * var(--tamanho, 1)); line-height: 1.9; color: #0e0e0e; }
     .story p { margin: 0 0 1.15em; text-align: justify; }
     .story figure img { display: block; margin: 1.5rem auto; }
 
@@ -107,7 +111,7 @@ const c = l.conteudo;
     }
 
     /* ── fonte de leitura "times" (work.json → reading_font): Ossos do Ofício e Pederneira ── */
-    .story.font-times { font-family: "Times New Roman", Times, serif; font-size: 1.08rem; line-height: 1.7; }
+    .story.font-times { font-family: "Times New Roman", Times, serif; font-size: calc(1.08rem * var(--tamanho, 1)); line-height: 1.7; }
     .story.font-times p { margin: 0; }          /* sem espaço entre parágrafos (Ossos do Ofício e Pederneira) */
     .reader-comic .title-image { filter: invert(1); }   /* logo preta continua legível no fundo escuro das HQs */
 
@@ -116,5 +120,24 @@ const c = l.conteudo;
        antes do título: CabecalhoDoCapitulo.astro); no quadrinho de rolagem (fundo roxo-noite) ela fica clara. Só no Astro. */
     .chapter-note { text-align: center; margin: -.6rem 0 1rem; }
     .reader-comic .reader-box:first-of-type:not(:has(> .folheador)) hr.thin { border-top-color: #fff3; }
+
+    /* ── Modelo F: tema escuro ──
+       O texto fica claro na folha roxo-noite. Capítulo cujo texto do autor traz COR própria (o sonho de Ossos do Ofício, em #111012)
+       continua no papel claro, com o texto escuro: tipografia é narrativa e a cor dele só funciona no papel. */
+    :root[data-tema="escuro"] .story { color: var(--ink); }
+    :root[data-tema="escuro"] hr.thin { border-top-color: #fff3; }
+    :root[data-tema="escuro"] .reader-box.paper:has(.story [style*="color"]) {
+      --sheet: #ececec; --paper: url("/Backgrounds/paper-texture.avif"); --ink: #14101c; --muted: #5b5468; --green: #135c48; --teal: #25737a;
+      color: var(--ink); color-scheme: light;
+    }
+    :root[data-tema="escuro"] .reader-box.paper:has(.story [style*="color"]) .story { color: #0e0e0e; }
+    :root[data-tema="escuro"] .reader-box.paper:has(.story [style*="color"]) .title-image:not(.cap-heroi-logo) { filter: none; }
+    :root[data-tema="escuro"] .reader-box.paper:has(.story [style*="color"]) hr.thin { border-top-color: #0003; }
+
+    /* Modelo F: "Assista no YouTube" embaixo do vídeo */
+    .ep-acoes { display: flex; justify-content: flex-end; margin: 1rem 0 0; }
+    .ep-youtube { height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--green); display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 600; color: var(--green); text-decoration: none; white-space: nowrap; }
+    .ep-youtube:hover { box-shadow: 0 0 10px var(--cyan); color: var(--green); }
+    .ep-youtube svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
   }
 </style>

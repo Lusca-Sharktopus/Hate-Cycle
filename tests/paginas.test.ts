@@ -824,15 +824,17 @@ describe("T17d: as três obras novas só existem na prévia; o leitor página a 
     }
   }, 240_000);
 
-  test("prévia: cada capítulo da Beira de Estrada tem o leitor página a página com as Oito Runas d'A Força, e o ID dos comentários de sempre", () => {
+  test("prévia: cada capítulo da Beira de Estrada tem o leitor página a página (no 01 com bolinhas, no 02 com as Oito Runas d'A Força), e o ID dos comentários de sempre", () => {
     const dir = segundaConstrucao();
     for (const lang of ["pt", "en"] as const) {
       for (const cap of ["01", "02"]) {
         const url = `/${lang}/works/roadside/${cap}/`;
         const html = readFileSync(join(dir, url.slice(1), "index.html"), "utf8");
         expect(html.match(/<div class="folheador" data-folheador data-total="8">/g), url).toHaveLength(1);
-        const runas = [...html.matchAll(/<a class="fl-runa" href="#p(\d)"[^>]*?( aria-current="page")?><span aria-hidden="true">([^<]+)<\/span><\/a>/g)];
-        expect(runas.map((m) => m[3]).join(" "), url).toBe("ᚣ 弓 ♐︎ ᚸ エ ꑭ ⼒ Ⱝ");
+        const runas = [...html.matchAll(/<a class="fl-runa" href="#p(\d)"[^>]*?( aria-current="page")?><span aria-hidden="true">([^<]*)<\/span><\/a>/g)];
+        // Modelo F (11/12/2026, pedido do autor): no capítulo 01, bolinhas no lugar das runas (page_dots: true); o 02 segue com as runas
+        expect(runas.map((m) => m[3]).join(" "), url).toBe(cap === "01" ? "       " : "ᚣ 弓 ♐︎ ᚸ エ ꑭ ⼒ Ⱝ");
+        expect(html.includes('class="fl-runas fl-bolinhas"'), url).toBe(cap === "01");
         expect(runas.map((m) => !!m[2]), url).toEqual([true, false, false, false, false, false, false, false]);
         // as 8 páginas, na ordem, com as versões leves (T17) nas que pesam mais de 30 KB: desde 28/10 a 1ª do capítulo 01 é a de verdade
         // (comics/roadside/01/01.png); o resto continua provisório
