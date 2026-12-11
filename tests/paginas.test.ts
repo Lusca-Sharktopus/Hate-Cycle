@@ -847,7 +847,12 @@ describe("T17d: as três obras novas só existem na prévia; o leitor página a 
         if (cap === "01") expect(html, url).toContain('<a class="side-btn prev fl-seta ghost" aria-hidden="true"');
         else expect(html, url).toContain(`<a class="side-btn prev fl-seta" href="/${lang}/works/roadside/01/#p8"`);
         expect(html, url).toContain(cap === "01" ? `data-capitulo="/${lang}/works/roadside/02/#p1"` : `data-rotulo-pagina="${lang === "pt" ? "Próxima página" : "Next page"}">`);
-        expect(html.match(/<script type="module">(?:(?!<\/script>)[\s\S])*\[data-folheador\](?:(?!<\/script>)[\s\S])*<\/script>/g), `${url}: o script do leitor, uma vez`).toHaveLength(1);
+        // Modelo F (11/12/2026): com o marca-página do quadrinho o script cresceu e pode sair num arquivo /_astro/Folheador…js em vez de dentro da página
+        const scriptsDoLeitor = [
+          ...(html.match(/<script type="module">(?:(?!<\/script>)[\s\S])*\[data-folheador\](?:(?!<\/script>)[\s\S])*<\/script>/g) ?? []),
+          ...(html.match(/<script type="module" src="\/_astro\/Folheador\.astro_astro_type_script_index_0_lang\.[\w-]+\.js"><\/script>/g) ?? []),
+        ];
+        expect(scriptsDoLeitor, `${url}: o script do leitor, uma vez`).toHaveLength(1);
       }
     }
   }, 240_000);
