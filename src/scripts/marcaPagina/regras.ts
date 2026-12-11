@@ -18,8 +18,39 @@ export interface Bloco {
   altura: number;
 }
 
-/** Os marca-páginas guardados no navegador: { "works/<obra>/<capítulo>": { p, f, t } } (t = quando, em ms). */
-export type MarcasDoNavegador = Record<string, { p: number; f: number; t: number }>;
+/**
+ * Os marca-páginas guardados no navegador: { "works/<obra>/<capítulo>": { p, f, t, g? } } (t = quando, em ms;
+ * g = Modelo F, 11/12/2026: quanto do capítulo fica acima do marcador, de 0 a 1, para a barrinha do "Continuar lendo" e das capas).
+ */
+export type MarcasDoNavegador = Record<string, { p: number; f: number; t: number; g?: number }>;
+
+/** Modelo F: as histórias com o marca-página trancado neste navegador (o marcador para de seguir a rolagem): { "<obra>": true }. */
+export const CHAVE_DAS_TRANCADAS = "hc-marca-trancada";
+
+/** Lê as obras trancadas (texto do localStorage), ignorando o que estiver estragado. */
+export function lerTrancadas(texto: string | null): Record<string, true> {
+  if (!texto) return {};
+  try {
+    const bruto = JSON.parse(texto) as unknown;
+    if (!bruto || typeof bruto !== "object" || Array.isArray(bruto)) return {};
+    const saida: Record<string, true> = {};
+    for (const [obra, v] of Object.entries(bruto as Record<string, unknown>)) if (v === true && /^[a-z0-9-]+$/.test(obra)) saida[obra] = true;
+    return saida;
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * Modelo F: com o marcador destrancado, ele segue a leitura: fica na altura da linha que está a `linha` (0–1) da altura da tela,
+ * a partir do topo. Devolve a altura (px, do topo da área do texto) ou null se o texto ainda não começou ou já acabou na tela.
+ */
+export function alturaQueSegueALeitura(topoDoTexto: number, alturaDoTexto: number, alturaDaTela: number, linha = 0.35): number | null {
+  const y = alturaDaTela * linha - topoDoTexto;
+  if (y < 0) return 0;
+  if (y > alturaDoTexto) return alturaDoTexto;
+  return y;
+}
 
 export const CHAVE_DAS_MARCAS = "hc-marca-paginas";
 
@@ -76,7 +107,12 @@ export function lerMarcas(texto: string | null): MarcasDoNavegador {
     const saida: MarcasDoNavegador = {};
     for (const [id, v] of Object.entries(bruto as Record<string, unknown>)) {
       const a = ancoraValida(v);
-      if (a && /^works\/[a-z0-9-]+\/[0-9]{2,3}$/.test(id)) saida[id] = { p: a.paragrafo, f: a.fracao, t: Number((v as { t?: unknown }).t) || 0 };
+      if (a && /^works\/[a-z0-9-]+\/[0-9]{2,3}$/.test(id)) {
+        const marca: { p: number; f: number; t: number; g?: number } = { p: a.paragrafo, f: a.fracao, t: Number((v as { t?: unknown }).t) || 0 };
+        const g = Number((v as { g?: unknown }).g);
+        if ((v as { g?: unknown }).g !== undefined && Number.isFinite(g) && g >= 0 && g <= 1) marca.g = g;
+        saida[id] = marca;
+      }
     }
     return saida;
   } catch {

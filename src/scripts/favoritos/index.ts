@@ -134,13 +134,16 @@ export function iniciarFavoritos(secao: HTMLElement, cfg: ConfiguracaoDosFavorit
       if (!usuario) return abrirAviso(botao);
       if (obra) void alternar(obra);
     });
+    // Modelo F (11/12/2026): a capa mora numa .wc-capa (com o link da história e o resumo por cima); a estrela entra nela, no fim
+    const moldura = el.querySelector(":scope > .wc-capa");
     const capa = el.querySelector(":scope > img, :scope > .nocover");
-    if (capa) capa.after(janela);
+    if (moldura) moldura.appendChild(janela);
+    else if (capa) capa.after(janela);
     else el.prepend(janela);
     const c = { el, titulo, obra, botao, janela, runa, relogios: [] as number[] };
     // a capa pode virar um bloco liso se a imagem não carregar (WorkCard.astro): por isso a capa é procurada na hora
     const naCapa = (n: EventTarget | null) =>
-      n instanceof Node && (janela.contains(n) || n === el.querySelector(":scope > img, :scope > .nocover"));
+      n instanceof Node && (janela.contains(n) || n === el.querySelector(":scope > img, :scope > .nocover") || !!el.querySelector(":scope > .wc-capa")?.contains(n));
     el.addEventListener("pointerover", (e) => {
       if (naCapa(e.target) && !el.classList.contains("fav-ver")) revelar(c);
     });

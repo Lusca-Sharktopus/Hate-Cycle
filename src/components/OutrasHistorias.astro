@@ -14,4 +14,4 @@ interface Props {
 const { lang, cartoes } = Astro.props;
 ---
 
-{cartoes.length > 0 && <section class="stories-block"><h2>{t(lang, "other_stories")}</h2><p class="sub">{t(lang, "other_stories_sub")}</p><div class="works grid">{cartoes.map((c) => <WorkCard cartao={c} />)}</div></section>}
+{cartoes.length > 0 && <section class="stories-block"><h2>{t(lang, "other_stories")}</h2><p class="sub">{t(lang, "other_stories_sub")}</p><div class="works grid">{cartoes.map((c) => <WorkCard cartao={c} lang={lang} />)}</div></section>}

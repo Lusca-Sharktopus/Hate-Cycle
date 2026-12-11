@@ -86,9 +86,28 @@
     .layout > main.sheet { width: calc(100% - 2rem); margin: 0 auto; }
   }
 
+  /* Modelo F (11/12/2026): a faixa menta do cabeçalho original do autor ("design original do header"): menta translúcido no topo que some
+     para baixo, por cima das runas e por baixo do cabeçalho. No escuro, um brilho menta bem fraco. */
+  .faixa-topo {
+    position: absolute; left: 0; right: 0; top: 0; height: 230px; z-index: 0; pointer-events: none;
+    background: linear-gradient(to bottom, #00e1afc9 0, #00e1afc9 22%, #00e5a06b 52%, #00e8981f 80%, #00e89800 100%);
+  }
+  @media (max-width: 700px) { .faixa-topo { height: 160px; } }
+
   /* camadas: o conteúdo fica acima das runas do fundo (T07); o cabeçalho (z-index 5, no componente)
      fica acima do conteúdo para o menu suspenso não ser coberto. Escala completa: .claude/rules/estilos.md */
   main { position: relative; z-index: 1; }   /* o rodapé faz o mesmo no próprio componente */
+
+  /* ── tema escuro (Modelo F): o que os tokens sozinhos não resolvem ── */
+  :root[data-tema="escuro"] body { background: linear-gradient(to bottom, #2e2045 0, #1d1430 420px, #140e20 100%) no-repeat, #140e20; }
+  :root[data-tema="escuro"] .faixa-topo { background: linear-gradient(to bottom, #2ee0b04d 0, #2ee0b024 45%, #2ee0b000 100%); }
+  :root[data-tema="escuro"] .sheet { border: 1px solid #2ee0b02e; }
+  :root[data-tema="escuro"] :is(h1, h2, h3, .chapter-title) { text-shadow: 0 0 14px #2ee0b040; }
+  :root[data-tema="escuro"] .button { color: #1a1226; }
+  :root[data-tema="escuro"] .button:hover { background: #fff; color: #1a1226; }
+  :root[data-tema="escuro"] .button.ghost { background: transparent; color: var(--green); }
+  :root[data-tema="escuro"] .tag { color: #1a1226; }
+  :root[data-tema="escuro"] a:hover { color: #fff; }
 
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; scroll-behavior: auto !important; }

@@ -106,6 +106,9 @@ if (Astro.slots.has("depois-do-main")) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Modelo F (11/12/2026): tema claro/escuro escolhido no botão sol/lua do cabeçalho, guardado neste navegador ("hc-tema").
+         Roda antes de qualquer desenho, para a página não piscar no tema errado. -->
+    <script is:inline>try{var t=localStorage.getItem("hc-tema");if(t==="escuro"||t==="claro")document.documentElement.dataset.tema=t}catch(e){}</script>
     <title>{fullTitle}</title>
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="description" content={desc} />
@@ -130,6 +133,7 @@ if (Astro.slots.has("depois-do-main")) {
   </head>
   <body class={bodyClass}>
     <Runas seed={semente} />
+    <div class="faixa-topo" aria-hidden="true"></div>
     <Abertura parte="corpo" />
     <a class="skip" href="#main">Skip to content</a>
     <Header lang={lang} alternates={paraOSeletor} menuMinimo={menuMinimo} />

@@ -29,4 +29,4 @@ const configuracaoDosFavoritos = favoritosDaPagina(
 );
 ---
 
-<section class="stories-block"><h2>{t(lang, "hate_stories")}</h2><div class="stories-head"><p class="sub">{t(lang, "hate_stories_sub")}</p><SeletorDeHistorias lang={lang} dados={seletor} idDaGrade={ID_DA_GRADE} /></div><div class="works grid" id={ID_DA_GRADE}>{cartoes.map((c) => <WorkCard cartao={c} />)}</div><p class="no-results" hidden>{t(lang, "search_none")}</p></section>{configuracaoDosFavoritos && <Favoritos configuracao={configuracaoDosFavoritos} />}
+<section class="stories-block"><h2>{t(lang, "hate_stories")}</h2><div class="stories-head"><p class="sub">{t(lang, "hate_stories_sub")}</p><SeletorDeHistorias lang={lang} dados={seletor} idDaGrade={ID_DA_GRADE} /></div><div class="works grid" id={ID_DA_GRADE}>{cartoes.map((c) => <WorkCard cartao={c} lang={lang} />)}</div><p class="no-results" hidden>{t(lang, "search_none")}</p></section>{configuracaoDosFavoritos && <Favoritos configuracao={configuracaoDosFavoritos} />}

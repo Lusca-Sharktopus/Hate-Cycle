@@ -18,7 +18,10 @@ const { pagina: p } = Astro.props;
 const semScript = "<style>.news-item[hidden]{display:block}</style>";
 ---
 
-<div class="wrap block news-wrap"><h1>{p.titulo}</h1><div class="news-tools"><input type="search" class="news-search" placeholder={p.busca.placeholder} aria-label={p.busca.placeholder} autocomplete="off" /></div><div class="news-list">{p.linhas.map((n) => <article class="news-item" hidden={n.escondidaNoInicio} data-search={n.busca}><time>{n.data}</time><h2>{n.titulo}</h2><div class="news-body">{n.miniatura && <a class="news-thumb" href={n.url} tabindex="-1" aria-hidden="true"><img src={assetUrl(n.miniatura)} alt="" loading="lazy" /></a>}<div class="news-text">{n.tags.length > 0 && <div class="chips">{n.tags.map((tag) => <span class="tag">{tag}</span>)}</div>}{n.corte ? <p>{n.corte.inicio}<span class="news-fade">{n.corte.fim}</span> <a class="more" href={n.url}>…{p.rotuloDoLink}</a></p> : <p>{n.resumo} <a class="more" href={n.url}>{p.rotuloDoLink}</a></p>}</div></div></article>)}</div><p class="news-none" hidden>{p.busca.semResultados}</p><nav class="pagination" aria-label={p.paginacao.rotulo} data-prev={p.paginacao.anterior} data-next={p.paginacao.proximo} data-per={p.paginacao.porPagina}></nav><noscript set:html={semScript}></noscript></div>
+{/* Modelo F (11/12/2026): cada notícia é um cartão (imagem em cima, etiquetas, título, data e resumo), em grade de duas colunas, e a lista
+     se separa por mês (os títulos dos meses e o destaque — a primeira notícia da página, grande, com o título por cima da imagem — o
+     <script> daqui põe a cada desenho, porque dependem da página e da busca). */}
+<div class="wrap block news-wrap"><h1>{p.titulo}</h1><div class="news-tools"><input type="search" class="news-search" placeholder={p.busca.placeholder} aria-label={p.busca.placeholder} autocomplete="off" /></div><div class="news-list">{p.linhas.map((n) => <article class="news-item" hidden={n.escondidaNoInicio} data-search={n.busca} data-mes={n.mes}><a class="news-thumb" href={n.url} tabindex="-1" aria-hidden="true">{n.miniatura ? <img src={assetUrl(n.miniatura)} alt="" loading="lazy" /> : <span class="news-sem-imagem"></span>}</a><div class="news-text">{n.tags.length > 0 && <div class="chips">{n.tags.map((tag) => <span class="tag">{tag}</span>)}</div>}<h2><a href={n.url}>{n.titulo}</a></h2><time>{n.data}</time>{n.corte ? <p>{n.corte.inicio}<span class="news-fade">{n.corte.fim}</span> <a class="more" href={n.url}>…{p.rotuloDoLink}</a></p> : <p>{n.resumo} <a class="more" href={n.url}>{p.rotuloDoLink}</a></p>}</div></article>)}</div><p class="news-none" hidden>{p.busca.semResultados}</p><nav class="pagination" aria-label={p.paginacao.rotulo} data-prev={p.paginacao.anterior} data-next={p.paginacao.proximo} data-per={p.paginacao.porPagina}></nav><noscript set:html={semScript}></noscript></div>
 
 <style is:global>
   @layer site {
@@ -28,18 +31,72 @@ const semScript = "<style>.news-item[hidden]{display:block}</style>";
     .news-tools { margin: -.2rem 0 1rem; }
     .news-search { font: 500 1rem var(--font-text); height: 3rem; width: min(100%, 24rem); padding: 0 1rem; border: 2px solid var(--green); border-radius: .35rem; background: #fff; color: var(--night); }
     .news-search:focus { outline: 3px solid var(--cyan); outline-offset: 2px; }
-    .news-item { padding: 1.5rem 0 1.7rem; border-bottom: 1px solid #00000033; }
+    /* Modelo F: as notícias por mês. No computador, o mês fica numa coluna à esquerda (nome grande e o ano) e as notícias numa grade
+       de duas colunas ao lado; mês com uma notícia só = imagem e texto lado a lado. No celular, o mês vira uma linha (letras pequenas)
+       em cima da grade de cartões quadrados. A primeira notícia da página é o destaque: a imagem inteira com o título por cima. */
+    .news-list { display: flex; flex-direction: column; gap: 2.2rem; }
+    .news-grupo { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 30px; }
+    .news-mes { margin: 0; padding-top: 10px; border-top: 2px solid var(--green); align-self: start; display: flex; flex-direction: column; gap: 2px; text-shadow: none; }
+    .news-mes-nome { font: 600 1.75rem/1 var(--font-head); color: var(--green); }
+    .news-mes-ano { font: 600 .82rem var(--font-text); letter-spacing: .1em; color: var(--teal); }
+    .news-mes-tudo { display: none; }
+    .news-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 1.5rem; align-items: start; }
+    .news-item { display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
     .news-item[hidden] { display: none; }
-    .news-item time { display: block; color: #6d6878; font-size: .95rem; }
-    .news-item h2 { font-size: clamp(1.7rem, 4.2vw, 2.7rem); margin: .1em 0 .55rem; color: var(--green); }
+    .news-item h2 { font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.1; margin: .1em 0 .25rem; color: var(--green); }
     .news-item h2 a { color: var(--green); text-decoration: none; }
     .news-item h2 a:hover { text-shadow: 0 0 14px var(--cyan); }
-    .news-body { display: flex; gap: 1.2rem; align-items: flex-start; }
-    .news-thumb { flex: none; width: clamp(96px, 16vw, 160px); aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px #0003; background: #cfdcd6; }
-    .news-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .news-item time { display: block; color: var(--muted); font-size: .82rem; }
+    .news-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px #0003; background: #cfdcd6; }
+    .news-thumb img, .news-sem-imagem { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+    .news-sem-imagem { background: linear-gradient(135deg, #d6ece4, #b9dfd2); }
     .news-thumb:hover { opacity: .92; }   /* hover discreto */
+    .news-text { min-width: 0; }
+    .news-item .chips { margin-bottom: .15rem; gap: .35rem; }
+    .news-grade > .news-item:not(.news-destaque) p { display: none; }
+    /* mês com uma notícia só (computador): imagem e texto lado a lado, com o resumo */
+    .news-sozinha .news-grade { grid-template-columns: minmax(0, 1fr); }
+    .news-sozinha .news-item { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px; align-items: center; }
+    .news-sozinha .news-grade > .news-item p { display: block; }
+    .news-sozinha .news-item h2 { font-size: clamp(1.3rem, 2.4vw, 1.9rem); }
+    /* o destaque */
+    .news-item.news-destaque { grid-column: 1 / -1; position: relative; }
+    .news-destaque .news-thumb { aspect-ratio: auto; height: 420px; border-radius: 18px; }
+    .news-destaque .news-thumb img { object-position: center 25%; }
+    .news-destaque .news-text {
+      position: absolute; inset: auto 0 0 0; padding: 5rem 32px 28px; border-radius: 0 0 18px 18px;
+      background: linear-gradient(to bottom, #140d1e00, #140d1eeb 70%); pointer-events: none;
+    }
+    .news-destaque .news-text a, .news-destaque .news-text .tag { pointer-events: auto; }
+    .news-destaque h2 { font-size: clamp(1.5rem, 3.4vw, 2.5rem); max-width: 760px; }
+    .news-destaque h2 a { color: #fff; }
+    .news-destaque time { color: #e4ddef; font-size: .9rem; }
+    .news-destaque .tag { background: var(--mint); color: var(--night); }
+    .news-destaque p { display: none; }
+    @media (max-width: 800px) {
+      .news-list { gap: 1.2rem; }
+      .news-grupo { display: flex; flex-direction: column; gap: .8rem; }
+      .news-mes { align-self: stretch; padding: .5rem 0; border-top: 0; border-bottom: 2px solid var(--green); }
+      .news-mes-nome, .news-mes-ano { display: none; }
+      .news-mes-tudo { display: block; font: 700 .75rem/1 var(--font-text); letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
+      .news-grade { gap: 1.1rem .8rem; }
+      .news-grade > .news-item:not(.news-destaque) .news-thumb { aspect-ratio: 1 / 1; border-radius: 12px; }
+      .news-item:not(.news-destaque) .chips .tag:not(:first-child) { display: none; }
+      .news-item:not(.news-destaque) .chips .tag { background: none; padding: 0; color: var(--teal); font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; }
+      .news-item:not(.news-destaque) h2 { font-size: 1.05rem; }
+      .news-sozinha .news-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .news-sozinha .news-item { display: flex; }
+      .news-sozinha .news-grade > .news-item p { display: none; }
+      .news-sozinha .news-item h2 { font-size: 1.05rem; }
+      .news-destaque .news-thumb { height: 270px; border-radius: 14px; }
+      .news-destaque .news-text { padding: 4rem 14px 14px; border-radius: 0 0 14px 14px; }
+      .news-destaque h2 { font-size: 1.45rem; }
+      .news-destaque time { font-size: .75rem; }
+    }
+    :root[data-tema="escuro"] .news-search { background: var(--superficie); color: var(--ink); }
+    :root[data-tema="escuro"] .news-sem-imagem { background: linear-gradient(135deg, #2c2140, #3a2b52); }
     .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .6rem; }
-    .news-text p { margin: 0; max-width: 62ch; font-size: 1.05rem; line-height: 1.45; }
+    .news-text p { margin: .5rem 0 0; font-size: .98rem; line-height: 1.45; }
     .news-text .more { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
     /* T17j (pedido do autor, 21/10/2026, "print gradient.png"): quando o resumo foi cortado, as últimas palavras somem num degradê no lugar
        das reticências, e o "…" vai para o começo do link ("…leia mais"). O degradê vai da cor do texto ao TRANSPARENTE: assim ele some
@@ -56,7 +113,6 @@ const semScript = "<style>.news-item[hidden]{display:block}</style>";
     .pagination a:hover { background: #ffffffb0; box-shadow: 0 0 10px var(--cyan); }
     .pagination [aria-current] { background: var(--green); color: #fff; }
     .pagination .pg-gap { min-width: 1.4rem; padding: 0; color: var(--muted); }
-    @media (max-width: 560px) { .news-body { flex-direction: column; } .news-thumb { width: 120px; } }
   }
 </style>
 
@@ -118,7 +174,58 @@ const semScript = "<style>.news-item[hidden]{display:block}</style>";
           barra.appendChild(vao);
         } else barra.appendChild(botao(String(item.pagina), item.pagina, "pg-num", item.atual));
       }
+      marcarMeses();
       if (window.history && history.replaceState) history.replaceState(null, "", pagina > 1 ? "?p=" + pagina : location.pathname);
+    }
+
+    // Modelo F: as notícias que aparecem, agrupadas por mês (<section class="news-grupo">: o mês e a grade); a primeira da página, com
+    // imagem, é o destaque. A cada desenho, todas voltam para a lista na ordem original e os grupos são refeitos.
+    function marcarMeses() {
+      for (const it of itens) {
+        it.classList.remove("news-destaque");
+        caixa.appendChild(it);
+      }
+      caixa.querySelectorAll(".news-grupo").forEach((g) => g.remove());
+      const grupos: HTMLElement[] = [];
+      let grade: HTMLElement | null = null;
+      let anterior: string | null = null;
+      let primeira = true;
+      for (const it of itens) {
+        if (it.hidden) continue;
+        if (primeira && it.querySelector(".news-thumb img")) it.classList.add("news-destaque");
+        primeira = false;
+        const mes = it.dataset["mes"] ?? "";
+        if (grade === null || mes !== anterior) {
+          const grupo = document.createElement("section");
+          grupo.className = "news-grupo";
+          const h = document.createElement("h2");
+          h.className = "news-mes";
+          const partes = mes.split(" ");
+          const ano = partes.length > 1 ? (partes.pop() ?? "") : "";
+          if (partes[partes.length - 1] === "de") partes.pop();
+          const nome = document.createElement("span");
+          nome.className = "news-mes-nome";
+          nome.textContent = partes.join(" ");
+          const numero = document.createElement("span");
+          numero.className = "news-mes-ano";
+          numero.textContent = ano;
+          const tudo = document.createElement("span");
+          tudo.className = "news-mes-tudo";
+          tudo.textContent = mes;
+          h.append(nome, numero, tudo);
+          grade = document.createElement("div");
+          grade.className = "news-grade";
+          grupo.append(h, grade);
+          grupos.push(grupo);
+          anterior = mes;
+        }
+        grade.appendChild(it);
+      }
+      for (const g of grupos) {
+        const n = g.querySelectorAll(".news-item:not(.news-destaque)").length;
+        g.classList.toggle("news-sozinha", n === 1 && !g.querySelector(".news-destaque"));
+      }
+      caixa.prepend(...grupos);
     }
 
     function ir(n: number, rolar: boolean) {

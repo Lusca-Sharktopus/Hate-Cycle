@@ -14,9 +14,14 @@ interface Props {
 
 const { lang, dados, idDaGrade } = Astro.props;
 const filtro = dados.filtroDeMidia;
+// Modelo F (11/12/2026): no celular, a ordem vira dois botões (Lançamento | Cronológica) e o tipo vai para a gaveta "Filtros"
+const T = lang === "pt"
+  ? { filtros: "Filtros", tipo: "Tipo de história", favoritas: "Só as minhas favoritas", limpar: "Limpar", ver: "Ver {n} histórias", ver1: "Ver 1 história", fechar: "Fechar", ordem: "Ordem" }
+  : { filtros: "Filters", tipo: "Story type", favoritas: "Only my favorites", limpar: "Clear", ver: "See {n} stories", ver1: "See 1 story", fechar: "Close", ordem: "Order" };
+const ordensDoCelular = dados.ordens.filter((o) => o.valor === "release" || o.valor === "chrono");
 ---
 
-<div class="sorter" data-grid={idDaGrade} data-lang={lang} data-labels={direcoesComoJson(dados.direcoes)}><input type="search" class="story-search" placeholder={dados.placeholderDaBusca} aria-label={dados.placeholderDaBusca} autocomplete="off" />{dados.midias.length > 0 && <label class="media-filter"><span class="sr-only">{filtro.rotulo}</span><select class="media-select" aria-label={filtro.rotulo}><option value="">{filtro.todos}</option>{dados.midias.map((m) => <option value={m.valor}>{m.rotulo}</option>)}</select></label>}<label><span class="sr-only">{dados.rotuloDaOrdem}</span><select>{dados.ordens.map((o) => <option value={o.valor}>{o.rotulo}</option>)}</select></label><button type="button" class="sort-dir" data-dir="asc"><span class="up">↑</span><span class="down">↓</span></button></div>
+<div class="sorter" data-grid={idDaGrade} data-lang={lang} data-labels={direcoesComoJson(dados.direcoes)}><input type="search" class="story-search" placeholder={dados.placeholderDaBusca} aria-label={dados.placeholderDaBusca} autocomplete="off" />{dados.midias.length > 0 && <label class="media-filter"><span class="sr-only">{filtro.rotulo}</span><select class="media-select" aria-label={filtro.rotulo}><option value="">{filtro.todos}</option>{dados.midias.map((m) => <option value={m.valor}>{m.rotulo}</option>)}</select></label>}<label><span class="sr-only">{dados.rotuloDaOrdem}</span><select>{dados.ordens.map((o) => <option value={o.valor}>{o.rotulo}</option>)}</select></label><button type="button" class="sort-dir" data-dir="asc"><span class="up">↑</span><span class="down">↓</span></button><div class="ordem-seg" role="group" aria-label={T.ordem}>{ordensDoCelular.map((o) => <button type="button" data-modo={o.valor} aria-pressed="false">{o.rotulo}</button>)}</div>{dados.midias.length > 0 && <button type="button" class="filtros-abrir" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>{T.filtros}<span class="filtros-conta" hidden></span></button>}{dados.midias.length > 0 && <dialog class="filtros-gaveta" aria-label={T.filtros} data-ver={T.ver} data-ver1={T.ver1}><div class="fg-topo"><strong>{T.filtros}</strong><button type="button" class="fg-fechar" aria-label={T.fechar}>×</button></div><p class="fg-titulo">{T.tipo}</p><div class="fg-chips"><button type="button" data-midia="" aria-pressed="true">{filtro.todos}</button>{dados.midias.map((m) => <button type="button" data-midia={m.valor} aria-pressed="false">{m.rotulo}</button>)}</div><button type="button" class="fg-favoritas" role="switch" aria-checked="false" hidden><span class="fg-chave" aria-hidden="true"></span>{T.favoritas}</button><div class="fg-botoes"><button type="button" class="fg-limpar">{T.limpar}</button><button type="button" class="fg-ver button"></button></div></dialog>}</div>
 
 <script>
   // Comportamento do seletor (o bloco 1 do static/site.js, agora em TypeScript).
@@ -111,6 +116,71 @@ const filtro = dados.filtroDeMidia;
     busca?.addEventListener("input", aplicar);
     midia?.addEventListener("change", aplicar);
     aplicar();
+
+    // ── Modelo F: os botões de ordem do celular (mexem no mesmo menu de ordem) ──
+    const botoesDeOrdem = [...caixa.querySelectorAll<HTMLButtonElement>(".ordem-seg > button")];
+    const marcarOrdem = () => botoesDeOrdem.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset["modo"] === seletor.value)));
+    botoesDeOrdem.forEach((b) =>
+      b.addEventListener("click", () => {
+        seletor.value = b.dataset["modo"] ?? "release";
+        seletor.dispatchEvent(new Event("change", { bubbles: true }));
+      }),
+    );
+    seletor.addEventListener("change", marcarOrdem);
+    marcarOrdem();
+
+    // ── a gaveta "Filtros" (celular): o tipo de história e "só as minhas favoritas" (o botão de estrela dos favoritos, quando existe) ──
+    const gaveta = caixa.querySelector<HTMLDialogElement>(".filtros-gaveta");
+    const abrir = caixa.querySelector<HTMLButtonElement>(".filtros-abrir");
+    if (gaveta && abrir && midia) {
+      const chips = [...gaveta.querySelectorAll<HTMLButtonElement>(".fg-chips > button")];
+      const favoritas = gaveta.querySelector<HTMLButtonElement>(".fg-favoritas")!;
+      const ver = gaveta.querySelector<HTMLButtonElement>(".fg-ver")!;
+      const conta = abrir.querySelector<HTMLElement>(".filtros-conta")!;
+      const filtroDeFavoritas = () => caixa.querySelector<HTMLButtonElement>(".fav-filtro");
+      const atualizar = () => {
+        chips.forEach((c) => c.setAttribute("aria-pressed", String((c.dataset["midia"] ?? "") === midia.value)));
+        const fav = filtroDeFavoritas();
+        favoritas.hidden = !fav;
+        const favLigado = fav?.getAttribute("aria-pressed") === "true";
+        favoritas.setAttribute("aria-checked", String(favLigado));
+        const n = cartoes.filter((c) => !c.el.hidden && !c.el.classList.contains("fav-fora")).length;
+        ver.textContent = n === 1 ? (gaveta.dataset["ver1"] ?? "") : (gaveta.dataset["ver"] ?? "").replace("{n}", String(n));
+        const ativos = (midia.value ? 1 : 0) + (favLigado ? 1 : 0);
+        conta.hidden = ativos === 0;
+        conta.textContent = String(ativos);
+      };
+      chips.forEach((c) =>
+        c.addEventListener("click", () => {
+          midia.value = c.dataset["midia"] ?? "";
+          midia.dispatchEvent(new Event("change", { bubbles: true }));
+          atualizar();
+        }),
+      );
+      favoritas.addEventListener("click", () => {
+        filtroDeFavoritas()?.click();
+        setTimeout(atualizar, 0);
+      });
+      gaveta.querySelector(".fg-limpar")?.addEventListener("click", () => {
+        midia.value = "";
+        midia.dispatchEvent(new Event("change", { bubbles: true }));
+        const fav = filtroDeFavoritas();
+        if (fav?.getAttribute("aria-pressed") === "true") fav.click();
+        setTimeout(atualizar, 0);
+      });
+      const fechar = () => gaveta.close();
+      ver.addEventListener("click", fechar);
+      gaveta.querySelector(".fg-fechar")?.addEventListener("click", fechar);
+      gaveta.addEventListener("click", (e) => {
+        if (e.target === gaveta) fechar(); // clique no fundo escurecido
+      });
+      abrir.addEventListener("click", () => {
+        atualizar();
+        gaveta.showModal();
+      });
+      midia.addEventListener("change", atualizar);
+      atualizar();
+    }
   });
 </script>
 
@@ -137,5 +207,49 @@ const filtro = dados.filtroDeMidia;
     .stories-head .sorter { margin-left: auto; gap: .5rem; }
     .stories-head .sorter select { font-size: 1rem; padding: .65rem 2.2rem .65rem .9rem; background-position: right .8rem center; }
     .stories-head .story-search { width: 12.5rem; min-width: 0; }
+    /* Modelo F: no computador, a barra continua a mesma; os botões de ordem e a gaveta são do celular */
+    .ordem-seg, .filtros-abrir { display: none; }
+    .filtros-gaveta { display: none; }
+    @media (max-width: 700px) {
+      .stories-head { display: block; }
+      .stories-head .sub { margin-bottom: .8rem; }
+      .stories-head .sorter { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .55rem; }
+      .stories-head .story-search { grid-column: 1 / -1; width: 100%; }
+      .stories-head .sorter > label, .stories-head .sort-dir { display: none; }
+      .ordem-seg { display: flex; grid-column: 1 / 3; background: var(--superficie); border: 1px solid var(--linha); border-radius: 999px; padding: 3px; }
+      .ordem-seg > button { flex: 1; border: 0; border-radius: 999px; padding: .5rem .4rem; white-space: nowrap; hyphens: none; font: 600 .8rem var(--font-text); background: transparent; color: var(--muted); cursor: pointer; }
+      .ordem-seg > button[aria-pressed="true"] { background: var(--green); color: #fff; }
+      .filtros-abrir { display: inline-flex; align-items: center; gap: .35rem; height: 2.6rem; padding: 0 .9rem; border: 0; border-radius: 999px; background: var(--green); color: #fff; font: 600 .9rem var(--font-text); cursor: pointer; }
+      .filtros-abrir svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+      .filtros-conta { display: inline-grid; place-items: center; min-width: 1.2rem; height: 1.2rem; border-radius: 999px; background: var(--mint); color: var(--night); font-size: .72rem; }
+      .filtros-conta[hidden] { display: none; }
+      .stories-head .sorter .fav-filtro { display: none; }
+      :root[data-tema="escuro"] .ordem-seg > button[aria-pressed="true"], :root[data-tema="escuro"] .filtros-abrir { color: #1a1226; }
+      /* a gaveta sobe de baixo, por cima da página escurecida */
+      .filtros-gaveta[open] {
+        display: block; position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 85svh; margin: 0; padding: 1.1rem 1.2rem calc(1.2rem + env(safe-area-inset-bottom));
+        border: 0; border-radius: 20px 20px 0 0; background: var(--sheet); color: var(--ink); box-shadow: 0 -10px 30px #0006; overflow: auto;
+        animation: fg-sobe .22s ease-out;
+      }
+      .filtros-gaveta::backdrop { background: #0d0a1499; }
+      @keyframes fg-sobe { from { transform: translateY(100%); } to { transform: none; } }
+      .fg-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: .6rem; }
+      .fg-topo strong { font: 600 1.3rem var(--font-head); color: var(--green); }
+      .fg-fechar { width: 2.2rem; height: 2.2rem; border: 0; border-radius: 50%; background: var(--superficie); color: var(--ink); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+      .fg-titulo { margin: .6rem 0 .5rem; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+      .fg-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+      .fg-chips > button { border: 1.5px solid var(--green); border-radius: 999px; padding: .45rem .9rem; background: transparent; color: var(--green); font: 600 .85rem var(--font-text); cursor: pointer; }
+      .fg-chips > button[aria-pressed="true"] { background: var(--green); color: #fff; }
+      :root[data-tema="escuro"] .fg-chips > button[aria-pressed="true"] { color: #1a1226; }
+      .fg-favoritas { display: flex; align-items: center; gap: .7rem; width: 100%; margin: 1.1rem 0 .2rem; padding: .8rem 0; border: 0; border-top: 1px solid var(--linha); background: none; color: var(--ink); font: 500 .95rem var(--font-text); text-align: left; cursor: pointer; }
+      .fg-favoritas[hidden] { display: none; }
+      .fg-chave { position: relative; flex: none; width: 2.6rem; height: 1.5rem; border-radius: 999px; background: #b9b2c6; transition: background .15s; }
+      .fg-chave::after { content: ""; position: absolute; top: 3px; left: 3px; width: calc(1.5rem - 6px); height: calc(1.5rem - 6px); border-radius: 50%; background: #fff; transition: transform .15s; }
+      .fg-favoritas[aria-checked="true"] .fg-chave { background: var(--green); }
+      .fg-favoritas[aria-checked="true"] .fg-chave::after { transform: translateX(1.1rem); }
+      .fg-botoes { display: grid; grid-template-columns: auto 1fr; gap: .7rem; margin-top: 1rem; }
+      .fg-limpar { border: 0; background: none; color: var(--green); font: 600 .95rem var(--font-text); text-decoration: underline; cursor: pointer; padding: 0 .6rem; }
+      .fg-ver { justify-content: center; }
+    }
   }
 </style>

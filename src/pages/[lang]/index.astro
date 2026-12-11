@@ -8,6 +8,8 @@ import SecaoEmissarios from "../../components/SecaoEmissarios.astro";
 import { emissariosMostramTextos, langs, siteName, type Lang } from "../../lib/config";
 import { COM_RASCUNHOS, dadosDeTodosOsIdiomas, dadosDoIdioma } from "../../lib/conteudo";
 import { dadosDaHome, dadosDosAtalhos } from "../../lib/paginas";
+import { capitulosParaContinuar } from "../../lib/home";
+import { cartaoDaObra, tituloDaObra } from "../../lib/obras";
 import { paginasAvulsas } from "../../lib/paginasAvulsas";
 import { PASTA_DO_SOBRE } from "../../lib/sobreNaHome";
 
@@ -24,10 +26,12 @@ const dadosDe = await dadosDeTodosOsIdiomas();
 const publicadas = Object.fromEntries(langs.map((l) => [l, dadosDe[l].paginas])) as Record<Lang, (typeof dadosDe)[Lang]["paginas"]>;
 const sobre = paginasAvulsas(dados.paginas, lang, publicadas).find((p) => p.pasta === PASTA_DO_SOBRE);
 const { emissarios } = dadosDosAtalhos(dados, COM_RASCUNHOS, emissariosMostramTextos);
+// Modelo F (11/12/2026): os capítulos que o "Continuar lendo" pode mostrar
+const continuar = capitulosParaContinuar(dados.obras, dados.capitulosDe, (o) => tituloDaObra(o, lang), (o) => cartaoDaObra(o, lang, dados.capitulosDe(o), COM_RASCUNHOS).imagem);
 ---
 
 {/* title = o nome do site: a aba da home mostra só "Hᴀᴛᴇ Cʏᴄʟᴇ". bodyClass="home" é o cls="home" do build.py. */}
 <BaseLayout lang={lang} title={siteName} alternates={alternates} bodyClass="home">
-  <ConteudoDaHome lang={lang} dados={home} sobre={sobre} />
+  <ConteudoDaHome lang={lang} dados={home} sobre={sobre} continuar={continuar} />
   {sobre?.atalhos.includes("emissaries") && <SecaoEmissarios slot="atalho-emissaries" lang={lang} cartoes={emissarios} />}
 </BaseLayout>

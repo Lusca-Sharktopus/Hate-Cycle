@@ -6,49 +6,160 @@ import { t, type Lang } from "../lib/config";
 import type { DadosDaHome } from "../lib/paginas";
 import type { PaginaAvulsa } from "../lib/paginasAvulsas";
 import { ANCORA_DO_SOBRE } from "../lib/sobreNaHome";
-import Carrossel from "./Carrossel.astro";
 import PaginaAvulsaComp from "./PaginaAvulsa.astro";
+import { ROTULOS_DE_MIDIA } from "../lib/obras";
+import type { CapituloParaContinuar } from "../lib/home";
 
 interface Props {
   lang: Lang;
   dados: DadosDaHome;
   /** A página Sobre (content/pages/about), desenhada inteira depois do carrossel. */
   sobre?: PaginaAvulsa | undefined;
+  /** Modelo F: os capítulos que o "Continuar lendo" pode mostrar (o script escolhe pelo marca-página guardado). */
+  continuar?: Record<string, CapituloParaContinuar>;
 }
 
-const { lang, dados, sobre } = Astro.props;
+const { lang, dados, sobre, continuar = {} } = Astro.props;
+// Modelo F (11/12/2026): textos novos da home (aqui, não no config.json)
+const T = lang === "pt"
+  ? { continuar: "Continuar lendo", doMarca: "Do seu marca-página", verTodas: "Ver todas", anteriores: "Anteriores", proximas: "Próximas" }
+  : { continuar: "Continue reading", doMarca: "From your bookmark", verTodas: "See all", anteriores: "Previous", proximas: "Next" };
+const continuarJson = JSON.stringify(Object.fromEntries(Object.entries(continuar).map(([k, v]) => [k, { ...v, imagem: v.imagem ? assetUrl(v.imagem) : "" }])));
 ---
 
-{/* A quebra de linha entre os dois botões do hero é a do build.py (um espaço entre dois elementos de linha): fica igual. */}
-<section class="hero"><div class="wrap"><h1>{t(lang, "tagline")}</h1><p>{t(lang, "hero_sub")}</p><div class="hero-actions"><a class="button" href={`/${lang}/works/`}>{t(lang, "start")}</a>
-{dados.temUniverso && <a class="button ghost" href={`/${lang}/universe/`}>{t(lang, "explore")}</a>}</div></div><div class="crack" aria-hidden="true"></div></section>
-{dados.atualizacoes.length > 0 && <section class="wrap block"><h2>{t(lang, "latest")}</h2><div class="updates">{dados.atualizacoes.map((a) => <a class="update" href={a.url}>{a.imagem && <img src={assetUrl(a.imagem)} alt="" loading="lazy" />}<span class="tag">{a.selo}</span><time>{a.data}</time><h3>{a.titulo}</h3><p>{a.texto}</p></a>)}</div></section>}
-<section class="wrap block"><h2>{t(lang, "hate_stories")}</h2><p class="sub">{t(lang, "hate_stories_sub")}</p><Carrossel cartoes={dados.destaques} maisUrl={`/${lang}/works/`} maisRotulo={t(lang, "all_stories")} /></section>
+{/* Modelo F (11/12/2026, pedidos do autor): sem a caixa "Magia existe"; no topo, o "Continuar lendo" (só aparece para quem tem um
+     marca-página guardado neste navegador); "Últimas atualizações" e "Histórias" em trilhos; a Sobre continua inteira logo abaixo. */}
+<section class="continuar-wrap" hidden><a class="continuar" href={`/${lang}/works/`}><img class="continuar-capa" src="data:," alt="" /><span class="continuar-texto"><span class="continuar-rotulo">{T.continuar}</span><span class="continuar-obra"></span><span class="continuar-barra" hidden><span></span></span><span class="continuar-nota">{T.doMarca}</span></span><span class="continuar-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" /></svg></span></a></section>
+<script type="application/json" id="hc-continuar" set:html={continuarJson}></script>
+{dados.atualizacoes.length > 0 && <section class="wrap block"><div class="secao-topo"><h2>{t(lang, "latest")}</h2><a class="ver-todas" href={`/${lang}/news/`}>{T.verTodas}</a></div><div class="updates">{dados.atualizacoes.map((a) => <a class="update" href={a.url}>{a.imagem ? <img src={assetUrl(a.imagem)} alt="" loading="lazy" /> : <span class="update-sem-imagem"></span>}<span class="update-meta"><span class="tag">{a.selo}</span><time>{a.data}</time></span><h3>{a.titulo}</h3><p>{a.texto}</p></a>)}</div><div class="trilho-pontos" aria-hidden="true">{dados.atualizacoes.map(() => <span></span>)}</div></section>}
+<section class="wrap block"><div class="secao-topo"><h2>{t(lang, "hate_stories")}</h2><a class="ver-todas" href={`/${lang}/works/`}>{T.verTodas}</a></div><p class="sub">{t(lang, "hate_stories_sub")}</p><div class="trilho-historias">{dados.destaques.map((c) => { const href = c.botao.tipo === "link" ? c.botao.href : `/${lang}/works/`; const externo = c.botao.tipo === "link" && c.botao.externo; return <a class="historia" href={href} data-obra={c.slug} target={externo ? "_blank" : undefined} rel={externo ? "noopener noreferrer" : undefined}><span class="historia-capa">{c.imagem ? <img src={assetUrl(c.imagem)} alt="" loading="lazy" /> : <span class="nocover"></span>}<span class="historia-progresso" hidden><span></span></span></span><span class="historia-tipo">{c.midia ? ROTULOS_DE_MIDIA[lang][c.midia] ?? "" : ""}</span><span class="historia-titulo">{c.titulo}</span></a>; })}<a class="historia-mais" href={`/${lang}/works/`} aria-label={t(lang, "all_stories")} title={t(lang, "all_stories")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg></a></div></section>
 {/* 05/11/2026 (pedido do autor): no lugar da chamada "Sobre" (título, resumo e botão para /about/), a página Sobre inteira, logo
      abaixo das histórias (src/lib/sobreNaHome.ts). Os atalhos do texto ({{emissaries}}) chegam pelos slots "atalho-*" do BaseLayout. */}
 {sobre && <PaginaAvulsaComp pagina={sobre} ancoraNaHome={ANCORA_DO_SOBRE[lang]} />}
 
+<script>
+  // Modelo F: o "Continuar lendo" (o marca-página mais recente deste navegador) e as barrinhas de progresso nas capas das histórias
+  import { CHAVE_DAS_MARCAS, lerMarcas } from "../scripts/marcaPagina/regras";
+  const dadosDoContinuar = document.getElementById("hc-continuar");
+  let marcas: ReturnType<typeof lerMarcas> = {};
+  try { marcas = lerMarcas(localStorage.getItem(CHAVE_DAS_MARCAS)); } catch { /* sem armazenamento */ }
+  const capitulos = dadosDoContinuar ? (JSON.parse(dadosDoContinuar.textContent || "{}") as Record<string, { obra: string; capitulo: string; imagem: string; url: string }>) : {};
+  const recentes = Object.entries(marcas).filter(([id]) => capitulos[id]).sort((a, b) => b[1].t - a[1].t);
+  const secao = document.querySelector<HTMLElement>(".continuar-wrap");
+  const primeira = recentes[0];
+  if (secao && primeira) {
+    const [id, m] = primeira;
+    const c = capitulos[id]!;
+    const link = secao.querySelector<HTMLAnchorElement>(".continuar")!;
+    link.href = c.url;
+    const capa = secao.querySelector<HTMLImageElement>(".continuar-capa")!;
+    if (c.imagem) capa.src = c.imagem; else capa.remove();
+    secao.querySelector(".continuar-obra")!.textContent = c.obra;
+    if (typeof m.g === "number") {
+      const barra = secao.querySelector<HTMLElement>(".continuar-barra")!;
+      barra.hidden = false;
+      (barra.firstElementChild as HTMLElement).style.width = `${Math.round(m.g * 100)}%`;
+    }
+    secao.hidden = false;
+  }
+  // a barrinha em cada capa: o progresso do marca-página mais recente daquela obra
+  for (const el of document.querySelectorAll<HTMLElement>("[data-obra]")) {
+    const daObra = recentes.find(([id]) => id.startsWith(`works/${el.dataset["obra"]}/`));
+    const g = daObra?.[1].g;
+    const barra = el.querySelector<HTMLElement>(".historia-progresso, .wc-progresso");
+    if (barra && typeof g === "number") {
+      barra.hidden = false;
+      (barra.firstElementChild as HTMLElement).style.width = `${Math.round(g * 100)}%`;
+    }
+  }
+  // os pontinhos do trilho de atualizações (celular): o cartão que está na tela
+  const trilho = document.querySelector<HTMLElement>(".updates");
+  const pontos = [...document.querySelectorAll<HTMLElement>(".trilho-pontos > span")];
+  if (trilho && pontos.length) {
+    const marcar = () => {
+      const largura = (trilho.firstElementChild as HTMLElement | null)?.getBoundingClientRect().width || 1;
+      const i = Math.min(pontos.length - 1, Math.round(trilho.scrollLeft / largura));
+      pontos.forEach((p, k) => p.classList.toggle("atual", k === i));
+    };
+    trilho.addEventListener("scroll", marcar, { passive: true });
+    marcar();
+  }
+</script>
+
 <style is:global>
   @layer site {
-    /* Copiado de static/style.css (seções "hero", "últimas atualizações"), mesmos valores e mesma ordem. */
-    .hero {
-      position: relative; color: #fff; border-radius: calc(var(--sheet-radius) * .6); overflow: hidden;
-      padding: clamp(2.2rem, 6vw, 4.5rem) clamp(1.4rem, 5vw, 3.5rem) clamp(3rem, 6vw, 4.5rem);
-      background: linear-gradient(135deg, var(--night) 0%, var(--night) 50%, var(--green) 135%);
+    /* Modelo F: títulos de seção com "Ver todas" à direita */
+    .secao-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+    .secao-topo h2 { margin-bottom: .4em; }
+    @media (max-width: 700px) { .secao-topo h2 { font-size: 1.9rem; } }
+    .ver-todas { font-weight: 600; font-size: .95rem; white-space: nowrap; color: var(--green); }
+    .home .sheet > .wrap.block:first-of-type, .home .sheet > .continuar-wrap + script + .wrap.block { padding-top: 0; }
+    .home .sheet .wrap.block h2 { margin-top: .2em; }
+
+    /* "Continuar lendo" */
+    .continuar-wrap { margin: 0 0 1.4rem; }
+    .continuar {
+      display: flex; gap: 1rem; align-items: center; max-width: 30rem; padding: .8rem; text-decoration: none; color: inherit;
+      background: var(--superficie); border: 1px solid var(--linha); border-left: 4px solid var(--mint); border-radius: 14px; box-shadow: 0 3px 10px #14101c1a;
     }
-    .hero h1 { color: #fff; max-width: 19ch; font-size: clamp(2.4rem, 6.5vw, 4.4rem); text-shadow: 0 0 30px #00e9fd55; }
-    .hero p { max-width: 46ch; color: #d8f6ee; font-size: 1.08rem; }
-    .crack {
-      position: absolute; left: 0; right: 0; bottom: 8px; height: 24px; pointer-events: none;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='24' viewBox='0 0 600 24'%3E%3Cpath d='M0 12 L40 12 L52 5 L64 15 L80 9 L118 12 L134 19 L150 11 L210 12 L224 4 L238 14 L252 12 L330 12 L346 20 L362 9 L376 13 L440 12 L456 6 L470 16 L486 11 L600 12' fill='none' stroke='%2300e9fd' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center;
-      filter: drop-shadow(0 0 6px var(--cyan));
+    .continuar:hover { box-shadow: 0 0 14px #00e9fd66; color: inherit; }
+    .continuar-capa { width: 64px; height: 90px; object-fit: cover; border-radius: 8px; flex: none; }
+    .continuar-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .35rem; }
+    .continuar-rotulo { font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--teal); }
+    .continuar-obra { font: 600 1.3rem/1.1 var(--font-head); color: var(--green); }
+    .continuar-barra { display: block; height: 5px; border-radius: 3px; background: #135c4826; }
+    .continuar-barra[hidden] { display: none; }
+    .continuar-barra > span, .historia-progresso > span, .wc-progresso > span { display: block; height: 100%; border-radius: inherit; background: var(--mint); box-shadow: 0 0 8px #2ee0b0cc; }
+    .continuar-nota { font-size: .8rem; color: var(--muted); }
+    .continuar-play { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--green); color: #fff; }
+    .continuar-play svg { width: 18px; height: 18px; fill: currentColor; }
+    :root[data-tema="escuro"] .continuar-play { color: #1a1226; }
+    :root[data-tema="escuro"] .continuar-barra { background: #ffffff24; }
+
+    /* "Últimas atualizações": quatro cartões; no celular, um trilho que desliza para o lado */
+    .updates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+    .update {
+      display: flex; flex-direction: column; color: inherit; text-decoration: none; background: var(--superficie); border-left: 4px solid var(--mint);
+      border-radius: 0 var(--radius) var(--radius) 0; overflow: hidden; box-shadow: 0 3px 10px #14101c14;
     }
-    .updates { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
-    .update { display: block; color: inherit; text-decoration: none; background: #f6f9f8; border-left: 5px solid var(--mint); padding: 1rem 1.1rem; border-radius: 0 var(--radius) var(--radius) 0; }
-    .update:hover { background: #fff; box-shadow: 0 0 14px #00e9fd66; color: inherit; }
-    .update img { width: 100%; max-height: 150px; object-fit: cover; border-radius: 6px; margin-bottom: .6rem; }
-    .update h3 { margin: .3rem 0; }
-    .update p { margin: 0; font-size: .9rem; color: var(--muted); }
+    .update:hover { box-shadow: 0 0 14px #00e9fd66; color: inherit; }
+    .update img, .update-sem-imagem { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+    .update-sem-imagem { background: linear-gradient(135deg, #d6ece4, #b9dfd2); }
+    .update-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; padding: .7rem .9rem 0; }
+    .update-meta .tag { margin-right: .2rem; }
+    .update h3 { margin: .35rem .9rem .3rem; font-size: 1.15rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .update p { margin: 0 .9rem .9rem; font-size: .85rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .trilho-pontos { display: none; }
+    @media (max-width: 800px) {
+      .updates { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .8rem; margin-right: calc(-1 * clamp(1.2rem, 5vw, 3.6rem)); padding-right: 1rem; scrollbar-width: none; }
+      .updates::-webkit-scrollbar { display: none; }
+      .update { flex: 0 0 78%; scroll-snap-align: start; }
+      .update p { display: none; }
+      .trilho-pontos { display: flex; justify-content: center; gap: 6px; margin-top: .8rem; }
+      .trilho-pontos span { width: 6px; height: 6px; border-radius: 3px; background: #b9b2c6; transition: width .2s; }
+      .trilho-pontos span.atual { width: 18px; background: var(--green); }
+    }
+
+    /* "Histórias": as capas lado a lado (no celular, três cabem certinho na largura) e a seta para todas */
+    .trilho-historias { display: flex; gap: clamp(.75rem, 2vw, 1.6rem); align-items: flex-start; overflow-x: auto; scrollbar-width: none; padding-bottom: .3rem; }
+    .trilho-historias::-webkit-scrollbar { display: none; }
+    .historia { flex: 0 0 clamp(96px, 18vw, 220px); display: flex; flex-direction: column; gap: .35rem; text-decoration: none; color: inherit; }
+    .historia-capa { position: relative; display: block; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 16px #0004; aspect-ratio: 600 / 849; background: #cfdcd6; }
+    .historia-capa img, .historia-capa .nocover { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .historia:hover .historia-capa { box-shadow: 0 0 16px var(--cyan); }
+    .historia-progresso { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.2rem .6rem .55rem; background: linear-gradient(#140d1e00, #140d1ecc); }
+    .historia-progresso[hidden] { display: none; }
+    .historia-progresso > span { height: 4px; }
+    .historia-tipo { font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--teal); }
+    .historia-titulo { font: 600 clamp(.95rem, 1.6vw, 1.35rem)/1.12 var(--font-head); color: var(--green); }
+    .historia-mais { flex: none; align-self: center; margin-left: auto; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--green); color: #fff; box-shadow: 0 6px 14px #0004; }
+    .historia-mais svg { width: 22px; height: 22px; fill: currentColor; }
+    :root[data-tema="escuro"] .historia-mais { color: #1a1226; }
+    @media (max-width: 700px) {
+      .historia { flex-basis: calc((100% - 2 * .75rem) / 3); }
+      .historia-mais { display: none; }
+    }
+    :root[data-tema="escuro"] .update-sem-imagem { background: linear-gradient(135deg, #2c2140, #3a2b52); }
     .about-teaser { max-width: 760px; }
   }
 </style>

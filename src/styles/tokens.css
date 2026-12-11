@@ -41,4 +41,20 @@
     --w-layout: 1500px;   /* moldura (folha + barra lateral, quando ligada) */
     --logo-w: clamp(130px, 17vw, 230px);   /* logo do cabeçalho */
   }
+
+  /* ── Modelo F (11/12/2026): tema escuro, ligado pelo botão sol/lua do cabeçalho (<html data-tema="escuro">) ──
+     A folha de papel vira roxo-noite, o texto fica claro e o verde dos títulos e botões vira menta. O degradê do fundo
+     é trocado em global.css (body). O que fica sempre igual nos dois temas: as cores do texto do autor (tipografia é narrativa). */
+  :root[data-tema="escuro"] {
+    --green: #2ee0b0;      /* títulos, botões, etiquetas: menta */
+    --teal: #6fe6f0;       /* links */
+    --sheet: #221830;      /* a "folha", agora roxo-noite */
+    --paper: linear-gradient(#0000, #0000);   /* sem a textura de papel */
+    --muted: #b9afcb;
+    --ink: #ece6f5;
+    --superficie: #2c2140; /* cartões dentro da folha */
+    --linha: #2ee0b040;
+    color-scheme: dark;
+  }
+  :root { --superficie: #f6f9f8; --linha: #135c4838; }
 }

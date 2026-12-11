@@ -72,6 +72,22 @@ export interface LinhaDaListaDeNoticias {
   busca: string;
   /** Já nasce escondida no HTML (a partir da 11ª); o JavaScript mostra a página certa. */
   escondidaNoInicio: boolean;
+  /** Modelo F (11/12/2026): o mês da notícia, por extenso ("Novembro de 2026" / "November 2026"); "" sem data. A lista se separa por mês. */
+  mes: string;
+}
+
+const NOMES_DOS_MESES: Record<Lang, readonly string[]> = {
+  pt: ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"],
+  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+};
+
+/** O mês de uma data AAAA-MM-DD por extenso, no idioma ("" se a data não serve). */
+export function mesPorExtenso(lang: Lang, data: string | undefined): string {
+  const m = /^(\d{4})-(\d{2})-\d{2}$/.exec(data ?? "");
+  if (!m) return "";
+  const nome = NOMES_DOS_MESES[lang][Number(m[2]) - 1];
+  if (!nome) return "";
+  return lang === "pt" ? `${nome} de ${m[1]}` : `${nome} ${m[1]}`;
 }
 
 /** As linhas da página Notícias, na ordem dada (use `ordenarNoticias` antes). */
@@ -89,6 +105,7 @@ export function linhasDaListaDeNoticias(noticias: readonly NoticiaComDados[], la
       corte: resumoFoiCortado(n.data.summary, corpo) ? partesDoResumoCortado(resumoDaNoticia(n.data.summary, corpo)) : null,
       busca: textoDeBuscaDaNoticia(lang, { titulo: tituloDaNoticia(n), tags, data: n.data.date, corpo }),
       escondidaNoInicio: k >= NOTICIAS_POR_PAGINA,
+      mes: mesPorExtenso(lang, n.data.date),
     };
   });
 }

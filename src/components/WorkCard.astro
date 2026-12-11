@@ -2,14 +2,19 @@
 // O cartão de uma obra (a capa, o título, o resumo e o botão): o card_work() do build.py.
 // O componente só DESENHA: tudo que ele mostra já vem decidido em `cartao` (src/lib/obras.ts → cartaoDaObra).
 import { assetUrl } from "../lib/assets";
-import type { CartaoDaObra } from "../lib/obras";
+import { ROTULOS_DE_MIDIA, type CartaoDaObra } from "../lib/obras";
+import type { Lang } from "../lib/config";
 
 interface Props {
   cartao: CartaoDaObra;
+  /** Modelo F: o idioma da página (para o rótulo do tipo de história em cima do título). */
+  lang?: Lang;
 }
 
-const { cartao: c } = Astro.props;
+const { cartao: c, lang } = Astro.props;
 const { botao } = c;
+const tipo = lang && c.midia ? ROTULOS_DE_MIDIA[lang][c.midia] ?? "" : "";
+const link = botao.tipo === "link" ? botao : null;
 
 // Os atributos data-* são a "ficha" do cartão para o seletor de Histórias (o <script> de SeletorDeHistorias.astro os lê).
 // Ordem como no build.py: título, depois chrono, depois release (só os que a obra declara), depois a mídia.
@@ -17,13 +22,30 @@ const chrono = c.ordem.chrono === undefined ? undefined : String(c.ordem.chrono)
 const release = c.ordem.release === undefined ? undefined : String(c.ordem.release);
 ---
 
-{/* Atenção às quebras de linha: o HTML sai exatamente como está escrito aqui (compressHTML: false), por isso o cartão fica numa linha só. */}
-<article class="work-card" data-title={c.titulo} data-chrono={chrono} data-release={release} data-media={c.midia}>{c.imagem ? <img src={assetUrl(c.imagem)} alt={c.titulo} loading="lazy" /> : <div class="nocover"></div>}<h3>{c.titulo}</h3><p>{c.resumo}</p>{botao.tipo === "link" ? <a class="button" href={botao.href} hreflang={botao.idioma ?? undefined} target={botao.externo ? "_blank" : undefined} rel={botao.externo ? "noopener noreferrer" : undefined}>{botao.rotulo}</a> : <span class="button disabled">{botao.rotulo}</span>}{c.previa && <a class="preview-link" href={c.previa.href}>👁 {c.previa.rotulo}</a>}</article>
+{/* Modelo F (11/12/2026): o cartão é a capa (com a barrinha do marca-página e, no mouse, o resumo e o botão por cima), o tipo de
+     história e o título. A capa inteira leva à história (o link "esticado" .wc-link). Atenção: o HTML sai exatamente como está
+     escrito aqui (compressHTML: false), por isso o cartão fica numa linha só. */}
+<article class="work-card" data-title={c.titulo} data-chrono={chrono} data-release={release} data-media={c.midia} data-obra={c.slug}><div class="wc-capa">{c.imagem ? <img src={assetUrl(c.imagem)} alt={c.titulo} loading="lazy" /> : <div class="nocover"></div>}{link && <a class="wc-link" href={link.href} hreflang={link.idioma ?? undefined} target={link.externo ? "_blank" : undefined} rel={link.externo ? "noopener noreferrer" : undefined} tabindex="-1" aria-hidden="true"></a>}<span class="wc-progresso" hidden><span></span></span><div class="wc-sobre"><p>{c.resumo}</p>{link ? <a class="button" href={link.href} hreflang={link.idioma ?? undefined} target={link.externo ? "_blank" : undefined} rel={link.externo ? "noopener noreferrer" : undefined}>{link.rotulo}</a> : <span class="button disabled">{botao.rotulo}</span>}</div></div>{tipo && <span class="wc-tipo">{tipo}</span>}<h3>{link ? <a href={link.href} hreflang={link.idioma ?? undefined} target={link.externo ? "_blank" : undefined} rel={link.externo ? "noopener noreferrer" : undefined}>{c.titulo}</a> : c.titulo}</h3>{c.previa && <a class="preview-link" href={c.previa.href}>👁 {c.previa.rotulo}</a>}</article>
 
 <script>
+  // Modelo F: a barrinha do marca-página na capa (o progresso do capítulo marcado mais recente daquela obra, neste navegador)
+  import { CHAVE_DAS_MARCAS, lerMarcas } from "../scripts/marcaPagina/regras";
+  try {
+    const marcas = Object.entries(lerMarcas(localStorage.getItem(CHAVE_DAS_MARCAS))).sort((a, b) => b[1].t - a[1].t);
+    document.querySelectorAll<HTMLElement>(".work-card[data-obra]").forEach((el) => {
+      const g = marcas.find(([id]) => id.startsWith(`works/${el.dataset["obra"]}/`))?.[1].g;
+      const barra = el.querySelector<HTMLElement>(".wc-progresso");
+      if (!barra || typeof g !== "number") return;
+      barra.hidden = false;
+      (barra.firstElementChild as HTMLElement).style.width = `${Math.max(3, Math.round(g * 100))}%`;
+    });
+  } catch {
+    /* sem armazenamento */
+  }
+
   // Imagem que não carrega: a capa vira um bloco liso (o bloco 5 do static/site.js).
   // Se a imagem já falhou antes deste script rodar, troca na hora; senão, fica de olho no erro.
-  document.querySelectorAll<HTMLImageElement>(".work-card > img").forEach((img) => {
+  document.querySelectorAll<HTMLImageElement>(".work-card .wc-capa > img").forEach((img) => {
     const trocar = () => {
       const bloco = document.createElement("div");
       bloco.className = "nocover";
@@ -44,20 +66,39 @@ const release = c.ordem.release === undefined ? undefined : String(c.ordem.relea
       scrollbar-width: thin; scrollbar-color: var(--green) transparent;
       -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
               mask-image: linear-gradient(to right, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%); }
-    .work-card { flex: 0 0 clamp(210px, 25%, 310px); scroll-snap-align: start; display: flex; flex-direction: column; align-items: flex-start; background: linear-gradient(to bottom, #e7fcf3, #e4e4e4); padding: 15px; border-radius: var(--radius); font-size: .88rem; box-shadow: 0 4px 12px #0000001f; }
-    .work-card img, .work-card .nocover { width: 100%; border-radius: 8px; background: #cfdcd6; aspect-ratio: 2/3; object-fit: cover; }
-    .work-card h3 { margin: .8rem 0 .3rem; }
-    .work-card p { margin: 0 0 auto; padding-bottom: .4rem; }
+    .work-card { flex: 0 0 clamp(150px, 22%, 240px); scroll-snap-align: start; display: flex; flex-direction: column; align-items: stretch; min-width: 0; font-size: .88rem; }
+    .wc-capa { position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 16px #0004; background: #cfdcd6; aspect-ratio: 2/3; }
+    .work-card .wc-capa img, .work-card .nocover { display: block; width: 100%; height: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 0; background: #cfdcd6; }
+    .wc-link { position: absolute; inset: 0; z-index: 1; }
+    .work-card:hover .wc-capa, .work-card:focus-within .wc-capa { box-shadow: 0 0 18px var(--cyan); }
+    .wc-progresso { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 1.4rem .7rem .6rem; background: linear-gradient(#140d1e00, #140d1ecc); pointer-events: none; }
+    .wc-progresso[hidden] { display: none; }
+    .wc-progresso > span { display: block; height: 4px; border-radius: 2px; background: var(--mint); box-shadow: 0 0 8px #2ee0b0cc; }
+    /* no mouse: o resumo e o botão sobem por cima da capa (o clique fora do botão continua indo para a história) */
+    .wc-sobre {
+      position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; gap: .7rem; padding: 1rem;
+      background: linear-gradient(#140d1e1a 0, #140d1ee6 55%); color: #fff; opacity: 0; transition: opacity .18s; pointer-events: none;
+    }
+    .wc-sobre p { margin: 0; font-size: .85rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; }
+    .wc-sobre .button { align-self: flex-start; pointer-events: auto; }
+    @media (hover: hover) { .work-card:hover .wc-sobre, .work-card:focus-within .wc-sobre { opacity: 1; } }
+    @media (hover: none) { .wc-sobre { display: none; } }
+    .wc-tipo { margin-top: .7rem; font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--teal); }
+    .work-card h3 { margin: .15rem 0 0; font-size: clamp(1rem, 1.6vw, 1.3rem); line-height: 1.12; }
+    .work-card h3 a { color: var(--green); text-decoration: none; }
+    .work-card h3 a:hover { text-shadow: 0 0 14px var(--cyan); }
+    /* a estrela dos favoritos mora no canto da capa (a capa não tem mais a moldura de 15px do cartão antigo) */
+    .work-card .fav-janela { top: 0; right: 0; z-index: 3; border-top-right-radius: 12px; }
     .work-card[hidden] { display: none; }
     .works { hyphens: manual; }
     .preview-link { margin-top: .6rem; font-size: .78rem; }
-    .work-card .nocover { min-height: 0; aspect-ratio: 2/3; display: grid; place-items: center; }
-    /* grade da página Histórias: 4 por linha; a 5ª começa a linha de baixo */
-    .works.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; overflow: visible; scroll-snap-type: none; padding: .4rem 0 1rem;
+    .work-card .nocover { min-height: 0; display: grid; place-items: center; }
+    /* grade da página Histórias: 4 por linha; a 5ª começa a linha de baixo (Modelo F: no celular, 2 por linha) */
+    .works.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem 1.4rem; overflow: visible; scroll-snap-type: none; padding: .4rem 0 1rem;
       -webkit-mask-image: none; mask-image: none; }
     .works.grid .work-card { flex: none; width: auto; min-width: 0; }
     @media (max-width: 900px) { .works.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 440px) { .works.grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 900px) { .works.grid { gap: 1.3rem .9rem; } }
     .work-card .button { white-space: nowrap; padding-left: .9rem; padding-right: .9rem; max-width: 100%; }
     /* as seções que reúnem cartões (Histórias e Outras histórias) */
     .stories-block { clear: none; }
