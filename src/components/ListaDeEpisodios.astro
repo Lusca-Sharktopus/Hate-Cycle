@@ -24,6 +24,11 @@ const T = lang === "pt" ? { titulo: "Episódios", agora: "Assistindo agora", vis
   const secao = document.querySelector<HTMLElement>(".episodios");
   if (secao) {
     const eps = [...secao.querySelectorAll<HTMLAnchorElement>(".ep")];
+    // miniatura que não carrega (YouTube fora do ar ou bloqueado): fica o fundo roxo com o ▶, sem o ícone de imagem quebrada
+    secao.querySelectorAll<HTMLImageElement>(".ep-miniatura img").forEach((img) => {
+      if (img.complete && img.naturalWidth === 0) img.remove();
+      else img.addEventListener("error", () => img.remove());
+    });
     const atual = eps.find((e) => e.getAttribute("aria-current") === "page");
     let marcas: ReturnType<typeof lerMarcas> = {};
     try {
