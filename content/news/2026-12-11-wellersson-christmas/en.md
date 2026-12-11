@@ -1,8 +1,6 @@
 ---
 title: New Video from the Di Vario Residence: Wellersson really likes christmas
 date: 2026-12-11
-# draft until the video goes public (Dec 11, 14:00): delete this line and "draft: true" here and in pt.md
-draft: true
 thumb: news/wellersson-christmas.png
 tags:
   - New Video
