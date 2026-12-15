@@ -1,7 +1,7 @@
 ---
 title: New Video from the Di Vario Residence: Wellersson really likes christmas
 date: 2026-12-11
-thumb: news/wellersson-christmas.png
+thumb: news/wellersson-christmas-santa.png
 tags:
   - New Video
   - Hello? Di Vario Residence
