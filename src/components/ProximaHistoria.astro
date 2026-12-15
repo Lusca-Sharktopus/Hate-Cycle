@@ -32,7 +32,7 @@ const DIRECOES = ["prev", "next"] as const;
 ---
 
 {/* Atenção às quebras de linha: o HTML sai exatamente como está escrito (compressHTML: false). */}
-<section class="reader-box paper story-order" data-story-order data-ordem={b.ordemInicial} aria-labelledby={ID_DO_TITULO} style={`--so-em:${b.emDosRotulos};--so-em-1:${b.emDoMaiorRotulo}`}><div class="so-top"><p class="so-title" id={ID_DO_TITULO}>{b.titulo}</p><div class="so-pick"><span class="so-valor" aria-hidden="true">{nomeDaInicial}</span><select class="so-select" aria-labelledby={ID_DO_TITULO} disabled>{b.opcoes.map((o) => <option value={o.valor} selected={o.valor === b.ordemInicial}>{o.rotulo}</option>)}</select></div><div class="so-botoes" role="group" aria-labelledby={ID_DO_TITULO}><span class="so-pilula" aria-hidden="true"></span>{b.opcoes.map((o) => <button type="button" class="so-botao" data-ordem={o.valor} aria-pressed={o.valor === b.ordemInicial ? "true" : "false"} disabled>{o.rotulo}</button>)}</div></div>{ORDENS.map((ordem) => <div class="so-order" data-ordem={ordem} hidden={ordem !== b.ordemInicial}>{DIRECOES.map((direcao) => { const lado = direcao === "prev" ? b.listas[ordem].anterior : b.listas[ordem].proximo; return lado ? <LadoDaOrdem lado={lado} direcao={direcao} /> : <span class={`so-lugar ${direcao}`} aria-hidden="true"><span class="so-art"></span><span class="so-label">&nbsp;<svg class="so-arrow" viewBox="0 0 120 14"></svg></span></span>; })}{b.listas[ordem].foraDaOrdem && <p class="so-note">{b.avisosDeForaDaOrdem[ordem]}</p>}</div>)}</section>
+<section class="reader-box paper story-order" data-story-order data-ordem={b.ordemInicial} aria-labelledby={ID_DO_TITULO} style={`--so-em:${b.emDosRotulos};--so-em-1:${b.emDoMaiorRotulo}`}><div class="so-top"><p class="so-title" id={ID_DO_TITULO}>{b.titulo}</p><div class="so-pick"><span class="so-valor" aria-hidden="true">{nomeDaInicial}</span><select class="so-select" aria-labelledby={ID_DO_TITULO} disabled>{b.opcoes.map((o) => <option value={o.valor} selected={o.valor === b.ordemInicial}>{o.rotulo}</option>)}</select></div><div class="so-botoes" role="group" aria-labelledby={ID_DO_TITULO}><span class="so-pilula" aria-hidden="true"></span>{b.opcoes.map((o) => { const partes = /^(.*?)(\s+order)$/i.exec(o.rotulo); return <button type="button" class="so-botao" data-ordem={o.valor} aria-pressed={o.valor === b.ordemInicial ? "true" : "false"} disabled>{partes ? <Fragment>{partes[1]}<span class="so-sufixo">{partes[2]}</span></Fragment> : o.rotulo}</button>; })}</div></div>{ORDENS.map((ordem) => <div class="so-order" data-ordem={ordem} hidden={ordem !== b.ordemInicial}>{DIRECOES.map((direcao) => { const lado = direcao === "prev" ? b.listas[ordem].anterior : b.listas[ordem].proximo; return lado ? <LadoDaOrdem lado={lado} direcao={direcao} /> : <span class={`so-lugar ${direcao}`} aria-hidden="true"><span class="so-art"></span><span class="so-label">&nbsp;<svg class="so-arrow" viewBox="0 0 120 14"></svg></span></span>; })}{b.listas[ordem].foraDaOrdem && <p class="so-note">{b.avisosDeForaDaOrdem[ordem]}</p>}</div>)}</section>
 
 <script>
   import "../scripts/ordem/index";
@@ -82,6 +82,12 @@ const DIRECOES = ["prev", "next"] as const;
     .so-botoes.so-medido .so-botao[aria-pressed="true"] { background: transparent; box-shadow: none; }
     .so-botoes.so-sem-animacao .so-pilula { transition: none; }
     @media (prefers-reduced-motion: reduce) { .so-pilula, .so-botao { transition: none; } }
+    /* 15/12 (pedido do autor): no celular, em inglês, o "order" só aparece na opção escolhida ("Chronological order | Release"),
+       para os dois botões caberem na caixa; a pílula acompanha a largura nova (o script mede de novo a cada troca) */
+    @media (max-width: 700px) {
+      .so-botao[aria-pressed="false"] .so-sufixo { display: none; }
+      .so-botao { padding: .45rem .85rem; }
+    }
     .so-botao:disabled { cursor: default; }
     .so-botao:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
     :root[data-tema="escuro"] .reader-box.story-order {

@@ -33,6 +33,7 @@ const T = lang === "pt"
   );
   // nas obras em vídeo não há marca-página de texto: a barra aparece sozinha
   document.querySelectorAll<HTMLElement>(".barra-leitura.bl-video").forEach((b) => {
+    document.body.appendChild(b); // fora do <main>, para o rodapé não passar por cima dela
     b.hidden = false;
     document.body.classList.add("com-barra-de-leitura");
   });

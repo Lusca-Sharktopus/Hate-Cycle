@@ -360,6 +360,8 @@ function iniciar(texto: HTMLElement, caixa: HTMLElement, id: string): void {
 
   // os botões da barra de leitura
   if (barra) {
+    // vai para o fim do <body>: dentro do <main> (que tem z-index), o rodapé passava por cima da barra
+    document.body.appendChild(barra);
     barra.hidden = false;
     document.body.classList.add("com-barra-de-leitura");
     barra.querySelector(".bl-ir")?.addEventListener("click", () => irAoMarcaPagina(true));
