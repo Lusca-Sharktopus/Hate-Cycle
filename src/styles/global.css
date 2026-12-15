@@ -108,6 +108,15 @@
   :root[data-tema="escuro"] .button.ghost { background: transparent; color: var(--green); }
   :root[data-tema="escuro"] .tag { color: #1a1226; }
   :root[data-tema="escuro"] a:hover { color: #fff; }
+  /* 15/12 ("esses textos brancos não contrastam o bastante"): no tema escuro o "verde" dos botões é o menta claro, então o texto e os ícones
+     em cima dele ficam escuros (roxo-noite) em vez de brancos */
+  :root[data-tema="escuro"] :is(.sorter select, .fav-filtro, .politica-fechar, .side-btn, .pg-btn, .rail-btn, .pagination [aria-current], .embed-btn.is-on, .c-tabs button[aria-pressed="true"]) { color: #1a1226; }
+  :root[data-tema="escuro"] .sorter select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231a1226' stroke-width='2'/%3E%3C/svg%3E");
+  }
+  :root[data-tema="escuro"] .sort-dir span { color: #1a1226; opacity: .35; }
+  :root[data-tema="escuro"] :is(.sort-dir[data-dir="asc"] .up, .sort-dir[data-dir="desc"] .down) { color: #1a1226; opacity: 1; }
+  :root[data-tema="escuro"] .fav-filtro[aria-pressed="true"] svg { fill: #1a1226; stroke: #1a1226; }
   /* as caixas que ficam de papel no tema escuro (a "em ordem" e o capítulo com cor própria no texto): o link no mouse volta ao verde
      do papel, em vez do branco (15/12: "letra branca no fundo branco") */
   :root[data-tema="escuro"] :is(.reader-box.story-order, .reader-box.paper:has(.story [style*="color"])) a:hover { color: var(--green); }
