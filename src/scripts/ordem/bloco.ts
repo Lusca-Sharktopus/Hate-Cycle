@@ -17,12 +17,26 @@ export function iniciarBloco(bloco: HTMLElement, armazenamento: Armazenamento | 
 
   // Modelo F (11/12/2026): os dois botões (Cronológica | Lançamento) mudam o mesmo seletor
   const botoes = Array.from(bloco.querySelectorAll<HTMLButtonElement>("button.so-botao[data-ordem]"));
+  // 15/12 (pedido do autor): a pílula verde que desliza até a opção escolhida (só a posição e a largura, em variáveis do grupo)
+  const grupo = bloco.querySelector<HTMLElement>(".so-botoes");
+  const posicionarPilula = (): void => {
+    const escolhido = botoes.find((b) => b.getAttribute("aria-pressed") === "true");
+    if (!grupo || !escolhido || !escolhido.offsetWidth) return;
+    grupo.style.setProperty("--so-x", `${escolhido.offsetLeft}px`);
+    grupo.style.setProperty("--so-w", `${escolhido.offsetWidth}px`);
+    if (!grupo.classList.contains("so-medido")) {
+      // a primeira vez ela já nasce no lugar, sem deslizar
+      grupo.classList.add("so-sem-animacao", "so-medido");
+      requestAnimationFrame(() => requestAnimationFrame(() => grupo.classList.remove("so-sem-animacao")));
+    }
+  };
   const mostrar = (ordem: Ordem): void => {
     for (const lista of listas) lista.hidden = lista.dataset["ordem"] !== ordem;
     seletor.value = ordem;
     nome.textContent = seletor.selectedOptions[0]?.textContent ?? "";
     bloco.dataset["ordem"] = ordem;
     for (const b of botoes) b.setAttribute("aria-pressed", String(b.dataset["ordem"] === ordem));
+    posicionarPilula();
   };
 
   const inicial = ordemValida(bloco.dataset["ordem"]) ? bloco.dataset["ordem"] : ORDEM_PADRAO;
@@ -34,6 +48,8 @@ export function iniciarBloco(bloco: HTMLElement, armazenamento: Armazenamento | 
     mostrar(seletor.value);
     guardarOrdem(armazenamento, seletor.value);
   });
+  // a largura dos botões muda quando a fonte chega ou a tela muda de tamanho
+  if (grupo && typeof ResizeObserver !== "undefined") new ResizeObserver(posicionarPilula).observe(grupo);
   for (const b of botoes) {
     b.disabled = false;
     b.addEventListener("click", () => {
