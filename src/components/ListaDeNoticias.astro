@@ -9,19 +9,26 @@
 // do site atual. Não quebre as linhas longas do HTML abaixo.
 import { assetUrl } from "../lib/assets";
 import type { PaginaDaLista } from "../lib/artigos";
+import { tamanhoDaImagem } from "../lib/imagens";
 
 interface Props {
   pagina: PaginaDaLista;
 }
 
 const { pagina: p } = Astro.props;
+// Modelo F (15/12, pedido do autor: "imagens com baixa qualidade se tornam extremamente agravantes"): o tamanho de cada miniatura.
+// Só imagem com 800 px ou mais pode ser o destaque (a imagem grande do topo); a de menos de 420 px não estica até a largura do
+// cartão: fica no tamanho dela (no máximo 1,5×), com uma cópia desfocada dela mesma de fundo.
+const LARGURA_DO_DESTAQUE = 800;
+const LARGURA_DO_CARTAO = 420;
+const tamanhos = await Promise.all(p.linhas.map((n) => (n.miniatura ? tamanhoDaImagem(n.miniatura) : Promise.resolve(null))));
 const semScript = "<style>.news-item[hidden]{display:block}</style>";
 ---
 
 {/* Modelo F (11/12/2026): cada notícia é um cartão (imagem em cima, etiquetas, título, data e resumo), em grade de duas colunas, e a lista
      se separa por mês (os títulos dos meses e o destaque — a primeira notícia da página, grande, com o título por cima da imagem — o
      <script> daqui põe a cada desenho, porque dependem da página e da busca). */}
-<div class="wrap block news-wrap"><h1>{p.titulo}</h1><div class="news-tools"><input type="search" class="news-search" placeholder={p.busca.placeholder} aria-label={p.busca.placeholder} autocomplete="off" /></div><div class="news-list">{p.linhas.map((n) => <article class="news-item" hidden={n.escondidaNoInicio} data-search={n.busca} data-mes={n.mes}><a class="news-thumb" href={n.url} tabindex="-1" aria-hidden="true">{n.miniatura ? <img src={assetUrl(n.miniatura)} alt="" loading="lazy" /> : <span class="news-sem-imagem"></span>}</a><div class="news-text">{n.tags.length > 0 && <div class="chips">{n.tags.map((tag) => <span class="tag">{tag}</span>)}</div>}<h2><a href={n.url}>{n.titulo}</a></h2><time>{n.data}</time>{n.corte ? <p>{n.corte.inicio}<span class="news-fade">{n.corte.fim}</span> <a class="more" href={n.url}>…{p.rotuloDoLink}</a></p> : <p>{n.resumo} <a class="more" href={n.url}>{p.rotuloDoLink}</a></p>}</div></article>)}</div><p class="news-none" hidden>{p.busca.semResultados}</p><nav class="pagination" aria-label={p.paginacao.rotulo} data-prev={p.paginacao.anterior} data-next={p.paginacao.proximo} data-per={p.paginacao.porPagina}></nav><noscript set:html={semScript}></noscript></div>
+<div class="wrap block news-wrap"><h1>{p.titulo}</h1><div class="news-tools"><input type="search" class="news-search" placeholder={p.busca.placeholder} aria-label={p.busca.placeholder} autocomplete="off" /></div><div class="news-list">{p.linhas.map((n, k) => { const tam = tamanhos[k]; const pequena = !!tam && tam.largura < LARGURA_DO_CARTAO; return <article class={pequena ? "news-item news-pequena" : "news-item"} hidden={n.escondidaNoInicio} data-search={n.busca} data-mes={n.mes} data-grande={tam && tam.largura >= LARGURA_DO_DESTAQUE ? "" : undefined}><a class="news-thumb" href={n.url} tabindex="-1" aria-hidden="true" style={pequena && n.miniatura ? `--larg:${tam.largura}px;--fundo:url("${assetUrl(n.miniatura)}")` : undefined}>{n.miniatura ? <img src={assetUrl(n.miniatura)} alt="" loading="lazy" /> : <span class="news-sem-imagem"></span>}</a><div class="news-text">{n.tags.length > 0 && <div class="chips">{n.tags.map((tag) => <span class="tag">{tag}</span>)}</div>}<h2><a href={n.url}>{n.titulo}</a></h2><time>{n.data}</time>{n.corte ? <p>{n.corte.inicio}<span class="news-fade">{n.corte.fim}</span> <a class="more" href={n.url}>…{p.rotuloDoLink}</a></p> : <p>{n.resumo} <a class="more" href={n.url}>{p.rotuloDoLink}</a></p>}</div></article>; })}</div><p class="news-none" hidden>{p.busca.semResultados}</p><nav class="pagination" aria-label={p.paginacao.rotulo} data-prev={p.paginacao.anterior} data-next={p.paginacao.proximo} data-per={p.paginacao.porPagina}></nav><noscript set:html={semScript}></noscript></div>
 
 <style is:global>
   @layer site {
@@ -92,6 +99,15 @@ const semScript = "<style>.news-item[hidden]{display:block}</style>";
       .news-destaque .news-text { padding: 4rem 14px 14px; border-radius: 0 0 14px 14px; }
       .news-destaque h2 { font-size: 1.45rem; }
       .news-destaque time { font-size: .75rem; }
+    }
+    /* imagem pequena (menos de 420 px): no tamanho dela (até 1,5×), centrada, com a própria imagem desfocada de fundo */
+    .news-pequena .news-thumb { position: relative; display: grid; place-items: center; }
+    .news-pequena .news-thumb::before {
+      content: ""; position: absolute; inset: -12px; background: var(--fundo) center / cover; filter: blur(14px) saturate(1.1); opacity: .5;
+    }
+    .news-pequena .news-thumb img {
+      position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: min(100%, calc(var(--larg) * 1.5)); max-height: 100%;
+      object-fit: contain; border-radius: 6px;
     }
     :root[data-tema="escuro"] .news-search { background: var(--superficie); color: var(--ink); }
     :root[data-tema="escuro"] .news-sem-imagem { background: linear-gradient(135deg, #2c2140, #3a2b52); }
@@ -192,7 +208,13 @@ const semScript = "<style>.news-item[hidden]{display:block}</style>";
       let primeira = true;
       for (const it of itens) {
         if (it.hidden) continue;
-        if (primeira && it.querySelector(".news-thumb img")) it.classList.add("news-destaque");
+        // o destaque: a primeira da página, se a imagem dela for grande o bastante (senão a página fica sem destaque)
+        const img = it.querySelector<HTMLImageElement>(".news-thumb img");
+        if (primeira && img && it.hasAttribute("data-grande")) {
+          it.classList.add("news-destaque");
+          if (!img.dataset["sizes"]) img.dataset["sizes"] = img.sizes;
+          img.sizes = "(max-width: 800px) 92vw, 860px";
+        } else if (img?.dataset["sizes"]) img.sizes = img.dataset["sizes"];
         primeira = false;
         const mes = it.dataset["mes"] ?? "";
         if (grade === null || mes !== anterior) {

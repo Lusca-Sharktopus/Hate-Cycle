@@ -45,6 +45,9 @@ export function perfilDoLugar(lugar: Lugar): Perfil | null {
   const em = (c: string) => p.has(c) || a.has(c);
   // ── o que os componentes do Astro desenham ──
   if (em("work-card")) return a.has("rail") ? PERFIS.capaDoCarrossel : PERFIS.capaDaGrade;
+  if (em("historia-capa")) return PERFIS.capaDoTrilho; // Modelo F: as capas do trilho da home
+  if (p.has("cap-heroi-capa")) return PERFIS.capaDoCapitulo; // Modelo F: a capa no topo do capítulo de texto
+  if (p.has("cap-heroi-logo")) return PERFIS.logoDaCapa; // … e a logo branca por cima dela (antes da regra da title-image)
   if (em("char-card") || em("portrait")) return PERFIS.capaDaGrade;
   if (em("update")) return PERFIS.atualizacao;
   if (em("emi-photo")) return PERFIS.emissario;

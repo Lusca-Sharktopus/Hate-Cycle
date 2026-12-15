@@ -52,8 +52,15 @@ export const PERFIS = {
   atualizacao: { nome: "atualizacao", larguras: [280, 560], sizes: "(max-width: 700px) 290px, 270px", qualidade: 82 },
   /** Foto de emissário: quadrada, 126–179 px. */
   emissario: { nome: "emissario", larguras: [180, 360], sizes: "180px", qualidade: 82 },
-  /** Miniatura da lista de notícias: quadrada, 96–160 px. */
-  miniatura: { nome: "miniatura", larguras: [160, 320], sizes: "160px", qualidade: 82 },
+  /** Miniatura da lista de notícias (Modelo F, 15/12): o cartão da grade, ~410 px no computador e meia tela no celular. Quando a notícia
+   *  é o destaque da página (a imagem grande, ~840 px), o script da lista troca o `sizes` e o navegador busca a versão maior. */
+  miniatura: { nome: "miniatura", larguras: [320, 520, 860, 1300], sizes: "(max-width: 800px) 46vw, 420px", qualidade: 82 },
+  /** Modelo F: as capas do trilho "Histórias" da home: até 220 px no computador, um terço da tela no celular. */
+  capaDoTrilho: { nome: "capa-do-trilho", larguras: [240, 440, 660], sizes: "(max-width: 700px) 32vw, 220px", qualidade: 82 },
+  /** Modelo F: a capa no topo dos capítulos de texto, a largura da folha (até ~1000 px). */
+  capaDoCapitulo: { nome: "capa-do-capitulo", larguras: [600, 1000, 1400, 2000], sizes: "(max-width: 1100px) 100vw, 1000px", qualidade: 84 },
+  /** Modelo F: a logo branca por cima dessa capa, até 440 px. */
+  logoDaCapa: { nome: "logo-da-capa", larguras: [440, 880], sizes: "(max-width: 700px) 280px, 440px", qualidade: 85 },
   /** Figura grande de uma notícia comum (a folha estreita, até ~760 px). */
   figuraDeNoticia: { nome: "figura-de-noticia", larguras: [480, 760, 1140], sizes: "(max-width: 800px) 100vw, 760px", qualidade: 82 },
   /** Figurinhas (stickers) da notícia colagem: 149–284 px, com transparência. */
@@ -125,6 +132,28 @@ const infos = new Map<string, Promise<InfoDaImagem | null>>();
  * O que importa saber do arquivo para decidir se compensa otimizá-lo. `null` = não otimizar (não existe, não é PNG/JPEG,
  * é animado ou é leve demais). Lê cada arquivo uma vez só por build.
  */
+const tamanhos = new Map<string, Promise<{ largura: number; altura: number } | null>>();
+/**
+ * Modelo F (15/12): só a largura e a altura de uma imagem de static/ (de qualquer tamanho de arquivo, ao contrário de `lerImagem`, que
+ * ignora as leves). A lista de Notícias usa para não pôr imagem pequena no destaque e para mostrar as miniaturas pequenas sem esticar.
+ */
+export function tamanhoDaImagem(arquivo: string): Promise<{ largura: number; altura: number } | null> {
+  const guardado = tamanhos.get(arquivo);
+  if (guardado) return guardado;
+  const lendo = (async () => {
+    const caminho = join(RAIZ_ESTATICOS(), arquivo);
+    if (!/\.(png|jpe?g|gif|webp|avif)$/i.test(arquivo) || !existsSync(caminho) || !statSync(caminho).isFile()) return null;
+    try {
+      const m = await sharp(readFileSync(caminho)).metadata();
+      return m.width && m.height ? { largura: m.width, altura: m.pageHeight ?? m.height } : null;
+    } catch {
+      return null;
+    }
+  })();
+  tamanhos.set(arquivo, lendo);
+  return lendo;
+}
+
 export function lerImagem(arquivo: string): Promise<InfoDaImagem | null> {
   const guardada = infos.get(arquivo);
   if (guardada) return guardada;

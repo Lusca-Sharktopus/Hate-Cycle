@@ -1,6 +1,8 @@
 ---
 title: Support
 summary: Ways to support the project.
+# 15/12/2026 (pedido do autor): fora do site público por enquanto (some do menu e o endereço deixa de existir; aparece só na prévia).
+draft: true
 ---
 
 <div style="text-align:center">
