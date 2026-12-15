@@ -108,6 +108,9 @@
   :root[data-tema="escuro"] .button.ghost { background: transparent; color: var(--green); }
   :root[data-tema="escuro"] .tag { color: #1a1226; }
   :root[data-tema="escuro"] a:hover { color: #fff; }
+  /* as caixas que ficam de papel no tema escuro (a "em ordem" e o capítulo com cor própria no texto): o link no mouse volta ao verde
+     do papel, em vez do branco (15/12: "letra branca no fundo branco") */
+  :root[data-tema="escuro"] :is(.reader-box.story-order, .reader-box.paper:has(.story [style*="color"])) a:hover { color: var(--green); }
 
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; scroll-behavior: auto !important; }
