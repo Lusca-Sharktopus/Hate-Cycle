@@ -326,7 +326,8 @@ describe("a lista de endereços do dist/ é a da baseline (mais o sitemap)", () 
     // As páginas .html que vêm prontas de static/ (as do site antigo: produtos.html, night.html…) não são páginas
     // geradas: a baseline as lista em outros_de_static_relevantes (próximo teste), como faz o tools/baseline.py.
     const deStatic = new Set(baselineUrls.outros_de_static_relevantes.filter((f) => f.endsWith(".html")).map((f) => f.slice(1)));
-    const html = arquivosDe(dist).filter((a) => a.endsWith(".html") && !deStatic.has(a)).map(enderecoDoHtml).sort();
+    // a página-porta da ficha (/ficha/, 16/12/2026) não existe no site antigo: só ela fica de fora (tests/ficha.test.ts)
+    const html = arquivosDe(dist).filter((a) => a.endsWith(".html") && !deStatic.has(a) && a !== "ficha/index.html").map(enderecoDoHtml).sort();
     expect(html).toEqual([...baselineUrls.html].sort());
     expect(html).toHaveLength(193);
   });
@@ -806,7 +807,7 @@ describe("T17d: as três obras novas só existem na prévia; o leitor página a 
       expect(NOVAS.test(texto), arquivo).toBe(false);
       for (const m of texto.matchAll(/<script\b[^>]*\bsrc="((?:https?:)?\/\/[^"]*)"/g)) expect(oficiais, arquivo).toContain(m[1]);
     }
-    expect(arquivosDe(dist).filter((a) => a.endsWith(".html"))).toHaveLength(197); // as 193 de baseline/urls.json + as 4 páginas antigas de static/ (B35)
+    expect(arquivosDe(dist).filter((a) => a.endsWith(".html"))).toHaveLength(198); // as 193 de baseline/urls.json + as 4 páginas antigas de static/ (B35) + a porta da ficha (/ficha/, 16/12)
   });
 
   test("prévia: a página da Beira de Estrada lista os dois capítulos (como Luz & Sangue); os cartões levam a ela, ao Pêndulo e ao jogo", () => {

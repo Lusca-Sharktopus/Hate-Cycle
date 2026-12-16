@@ -1,0 +1,31 @@
+---
+// A página-porta da ficha de personagem (16/12/2026, pedido do autor): /ficha/, só para a conta do autor.
+//
+// Esta página NÃO contém a ficha. Ela só confere a sessão (o mesmo login do botão da conta do cabeçalho) e, se a conta for admin,
+// baixa a ficha do balde PRIVADO `ficha-privada` do Supabase (migração 20261216000000_ficha_privada.sql) e a abre por cima da página.
+// Quem não é o autor vê só o aviso; o Supabase recusa o download para qualquer outra conta. O repositório e o site são públicos, por
+// isso a ficha nunca entra aqui. Fora dos buscadores (noindex) e do sitemap (o sitemap só lista o conteúdo de content/).
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { langs } from "../../lib/config";
+
+const semIdiomas = Object.fromEntries(langs.map((l) => [l, null]));
+---
+
+<BaseLayout lang="pt" title="Ficha de Personagem" alternates={semIdiomas} seed="/ficha/" noindex>
+  <div class="wrap block ficha-porta">
+    <h1>Ficha de Personagem</h1>
+    <p data-ficha-aviso aria-live="polite">Conferindo a sua conta…</p>
+    <noscript><p>A ficha precisa de JavaScript.</p></noscript>
+  </div>
+  <iframe data-ficha-quadro title="Ficha de Personagem" hidden></iframe>
+</BaseLayout>
+
+<style is:global>
+  .ficha-porta { min-height: 40vh; }
+  iframe[data-ficha-quadro] { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 1000; background: #135c48; }
+  body:has(iframe[data-ficha-quadro]:not([hidden])) { overflow: hidden; }
+</style>
+
+<script>
+  import "../../scripts/ficha/index";
+</script>
