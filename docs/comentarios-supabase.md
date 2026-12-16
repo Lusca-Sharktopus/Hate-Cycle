@@ -210,6 +210,18 @@ Como as imagens ficam guardadas: o navegador reduz a imagem para no máximo 1600
 
 **Como foi provado:** `python3 tools/banco_local.py` (casos "imagem:"); no site, `tests/formato-dos-comentarios.test.ts` (as marcas, os endereços aceitos, as contas do editor) e `tests/comentarios-dom.test.ts` (a caixa inteira, com HTML e endereços estranhos dentro das marcas).
 
+### Migração de 16/12/2026: a ficha de personagem privada
+
+Arquivo: `supabase/migrations/20261216000000_ficha_privada.sql`. **Ainda não rodada no seu projeto.** Não depende de nenhuma outra além da inicial.
+
+O que muda: o site ganha a página **hatecycle.com/ficha/** (fora dos buscadores, fora dos menus). Ela pede o login do botão da conta e, se a conta for a sua (admin), abre a ficha automática do sistema de RPG por cima da página. Para qualquer outra pessoa aparece "Esta página é só do autor". O repositório e o site são públicos, então **a ficha não está neles**: ela mora num balde **privado** do Storage, `ficha-privada`, que só uma conta admin consegue baixar. O personagem continua salvo no navegador (como no arquivo local), agora no endereço do site.
+
+**Como aplicar (~2 minutos):** SQL Editor → New query → cole **tudo** de `supabase/migrations/20261216000000_ficha_privada.sql` → **Run** → "Success. No rows returned". Pode rodar de novo sem estragar nada. Para conferir: menu **Storage** → deve aparecer o balde `ficha-privada` **sem** a marca "Public".
+
+**Como subir (e atualizar) a ficha:** Storage → `ficha-privada` → **Upload files** → escolha `ficha.html` e `dados.js`; depois **Create folder** `produtos` → entre nela → Upload de todos os ícones `.png`. Os ícones vão **com nome sem acento** (`Expressao.png`, `Poscognicao.png`), porque o Storage recusa acento no nome; a ficha procura assim. Para atualizar, suba o arquivo novo por cima (o painel pergunta se substitui). O painel usa a chave de serviço do projeto, por isso consegue subir; pelo site ninguém sobe, troca nem apaga nada nesse balde.
+
+**Como foi provado:** `tests/ficha.test.ts` (a montagem da ficha baixada e a página publicada sem nada da ficha) e a página aberta no navegador com e sem conta.
+
 ### GIFs do KLIPY (10/11/2026): a chave
 
 O botão **GIF** só aparece depois que você puser uma chave do KLIPY no `config.json`. (O Tenor, do Google, foi desligado em 30/06/2026.) A chave é pública como a chave anon do Supabase: vai para o navegador de quem abre o seletor, e o KLIPY espera isso.
