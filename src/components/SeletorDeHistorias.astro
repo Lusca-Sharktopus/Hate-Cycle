@@ -21,7 +21,7 @@ const T = lang === "pt"
 const ordensDoCelular = dados.ordens.filter((o) => o.valor === "release" || o.valor === "chrono");
 ---
 
-<div class="sorter" data-grid={idDaGrade} data-lang={lang} data-labels={direcoesComoJson(dados.direcoes)}><input type="search" class="story-search" placeholder={dados.placeholderDaBusca} aria-label={dados.placeholderDaBusca} autocomplete="off" />{dados.midias.length > 0 && <label class="media-filter"><span class="sr-only">{filtro.rotulo}</span><select class="media-select" aria-label={filtro.rotulo}><option value="">{filtro.todos}</option>{dados.midias.map((m) => <option value={m.valor}>{m.rotulo}</option>)}</select></label>}<label><span class="sr-only">{dados.rotuloDaOrdem}</span><select>{dados.ordens.map((o) => <option value={o.valor}>{o.rotulo}</option>)}</select></label><button type="button" class="sort-dir" data-dir="asc"><span class="up">↑</span><span class="down">↓</span></button><div class="ordem-seg" role="group" aria-label={T.ordem}>{ordensDoCelular.map((o) => <button type="button" data-modo={o.valor} aria-pressed="false">{o.rotulo}</button>)}</div>{dados.midias.length > 0 && <button type="button" class="filtros-abrir" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>{T.filtros}<span class="filtros-conta" hidden></span></button>}{dados.midias.length > 0 && <dialog class="filtros-gaveta" aria-label={T.filtros} data-ver={T.ver} data-ver1={T.ver1}><div class="fg-topo"><strong>{T.filtros}</strong><button type="button" class="fg-fechar" aria-label={T.fechar}>×</button></div><p class="fg-titulo">{T.tipo}</p><div class="fg-chips"><button type="button" data-midia="" aria-pressed="true">{filtro.todos}</button>{dados.midias.map((m) => <button type="button" data-midia={m.valor} aria-pressed="false">{m.rotulo}</button>)}</div><button type="button" class="fg-favoritas" role="switch" aria-checked="false" hidden><span class="fg-chave" aria-hidden="true"></span>{T.favoritas}</button><div class="fg-botoes"><button type="button" class="fg-limpar">{T.limpar}</button><button type="button" class="fg-ver button"></button></div></dialog>}</div>
+<div class="sorter" data-grid={idDaGrade} data-lang={lang} data-labels={direcoesComoJson(dados.direcoes)}><input type="search" class="story-search" placeholder={dados.placeholderDaBusca} aria-label={dados.placeholderDaBusca} autocomplete="off" />{dados.midias.length > 0 && <label class="media-filter"><span class="sr-only">{filtro.rotulo}</span><select class="media-select" aria-label={filtro.rotulo}><option value="">{filtro.todos}</option>{dados.midias.map((m) => <option value={m.valor}>{m.rotulo}</option>)}</select></label>}<label><span class="sr-only">{dados.rotuloDaOrdem}</span><select>{dados.ordens.map((o) => <option value={o.valor}>{o.rotulo}</option>)}</select></label><button type="button" class="sort-dir" data-dir="asc"><span class="up">↑</span><span class="down">↓</span></button><div class="ordem-seg" role="group" aria-label={T.ordem}><span class="os-pilula" aria-hidden="true"></span>{ordensDoCelular.map((o) => <button type="button" data-modo={o.valor} aria-pressed="false">{o.rotulo}</button>)}</div>{dados.midias.length > 0 && <button type="button" class="filtros-abrir" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg><span class="fa-rotulo">{T.filtros}</span><span class="filtros-conta" hidden></span></button>}{dados.midias.length > 0 && <dialog class="filtros-gaveta" aria-label={T.filtros} data-ver={T.ver} data-ver1={T.ver1}><div class="fg-topo"><strong>{T.filtros}</strong><button type="button" class="fg-fechar" aria-label={T.fechar}>×</button></div><p class="fg-titulo">{T.tipo}</p><div class="fg-chips"><button type="button" data-midia="" aria-pressed="true">{filtro.todos}</button>{dados.midias.map((m) => <button type="button" data-midia={m.valor} aria-pressed="false">{m.rotulo}</button>)}</div><button type="button" class="fg-favoritas" role="switch" aria-checked="false" hidden><span class="fg-chave" aria-hidden="true"></span>{T.favoritas}</button><div class="fg-botoes"><button type="button" class="fg-limpar">{T.limpar}</button><button type="button" class="fg-ver button"></button></div></dialog>}</div>
 
 <script>
   // Comportamento do seletor (o bloco 1 do static/site.js, agora em TypeScript).
@@ -119,7 +119,23 @@ const ordensDoCelular = dados.ordens.filter((o) => o.valor === "release" || o.va
 
     // ── Modelo F: os botões de ordem do celular (mexem no mesmo menu de ordem) ──
     const botoesDeOrdem = [...caixa.querySelectorAll<HTMLButtonElement>(".ordem-seg > button")];
-    const marcarOrdem = () => botoesDeOrdem.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset["modo"] === seletor.value)));
+    // 16/12: a pílula verde desliza até a ordem escolhida, como na caixa "em ordem" dos capítulos
+    const grupoDeOrdem = caixa.querySelector<HTMLElement>(".ordem-seg");
+    const posicionarPilula = () => {
+      const escolhido = botoesDeOrdem.find((b) => b.getAttribute("aria-pressed") === "true");
+      if (!grupoDeOrdem || !escolhido || !escolhido.offsetWidth) return;
+      grupoDeOrdem.style.setProperty("--os-x", `${escolhido.offsetLeft}px`);
+      grupoDeOrdem.style.setProperty("--os-w", `${escolhido.offsetWidth}px`);
+      if (!grupoDeOrdem.classList.contains("os-medida")) {
+        grupoDeOrdem.classList.add("os-sem-animacao", "os-medida");
+        requestAnimationFrame(() => requestAnimationFrame(() => grupoDeOrdem.classList.remove("os-sem-animacao")));
+      }
+    };
+    if (grupoDeOrdem && typeof ResizeObserver !== "undefined") new ResizeObserver(posicionarPilula).observe(grupoDeOrdem);
+    const marcarOrdem = () => {
+      botoesDeOrdem.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset["modo"] === seletor.value)));
+      posicionarPilula();
+    };
     botoesDeOrdem.forEach((b) =>
       b.addEventListener("click", () => {
         seletor.value = b.dataset["modo"] ?? "release";
@@ -213,18 +229,35 @@ const ordensDoCelular = dados.ordens.filter((o) => o.valor === "release" || o.va
     @media (max-width: 700px) {
       .stories-head { display: block; }
       .stories-head .sub { margin-bottom: .8rem; }
-      .stories-head .sorter { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .55rem; }
-      .stories-head .story-search { grid-column: 1 / -1; width: 100%; }
+      /* 16/12 (os dois botões de ordem não cabiam ao lado de "Filtros" num celular de 360 px): a busca e "Filtros" na primeira linha,
+         os dois botões de ordem sozinhos na segunda, cada um com metade da largura */
+      .stories-head .sorter { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .55rem; }
+      .stories-head .story-search { grid-column: 1; grid-row: 1; width: 100%; min-width: 0; }
       .stories-head .sorter > label, .stories-head .sort-dir { display: none; }
-      .ordem-seg { display: flex; grid-column: 1 / 3; background: var(--superficie); border: 1px solid var(--linha); border-radius: 999px; padding: 3px; }
-      .ordem-seg > button { flex: 1; border: 0; border-radius: 999px; padding: .5rem .4rem; white-space: nowrap; hyphens: none; font: 600 .8rem var(--font-text); background: transparent; color: var(--muted); cursor: pointer; }
+      .ordem-seg { position: relative; display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; grid-column: 1 / -1; grid-row: 2; background: var(--superficie); border: 1px solid var(--linha); border-radius: 999px; padding: 3px; }
+      .ordem-seg > button { position: relative; z-index: 1; min-width: 0; border: 0; border-radius: 999px; padding: .55rem .5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; hyphens: none; font: 600 .88rem var(--font-text); background: transparent; color: var(--muted); cursor: pointer; transition: color .22s ease; }
       .ordem-seg > button[aria-pressed="true"] { background: var(--green); color: #fff; }
-      .filtros-abrir { display: inline-flex; align-items: center; gap: .35rem; height: 2.6rem; padding: 0 .9rem; border: 0; border-radius: 999px; background: var(--green); color: #fff; font: 600 .9rem var(--font-text); cursor: pointer; }
+      /* a pílula que desliza (o script mede o botão escolhido; antes disso, o próprio botão é verde) */
+      .os-pilula {
+        position: absolute; top: 3px; bottom: 3px; left: 0; width: var(--os-w, 0px); transform: translateX(var(--os-x, 0px)); border-radius: 999px;
+        background: var(--green); opacity: 0; pointer-events: none; transition: transform .32s cubic-bezier(.3, .7, .2, 1), width .32s cubic-bezier(.3, .7, .2, 1);
+      }
+      .ordem-seg.os-medida .os-pilula { opacity: 1; }
+      .ordem-seg.os-medida > button[aria-pressed="true"] { background: transparent; }
+      .ordem-seg.os-sem-animacao .os-pilula { transition: none; }
+      .filtros-abrir { grid-column: 2; grid-row: 1; display: inline-flex; align-items: center; gap: .35rem; height: 3rem; padding: 0 1rem; border: 0; border-radius: 999px; background: var(--green); color: #fff; font: 600 .9rem var(--font-text); cursor: pointer; }
       .filtros-abrir svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
       .filtros-conta { display: inline-grid; place-items: center; min-width: 1.2rem; height: 1.2rem; border-radius: 999px; background: var(--mint); color: var(--night); font-size: .72rem; }
       .filtros-conta[hidden] { display: none; }
       .stories-head .sorter .fav-filtro { display: none; }
       :root[data-tema="escuro"] .ordem-seg > button[aria-pressed="true"], :root[data-tema="escuro"] .filtros-abrir { color: #1a1226; }
+      @media (prefers-reduced-motion: reduce) { .os-pilula, .ordem-seg > button { transition: none; } }
+      /* celular bem estreito (ou letra grande): "Filtros" vira só o ícone, para a busca não ficar espremida */
+      @media (max-width: 340px) {
+        .filtros-abrir .fa-rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .filtros-abrir { padding: 0 .9rem; }
+        .ordem-seg > button { padding-left: .3rem; padding-right: .3rem; }
+      }
       /* a gaveta sobe de baixo, por cima da página escurecida */
       .filtros-gaveta[open] {
         display: block; position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 85svh; margin: 0; padding: 1.1rem 1.2rem calc(1.2rem + env(safe-area-inset-bottom));
