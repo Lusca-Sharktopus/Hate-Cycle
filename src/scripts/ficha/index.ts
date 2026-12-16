@@ -58,6 +58,10 @@ async function abrir(): Promise<void> {
     }));
 
     const doc = montarDocumento(await fichaRes.data.text(), await dadosRes.data.text(), icones);
+    // O <iframe> nasce dentro do <main>, que é uma camada própria (position: relative; z-index: 1, global.css): ali o z-index dele
+    // só vale dentro do <main>, e o cabeçalho (z-index 5) ficava por cima da ficha. Solto direto no <body>, ele cobre a página
+    // inteira (cabeçalho, faixa do topo, rodapé). Antes do src, para não carregar a ficha duas vezes.
+    if (quadro.parentElement !== document.body) document.body.append(quadro);
     quadro.src = URL.createObjectURL(new Blob([doc], { type: "text/html" }));
     quadro.hidden = false;
     quadro.focus();
