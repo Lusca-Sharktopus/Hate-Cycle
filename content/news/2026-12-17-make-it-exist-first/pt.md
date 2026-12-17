@@ -10,4 +10,6 @@ tags:
 
 {{embed:https://www.instagram.com/p/DhDtuiUmnKE/}}
 
-Também no [TikTok](https://www.tiktok.com/@hate.cycle/photo/7720333549613731093) e na [aba Comunidade do YouTube](https://www.youtube.com/post/UgkxiJ3XG6zjYObld9YSaR9Zk4Ke5vwP_d4M).
+Essa é uma arte feita para Luz & Sangue, RPG transmitido ao vivo pelo Adolas Podcast em colaboração com a Hᴀᴛᴇ Cʏᴄʟᴇ produções! episódios disponíveis no canal Adolas Podcast no YouTube! [@Adolas Podcast](https://www.youtube.com/@AdolasPodcast)
+
+Também no [TikTok](https://www.tiktok.com/@hate.cycle/photo/7720333549613731093) e na [aba Comunidade do YouTube](https://www.youtube.com/post/UgkxRZ35CDKRUKsCX0mEPGfMavYlqxkAx5g-).

@@ -10,4 +10,6 @@ tags:
 
 {{embed:https://www.instagram.com/p/DhDtuiUmnKE/}}
 
-Also on [TikTok](https://www.tiktok.com/@hate.cycle/photo/7720333549613731093) and on the [YouTube Community tab](https://www.youtube.com/post/UgkxiJ3XG6zjYObld9YSaR9Zk4Ke5vwP_d4M).
+This is an artwork made for Light & Blood, an RPG streamed live by Adolas Podcast in collaboration with Hᴀᴛᴇ Cʏᴄʟᴇ Productions! Episodes available on the Adolas Podcast channel on YouTube! [@Adolas Podcast](https://www.youtube.com/@AdolasPodcast)
+
+Also on [TikTok](https://www.tiktok.com/@hate.cycle/photo/7720333549613731093) and on the [YouTube Community tab](https://www.youtube.com/post/UgkxRZ35CDKRUKsCX0mEPGfMavYlqxkAx5g-).
