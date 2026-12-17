@@ -1,5 +1,5 @@
 ---
-title: Official Artwork: Make It Exist First, Make It Good Later
+title: Official Artwork: La Sacra Bibbia
 date: 2026-12-17
 thumb: news/make-it-exist-first.jpg
 tags:

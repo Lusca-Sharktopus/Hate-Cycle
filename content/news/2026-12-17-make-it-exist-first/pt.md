@@ -1,5 +1,5 @@
 ---
-title: Arte Oficial: Primeiro faz existir, depois faz ficar bom
+title: Arte Oficial: La Sacra Bibbia
 date: 2026-12-17
 thumb: news/make-it-exist-first.jpg
 tags:
