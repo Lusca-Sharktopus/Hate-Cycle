@@ -10,4 +10,4 @@ tags:
 
 {{embed:https://www.instagram.com/p/DhDtuiUmnKE/}}
 
-Também no [TikTok](https://www.tiktok.com/@hate.cycle/photo/7719571625347271954) e na [aba Comunidade do YouTube](https://www.youtube.com/post/UgkxiJ3XG6zjYObld9YSaR9Zk4Ke5vwP_d4M).
+Também no [TikTok](https://www.tiktok.com/@hate.cycle/photo/7720333549613731093) e na [aba Comunidade do YouTube](https://www.youtube.com/post/UgkxiJ3XG6zjYObld9YSaR9Zk4Ke5vwP_d4M).
