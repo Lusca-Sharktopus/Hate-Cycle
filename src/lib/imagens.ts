@@ -71,6 +71,8 @@ export const PERFIS = {
   /** Bloco "estou lendo em ordem…": uma CAMADA da arte animada (T17h; um personagem com fundo transparente). A tela de montagem ocupa o mesmo
    *  espaço da arte de um lado (até ~340 px; 46% da tela no celular) e a camada, uma fração dela: as larguras vão até o tamanho da tela em tela 2x. */
   camadaDaOrdem: { nome: "camada-da-ordem", larguras: [160, 320, 640, 960], sizes: "(max-width: 700px) 46vw, 340px", qualidade: 85 },
+  /** A logo da história na barra de leitura do pé da tela (22/12/2026): 38 px de altura, até 220 px de largura (18 px no celular). */
+  logoDaBarra: { nome: "logo-da-barra", larguras: [240, 480], sizes: "(max-width: 700px) 130px, 220px", qualidade: 85 },
   /** Logo do título de um capítulo (as "title-image"): 159–370 px, com transparência. */
   tituloDeCapitulo: { nome: "titulo-de-capitulo", larguras: [380, 760], sizes: "380px", qualidade: 85 },
   /** Páginas de quadrinho no leitor: a largura do leitor, até 900 px. */

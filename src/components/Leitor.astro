@@ -45,8 +45,8 @@ const c = l.conteudo;
 {l.temCartaQueVira && <CartaQueVira />}
 {l.temPostsAlternados && <PostsAlternados />}
 {c.formato === "prose" && <MarcaPagina />}
-{c.formato === "prose" && <BarraDeLeitura titulo={l.tituloDaObra} lang={l.lang} />}
-{c.formato === "video" && l.episodios.length > 1 && <BarraDeLeitura titulo={`${l.tituloDaObra} · ${l.rotuloDoNumero ?? ""}`} lang={l.lang} episodios={{ total: l.episodios.length, atual: l.episodios.findIndex((e) => e.atual) + 1 }} />}
+{c.formato === "prose" && <BarraDeLeitura titulo={l.tituloDaObra} logo={l.cabecalho.logo?.arquivo} lang={l.lang} />}
+{c.formato === "video" && l.episodios.length > 1 && <BarraDeLeitura titulo={l.tituloDaObra} logo={l.cabecalho.logo?.arquivo} sufixo={l.cabecalho.logo ? (l.rotuloDoNumero ?? undefined) : ` · ${l.rotuloDoNumero ?? ""}`} lang={l.lang} episodios={{ total: l.episodios.length, atual: l.episodios.findIndex((e) => e.atual) + 1 }} />}
 
 <style is:global>
   @layer site {
