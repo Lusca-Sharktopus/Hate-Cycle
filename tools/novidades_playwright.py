@@ -1,13 +1,14 @@
-"""Novidades e notificações: o sino da janela da conta e a bolinha do botão da conta (28/11/2026, pedido do autor; só no site novo).
+"""Novidades e notificações: o sino do cabeçalho e a bolinha nele (28/11/2026, pedido do autor; só no site novo; o sino saiu da janela
+da conta e foi para o cabeçalho, entre o tema e a conta, em 22/12/2026).
 
 No navegador de verdade (Playwright), com o site Astro servido em localhost e um Supabase FALSO no nível da rede (as chaves da página
 são trocadas por marcadores antes de qualquer script ler; nada sai do computador). A primeira novidade do /pt/novidades.json do site
 servido faz o papel da "notícia nova" (anotada pela função depois da última visita da pessoa ao sino):
-  A. bolinha no botão da conta e no sino (1100 e 390 px); a tela do sino lista as novidades com "Nova" na primeira;
-     abrir conta tudo como visto (a bolinha some no cabeçalho); Esc volta ao perfil;
+  A. o sino aparece entre o tema e a conta, com a bolinha (1100 e 390 px; os três botões sem se tocar); o clique abre a janela direto
+     nas Novidades, com "Nova" na primeira; abrir conta tudo como visto (a bolinha some); Esc fecha;
   B. "Receber notificações": o navegador pede a permissão (dada pelo teste), o /sw.js registra; a inscrição no serviço do navegador
      não sai daqui (sem rede), e a tela mostra o erro sem quebrar nada;
-  C. conta sem nada novo: sem bolinha.
+  C. conta sem nada novo: sem bolinha. Sem conta: sem sino.
   D. (01/12) aviso de comentário: "Fulano respondeu seu comentário em <página>" acende a bolinha, aparece no sino com "Nova" e o
      começo do comentário; o clique leva à página com #comentarios e a caixa de comentários fica na tela.
 
@@ -122,26 +123,32 @@ with sync_playwright() as p:
         f.anotadas = [{"item_id": primeira, "first_seen_at": "2026-11-28T10:00:00+00:00"}] + [{"item_id": n["id"], "first_seen_at": "2026-11-01T10:00:00+00:00"} for n in novidades[1:]]
         # volta de login com o token no endereço (a conta é antiga: o perfil não abre sozinho)
         ctx, pg, erros = pagina(b, f, "/pt/works/" + f.hash(UID), largura)
-        pg.wait_for_selector("button.hc-conta .hc-conta-ponto", timeout=8000)
-        exige(True, "bolinha no botão da conta do cabeçalho")
+        pg.wait_for_selector("button.hc-sino .hc-sino-ponto", timeout=8000); pg.wait_for_selector("button.hc-conta .c-foto", timeout=8000)
+        exige(True, "bolinha no sino do cabeçalho")
+        exige(pg.locator("button.hc-conta .hc-conta-ponto, button.hc-conta .hc-sino-ponto").count() == 0, "o botão da conta sem bolinha")
+        caixas = pg.evaluate("""() => ['.hc-tema', '.hc-sino', '.hc-conta'].map(s => { const r = document.querySelector('.site-header ' + s).getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; })""")
+        exige(caixas[0][1] <= caixas[1][0] + 0.5 and caixas[1][1] <= caixas[2][0] + 0.5, f"tema · sino · conta, nesta ordem e sem se tocar ({[[round(x) for x in c] for c in caixas]})")
+        exige(abs((caixas[0][2] + caixas[0][3]) - (caixas[1][2] + caixas[1][3])) < 6, "o sino na mesma altura do tema")
         foto(pg, f"A-cabecalho-{largura}.png")
-        pg.click("button.hc-conta"); pg.wait_for_selector(".c-modal.c-conta .c-perfil-sino .c-ponto", timeout=8000)
-        exige(True, "bolinha no sino da janela")
-        foto(pg, f"A-perfil-{largura}.png")
-        pg.click(".c-perfil-sino"); pg.wait_for_selector(".c-novidades-lista a.c-novidade", timeout=8000); pg.wait_for_timeout(500)
+        exige(pg.locator(".c-modal.c-conta").count() == 0, "nada aberto antes do clique")
+        pg.click("button.hc-sino"); pg.wait_for_selector(".c-modal.c-conta .c-novidades-lista a.c-novidade", timeout=8000); pg.wait_for_timeout(500)
+        exige(pg.locator(".c-perfil-topo").count() == 0, "o sino abre direto nas Novidades (sem passar pelo perfil)")
         exige(pg.locator(".c-novidade-nova").count() == 1, "uma novidade marcada como Nova")
-        exige(pg.locator("button.hc-conta .hc-conta-ponto").count() == 0, "a bolinha do cabeçalho some ao abrir o sino")
+        exige(pg.locator("button.hc-sino .hc-sino-ponto").count() == 0, "a bolinha do sino some ao abrir")
         exige(any("mark_notifications_seen" in l for l in f.log), "o banco marcou tudo como visto")
         foto(pg, f"A-sino-{largura}.png")
         pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
-        exige(pg.locator(".c-perfil-topo").count() == 1, "Esc volta ao perfil")
+        exige(pg.locator(".c-modal.c-conta").count() == 0, "Esc fecha")
+        pg.click("button.hc-conta"); pg.wait_for_selector(".c-modal.c-conta .c-perfil-topo", timeout=8000)
+        exige(pg.locator(".c-perfil-sino").count() == 0, "a janela da conta não tem mais o sino")
+        foto(pg, f"A-perfil-{largura}.png")
         exige(erros == [], f"sem erro de JavaScript {erros}")
         ctx.close()
     print("B. ligar as notificações (sem rede para o serviço do navegador)")
     f = Falso(); f.conta(UID, "a@teste.test", "Fulana", "2026-11-01T12:00:00Z", "2026-11-01T12:00:00Z", "2026-11-01T12:00:00Z")
     ctx, pg, erros = pagina(b, f, "/pt/" + f.hash(UID))
     pg.wait_for_selector("button.hc-conta .c-foto", timeout=8000)
-    pg.click("button.hc-conta"); pg.wait_for_selector(".c-perfil-sino"); pg.click(".c-perfil-sino")
+    pg.click("button.hc-sino")
     pg.wait_for_function("() => { const e = document.querySelector('.c-chave-estado'); return e && e.textContent }", timeout=8000)
     print("   permissão no navegador:", pg.evaluate("Notification.permission"), "| estado:", pg.locator(".c-chave-estado").inner_text())
     permissao = pg.evaluate("Notification.permission")
@@ -162,7 +169,14 @@ with sync_playwright() as p:
     f.anotadas = [{"item_id": n["id"], "first_seen_at": "2026-11-01T10:00:00+00:00"} for n in novidades]
     ctx, pg, erros = pagina(b, f, "/pt/" + f.hash(UID))
     pg.wait_for_selector("button.hc-conta .c-foto", timeout=8000); pg.wait_for_timeout(1500)
-    exige(pg.locator("button.hc-conta .hc-conta-ponto").count() == 0, "sem bolinha")
+    exige(pg.locator("button.hc-sino").is_visible() and pg.locator(".hc-sino-ponto").count() == 0, "sino sem bolinha")
+    ctx.close()
+    f = Falso()
+    ctx, pg, erros = pagina(b, f, "/pt/")
+    pg.wait_for_selector("button.hc-conta", state="visible", timeout=8000); pg.wait_for_timeout(1000)
+    exige(not pg.locator("button.hc-sino").is_visible(), "sem conta: sem sino")
+    foto(pg, "C-sem-conta.png")
+    exige(erros == [], f"sem erro de JavaScript {erros}")
     ctx.close()
     print("D. aviso de comentário (01/12)")
     UID2 = "22222222-2222-4222-8222-222222222222"
@@ -179,9 +193,9 @@ with sync_playwright() as p:
     for largura in (1100, 390):
         f.visto = "2026-11-20T00:00:00+00:00"
         ctx, pg, erros = pagina(b, f, "/pt/" + f.hash(UID), largura)
-        pg.wait_for_selector("button.hc-conta .hc-conta-ponto", timeout=8000)
-        exige(True, f"bolinha no cabeçalho pelo aviso ({largura}px)")
-        pg.click("button.hc-conta"); pg.wait_for_selector(".c-perfil-sino .c-ponto", timeout=8000); pg.click(".c-perfil-sino")
+        pg.wait_for_selector("button.hc-sino .hc-sino-ponto", timeout=8000)
+        exige(True, f"bolinha no sino pelo aviso ({largura}px)")
+        pg.click("button.hc-sino")
         pg.wait_for_selector(".c-novidades-lista a.c-novidade-aviso", timeout=8000); pg.wait_for_timeout(500)
         aviso = pg.locator("a.c-novidade-aviso").first
         titulo = aviso.locator(".c-novidade-titulo").inner_text()

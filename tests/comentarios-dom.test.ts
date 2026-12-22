@@ -13,7 +13,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { afterAll, afterEach, beforeEach, describe, expect, test } from "vitest";
 import { iniciarComentarios, lerConfiguracao, type ConfiguracaoDosComentarios } from "../src/scripts/comentarios/caixa";
-import { mensagemDaConta, nomeLimpo, problemaNoNome, TEXTOS_DA_CONTA } from "../src/scripts/comentarios/conta";
+import { abrirJanelaDaConta, mensagemDaConta, nomeLimpo, problemaNoNome, TEXTOS_DA_CONTA } from "../src/scripts/comentarios/conta";
 
 const NOME_ATAQUE = '<img src=x onerror="globalThis.hcXss=1"><b>nome</b>';
 const CORPO_ATAQUE = '<img src=x onerror="globalThis.hcXss=2"><script>globalThis.hcXss=3</script><b>negrito?</b>';
@@ -374,8 +374,8 @@ describe("a janela da conta (03/11; redesenhada em 09/11): foto, nome, favoritos
   test("Meus Favoritos: capas na ordem da lista, link só para o site ou https, título com HTML só como texto", async () => {
     FAVORITOS = ["fora", "nao-existe", "ossos", "mau"];
     const j = await abrir();
-    // 28/11: a janela também pede as novidades (a bolinha do sino)
-    expect([...PEDIDOS].sort()).toEqual(["/pt/novidades.json", "/pt/obras.json"]);
+    // 22/12: a janela do perfil não pede mais as novidades (o sino e a bolinha foram para o cabeçalho)
+    expect([...PEDIDOS].sort()).toEqual(["/pt/obras.json"]);
     const itens = [...j.querySelectorAll<HTMLElement>(".c-perfil-fav")];
     expect(itens.map((i) => i.querySelector(".c-perfil-fav-nome")?.textContent)).toEqual(["Fora", "<b>Ossos</b>", "Mau"]);
     expect(itens.map((i) => i.getAttribute("href"))).toEqual(["https://www.youtube.com/watch?v=x", "/pt/works/all-in-a-nights-work/", null]);
@@ -399,26 +399,41 @@ describe("a janela da conta (03/11; redesenhada em 09/11): foto, nome, favoritos
     { item_id: "news/2026-11-10-velha", first_seen_at: "2026-11-10T15:00:00+00:00" },
   ];
 
-  test("o sino fica ao lado da lixeira; sem novidade que a pessoa não viu, sem bolinha", async () => {
+  /** 22/12/2026: as Novidades abrem pelo sino do cabeçalho (painel.ts → abrirJanelaDaConta com tela "novidades"). */
+  async function abrirNovidades(): Promise<HTMLElement> {
+    document.body.replaceChildren();
+    document.documentElement.className = "";
+    abrirJanelaDaConta({
+      sb: clienteFalso(EU),
+      lang: "pt",
+      id: EU.user.id,
+      base: CFG.url,
+      nome: "Eu",
+      foto: null,
+      admin: false,
+      aoMudar: () => undefined,
+      aoApagar: () => undefined,
+      tela: "novidades",
+    });
+    await esperar();
+    const j = document.querySelector<HTMLElement>(".c-modal.c-conta");
+    expect(j?.querySelector(".c-dialog.c-novidades"), "abriu direto nas Novidades").not.toBeNull();
+    return j as HTMLElement;
+  }
+
+  test("o perfil não tem mais o sino (22/12: ele foi para o cabeçalho); só a lixeira e o ×", async () => {
     const j = await abrir();
     const acoes = [...j.querySelectorAll(".c-perfil-acoes > button")].map((b) => b.className);
-    expect(acoes).toEqual(["c-perfil-botao c-perfil-sino", "c-perfil-botao c-perfil-lixo", "c-perfil-botao c-perfil-x"]);
-    expect(j.querySelector(".c-perfil-sino .c-ponto")).toBeNull();
-    expect(j.querySelector(".c-perfil-sino")?.getAttribute("aria-label")).toBe(TEXTOS_DA_CONTA.pt.sino);
+    expect(acoes).toEqual(["c-perfil-botao c-perfil-lixo", "c-perfil-botao c-perfil-x"]);
   });
 
-  test("novidade que a pessoa não viu: bolinha no sino; a tela lista as novidades (texto só como texto, link só do site), marca a nova e conta tudo como visto", async () => {
+  test("novidade que a pessoa não viu: a tela (pelo sino do cabeçalho) lista as novidades (texto só como texto, link só do site), marca a nova e conta tudo como visto", async () => {
     NOVIDADES_JSON = NOVIDADES;
     ANOTADAS = ANOTADAS_DO_TESTE;
     const vistas: string[] = [];
     const ouvir = () => vistas.push("vistas");
     document.addEventListener("hc-novidades-vistas", ouvir);
-    const j = await abrir();
-    await esperar();
-    const sino = j.querySelector<HTMLButtonElement>(".c-perfil-sino");
-    expect(sino?.querySelector(".c-ponto")).not.toBeNull();
-    expect(sino?.getAttribute("aria-label")).toBe(TEXTOS_DA_CONTA.pt.sinoNovo);
-    sino?.click();
+    const j = await abrirNovidades();
     await esperar();
     const itens = [...j.querySelectorAll<HTMLAnchorElement>(".c-novidades-lista a.c-novidade")];
     // o item com link de fora foi descartado (lerNovidades); a ordem é a do arquivo
@@ -431,11 +446,13 @@ describe("a janela da conta (03/11; redesenhada em 09/11): foto, nome, favoritos
     expect(RPCS_DO_SINO).toContain("mark_notifications_seen");
     expect(vistas).toEqual(["vistas"]);
     conferirSoElementosDoCodigo();
-    // Esc volta à janela, com o foco no sino
+    // sem "Voltar" (a tela é a da janela inteira); Esc fecha
+    expect(j.querySelector(".c-novidades-voltar")).toBeNull();
+    expect(j.textContent).not.toContain("Voltar");
     j.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     await esperar();
-    expect(j.querySelector(".c-perfil-topo")).not.toBeNull();
-    expect(document.activeElement?.classList.contains("c-perfil-sino")).toBe(true);
+    expect(document.querySelector(".c-modal.c-conta")).toBeNull();
+    expect(document.documentElement.classList.contains("c-modal-open")).toBe(false);
     document.removeEventListener("hc-novidades-vistas", ouvir);
   });
 
@@ -447,10 +464,7 @@ describe("a janela da conta (03/11; redesenhada em 09/11): foto, nome, favoritos
       { kind: "outro", comment_id: 3, page_id: "news/teste", created_at: "2026-11-29T10:00:00+00:00" }, // tipo torto: some
     ];
     PAGINAS_JSON = { "works/firestriker/01": { titulo: "Pederneira", url: "/pt/works/firestriker/01/" } };
-    const j = await abrir();
-    await esperar();
-    expect(j.querySelector(".c-perfil-sino .c-ponto")).not.toBeNull();
-    j.querySelector<HTMLButtonElement>(".c-perfil-sino")?.click();
+    const j = await abrirNovidades();
     await esperar();
     const itens = [...j.querySelectorAll<HTMLAnchorElement>(".c-novidades-lista a.c-novidade-aviso")];
     expect(itens.map((a) => a.querySelector(".c-novidade-titulo")?.textContent)).toEqual(["Admin respondeu seu comentário em Pederneira", `${NOME_ATAQUE.slice(0, 30)} comentou`]);
@@ -468,10 +482,7 @@ describe("a janela da conta (03/11; redesenhada em 09/11): foto, nome, favoritos
     ANOTADAS = ANOTADAS_DO_TESTE;
     VISTO_EM = "2026-11-28T11:00:00+00:00";
     try {
-      const j = await abrir();
-      await esperar();
-      expect(j.querySelector(".c-perfil-sino .c-ponto")).toBeNull();
-      j.querySelector<HTMLButtonElement>(".c-perfil-sino")?.click();
+      const j = await abrirNovidades();
       await esperar();
       expect(j.querySelectorAll(".c-novidade-nova")).toHaveLength(0);
       expect(RPCS_DO_SINO).not.toContain("mark_notifications_seen");
@@ -481,8 +492,7 @@ describe("a janela da conta (03/11; redesenhada em 09/11): foto, nome, favoritos
   });
 
   test("notificações: navegador sem suporte deixa o botão desligado, com o aviso; sem novidades, o aviso de vazio", async () => {
-    const j = await abrir();
-    j.querySelector<HTMLButtonElement>(".c-perfil-sino")?.click();
+    const j = await abrirNovidades();
     await esperar();
     const chave = j.querySelector<HTMLButtonElement>(".c-chave");
     expect(chave?.getAttribute("role")).toBe("switch");

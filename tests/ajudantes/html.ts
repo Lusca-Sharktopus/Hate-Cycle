@@ -221,20 +221,27 @@ export const RE_SCRIPT_DOS_FAVORITOS_EMPACOTADO = /<script type="module" src="[^
 
 /**
  * O botão da conta no cabeçalho (10/11/2026, pedido do autor; só no Astro, src/components/Header.astro): o <button class="hc-conta">
- * logo depois do seletor de idioma (com a silhueta em SVG) e, logo depois do </header>, o <script> com window.HC_CONTA (as chaves:
+ * logo depois do seletor de idioma (com a silhueta em SVG; desde 22/12 com o sino <button class="hc-sino"> antes dele) e, logo depois do </header>, o <script> com window.HC_CONTA (as chaves:
  * nunca imprima esse HTML). Forma inesperada (dois botões, botão sem a silhueta) = erro. Devolve o HTML sem os dois e quantos botões havia.
  */
 const RE_BOTAO_DA_CONTA = /<button type="button" class="hc-conta" hidden aria-label="[^"]*" title="[^"]*"(?: data-astro-cid-[a-z0-9]+)?><span class="hc-conta-silhueta"(?: data-astro-cid-[a-z0-9]+)?><svg [^>]*>(?:<circle [^>]*><\/circle>|<circle [^>]*\/>)(?:<path [^>]*><\/path>|<path [^>]*\/>)<\/svg><\/span><\/button>/g;
 const RE_CONFIGURACAO_DA_CONTA = /<script>window\.HC_CONTA=\{[^<]*\};<\/script>/g;
+/** 22/12/2026: o sino das novidades, logo antes do botão da conta (escondido, com o desenho em SVG; Header.astro). Sai junto. */
+const RE_SINO = /<button type="button" class="hc-sino" hidden aria-label="[^"]*" title="[^"]*"(?: data-astro-cid-[a-z0-9]+)?><svg [^>]*>(?:(?:<path [^>]*><\/path>|<path [^>]*\/>)){2}<\/svg><\/button>/g;
 export function semBotaoDaConta(html: string): { html: string; botoes: number } {
   let botoes = 0;
+  let sinos = 0;
   const saida = html
+    .replace(RE_SINO, () => {
+      sinos++;
+      return "";
+    })
     .replace(RE_BOTAO_DA_CONTA, () => {
       botoes++;
       return "";
     })
     .replace(RE_CONFIGURACAO_DA_CONTA, "");
-  if (botoes > 1 || /class="hc-conta"/.test(saida)) throw new Error("botão da conta em forma inesperada");
+  if (botoes > 1 || sinos > botoes || /class="hc-(conta|sino)"/.test(saida)) throw new Error("botão da conta em forma inesperada");
   return { html: saida, botoes };
 }
 

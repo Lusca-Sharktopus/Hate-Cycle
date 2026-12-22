@@ -36,9 +36,6 @@
     .c-perfil-botao::before { content: ""; position: absolute; inset: 0; background: #fff; mask: var(--c-icone) center / var(--c-tam, 44%) no-repeat; -webkit-mask: var(--c-icone) center / var(--c-tam, 44%) no-repeat; }
     .c-perfil-x { --c-icone: url("../assets/conta/fechar.png"); --c-tam: 46%; }
     .c-perfil-lixo { --c-icone: url("../assets/conta/lixeira.png"); --c-tam: 48%; }
-    .c-perfil-sino { --c-icone: url("../assets/conta/sino.png"); --c-tam: 50%; }
-    /* a bolinha: há novidade que a pessoa ainda não viu (no sino e no botão da conta do cabeçalho, Header.astro) */
-    .c-ponto { position: absolute; top: 4%; right: 4%; width: 22%; height: 22%; min-width: 10px; min-height: 10px; border-radius: 50%; background: #ff4b55; box-shadow: 0 0 0 2px #fff, 0 0 8px #ff4b55aa; pointer-events: none; }
     .c-perfil-botao:hover, .c-perfil-botao:focus-visible { box-shadow: 0 0 12px var(--cyan); outline: none; transform: scale(1.04); }
     .c-perfil-lixo:hover, .c-perfil-lixo:focus-visible { background: var(--c-vermelho); box-shadow: 0 0 12px #ff5a5f; }
 
@@ -157,7 +154,6 @@
     .c-novidade-aviso .c-novidade-titulo { font-size: 1.15rem; }
     .c-novidade-aviso .c-novidade-resumo { margin-top: .3rem; padding-left: .6rem; border-left: 3px solid var(--cyan); font-style: italic; }
     .c-novidades .c-perfil-vazio { margin-top: 18px; }
-    .c-novidades .c-novidades-voltar { display: block; margin: 20px 0 0 auto; }
 
     /* ── "Opa! Calma aí!" ── */
     .c-dialog.c-perfil.c-apagar { padding: 18px 40px 40px; text-align: left; }

@@ -17,6 +17,7 @@ import {
   marcarRecebida,
   type DatasDaConta,
 } from "../src/scripts/conta/boasVindas";
+import { TEXTOS_DA_CONTA } from "../src/scripts/comentarios/conta";
 import { ligarPainel } from "../src/scripts/conta/painel";
 
 const CFG = lerConfiguracao({ url: "https://supabase-falso.test", key: "__CHAVE_FALSA__", lang: "pt", ui: {} }) as ConfiguracaoDosComentarios;
@@ -127,7 +128,7 @@ function clienteFalso(sessao: { user: Usuario } | null): { sb: SupabaseClient; e
 const NOVA = (): Usuario => ({ id: "u-nova", email: "a@b.test", created_at: new Date(Date.now() - 3000).toISOString(), email_confirmed_at: new Date(Date.now() - 3000).toISOString(), last_sign_in_at: new Date(Date.now() - 2900).toISOString() });
 const ANTIGA = (): Usuario => ({ id: "u-antiga", email: "c@d.test", created_at: "2026-11-05T12:00:00Z", email_confirmed_at: "2026-11-05T12:00:00Z", last_sign_in_at: new Date(Date.now() - 2000).toISOString() });
 
-function montar(cliente: SupabaseClient): { clicar(): void } {
+function montar(cliente: SupabaseClient): { clicar(): void; novidades(): void } {
   (globalThis as unknown as Record<string, unknown>)["__hcSupabase"] = cliente;
   document.body.replaceChildren();
   document.documentElement.className = "";
@@ -137,9 +138,15 @@ function montar(cliente: SupabaseClient): { clicar(): void } {
   const silhueta = document.createElement("span");
   silhueta.className = "hc-conta-silhueta";
   botao.append(silhueta);
-  document.body.append(botao);
-  return ligarPainel(botao, CFG);
+  // 22/12/2026: o sino do cabeçalho, logo antes do botão da conta (Header.astro), nasce escondido
+  const sino = document.createElement("button");
+  sino.className = "hc-sino";
+  sino.hidden = true;
+  sino.setAttribute("aria-label", "Novidades e notificações");
+  document.body.append(sino, botao);
+  return ligarPainel(botao, CFG, sino);
 }
+const sinoDoCabecalho = () => document.querySelector("button.hc-sino") as HTMLButtonElement;
 async function esperar(voltas = 20): Promise<void> {
   for (let i = 0; i < voltas; i++) await new Promise((r) => setTimeout(r, 0));
 }
@@ -225,7 +232,7 @@ describe("conta recém-criada: o perfil abre sozinho, uma vez (10/11)", () => {
   });
 });
 
-describe("a bolinha do botão da conta (28/11): há novidade que a pessoa não viu", () => {
+describe("o sino do cabeçalho (22/12) e a bolinha (28/11): há novidade que a pessoa não viu", () => {
   const fetchOriginal = globalThis.fetch;
   const NOVIDADES = { versao: "", itens: [{ id: "news/2026-11-28-nova", titulo: "Nova", url: "/pt/news/2026-11-28-nova/", data: "2026-11-28", resumo: "" }] };
   beforeEach(() => {
@@ -241,34 +248,54 @@ describe("a bolinha do botão da conta (28/11): há novidade que a pessoa não v
     delete (globalThis as unknown as Record<string, unknown>)["__hcSupabase"];
   });
 
-  test("anotada depois da última visita ao sino: a bolinha aparece e o rótulo avisa; abrir o sino (o evento) tira", async () => {
+  test("anotada depois da última visita ao sino: a bolinha aparece no SINO (não no botão da conta) e o rótulo avisa; abrir o sino (o evento) tira", async () => {
     ANOTADAS = [{ item_id: "news/2026-11-28-nova", first_seen_at: "2026-11-28T10:00:00+00:00" }];
     montar(clienteFalso({ user: ANTIGA() }).sb);
     await esperar();
     const botao = document.querySelector("button.hc-conta") as HTMLButtonElement;
-    expect(botao.querySelector(".hc-conta-ponto")).not.toBeNull();
+    const sino = sinoDoCabecalho();
+    expect(sino.hidden).toBe(false);
+    expect(sino.querySelector(".hc-sino-ponto")).not.toBeNull();
+    expect(sino.getAttribute("aria-label")).toBe(TEXTOS_DA_CONTA.pt.sinoNovo);
     expect(botao.querySelector(".c-foto")).not.toBeNull();
-    expect(botao.getAttribute("aria-label")).toContain("novidades");
+    expect(botao.querySelector(".hc-conta-ponto, .hc-sino-ponto")).toBeNull();
+    expect(botao.getAttribute("aria-label")).toBe(TEXTOS_DA_CONTA.pt.abrir);
     document.dispatchEvent(new CustomEvent("hc-novidades-vistas"));
-    expect(botao.querySelector(".hc-conta-ponto")).toBeNull();
-    expect(botao.getAttribute("aria-label")).not.toContain("novidades");
+    expect(sino.querySelector(".hc-sino-ponto")).toBeNull();
+    expect(sino.getAttribute("aria-label")).toBe(TEXTOS_DA_CONTA.pt.sino);
+  });
+
+  test("o clique no sino abre a janela da conta direto nas Novidades", async () => {
+    const painel = montar(clienteFalso({ user: ANTIGA() }).sb);
+    await esperar();
+    painel.novidades();
+    await esperar();
+    expect(document.querySelector(".c-modal.c-conta .c-dialog.c-novidades")).not.toBeNull();
+    expect(document.querySelector(".c-modal.c-conta .c-perfil-topo")).toBeNull();
   });
 
   test("anotada antes da última visita (já vista) ou ainda não anotada: sem bolinha", async () => {
     ANOTADAS = [{ item_id: "news/2026-11-28-nova", first_seen_at: "2026-11-10T10:00:00+00:00" }];
     montar(clienteFalso({ user: ANTIGA() }).sb);
     await esperar();
-    expect(document.querySelector("button.hc-conta .hc-conta-ponto")).toBeNull();
+    expect(sinoDoCabecalho().hidden).toBe(false);
+    expect(sinoDoCabecalho().querySelector(".hc-sino-ponto")).toBeNull();
     ANOTADAS = [];
     montar(clienteFalso({ user: ANTIGA() }).sb);
     await esperar();
-    expect(document.querySelector("button.hc-conta .hc-conta-ponto")).toBeNull();
+    expect(sinoDoCabecalho().querySelector(".hc-sino-ponto")).toBeNull();
   });
 
-  test("sem ninguém conectado: nunca há bolinha", async () => {
+  test("sem ninguém conectado: o sino fica escondido e nunca há bolinha; quem entra sem recarregar ganha o sino", async () => {
     ANOTADAS = [{ item_id: "news/2026-11-28-nova", first_seen_at: "2026-11-28T10:00:00+00:00" }];
-    montar(clienteFalso(null).sb);
+    const c = clienteFalso(null);
+    montar(c.sb);
     await esperar();
-    expect(document.querySelector("button.hc-conta .hc-conta-ponto")).toBeNull();
+    expect(sinoDoCabecalho().hidden).toBe(true);
+    expect(document.querySelector(".hc-sino-ponto")).toBeNull();
+    c.entrar(ANTIGA());
+    await esperar();
+    expect(sinoDoCabecalho().hidden).toBe(false);
+    expect(sinoDoCabecalho().querySelector(".hc-sino-ponto")).not.toBeNull();
   });
 });

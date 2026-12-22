@@ -6,6 +6,9 @@
 // janela da conta e a de login) só é baixado quando precisa: a pessoa tem uma sessão guardada neste navegador, está voltando de um
 // login (Google, Twitter, Discord, e-mail), acabou de entrar por outra parte da página ou clicou no botão.
 //
+// O sino (22/12/2026, pedido do autor), entre o botão do tema e o da conta: as novidades e notificações. Nasce escondido e só aparece
+// para quem entrou (com sessão guardada, já aqui, para o cabeçalho não pular quando o painel chega; ./painel.ts confirma ou esconde).
+//
 // A configuração vem do window.HC_CONTA da página (src/lib/comentarios.ts → configuracaoDaConta, o único que lê as chaves).
 // ⚠ Vai para o navegador: não importa nada de src/lib/.
 import { textosComPadrao } from "../comentarios/regras";
@@ -26,6 +29,7 @@ function lerConfiguracao(hc: unknown): { url: string; key: string; lang: string;
 
 const cfg = lerConfiguracao(window.HC_CONTA);
 const botao = document.querySelector<HTMLButtonElement>("button.hc-conta");
+const sino = document.querySelector<HTMLButtonElement>("button.hc-sino");
 
 /** A chave em que o supabase-js guarda a sessão neste navegador ("sb-<projeto>-auth-token"). */
 export function chaveDaSessao(url: string): string {
@@ -64,11 +68,13 @@ if (cfg && botao) {
   }
   const voltandoDoLogin = /access_token=|error_description=|[?&]code=/.test(location.hash + location.search);
   if (leuASessao && !temSessao && !voltandoDoLogin) void cancelarInscricaoSemConta();
-  let painel: Promise<{ clicar(): void }> | null = null;
-  const carregar = () => (painel ??= import("./painel").then((m) => m.ligarPainel(botao, cfg)));
+  if (sino && temSessao) sino.hidden = false;
+  let painel: Promise<{ clicar(): void; novidades(): void }> | null = null;
+  const carregar = () => (painel ??= import("./painel").then((m) => m.ligarPainel(botao, cfg, sino)));
   if (temSessao || voltandoDoLogin) void carregar();
   // alguém entrou nesta página sem recarregar (login por e-mail e senha na caixa de comentários ou nos favoritos): a conexão avisa
   // (src/scripts/supabase/cliente.ts → EVENTO_DE_ENTRADA) e o botão ganha a foto; conta recém-criada = o perfil abre (./painel.ts)
   document.addEventListener("hc-conta-entrou", () => void carregar());
   botao.addEventListener("click", () => void carregar().then((p) => p.clicar()));
+  sino?.addEventListener("click", () => void carregar().then((p) => p.novidades()));
 }

@@ -7,6 +7,10 @@
 // (erro do Google, link de nova senha) fica com a caixa de comentários ou com os favoritos quando a página tem um deles; o botão só
 // cuida disso nas páginas que não têm nenhum dos dois.
 //
+// O sino (22/12/2026, pedido do autor): o botão das novidades e notificações saiu da janela da conta e foi para o cabeçalho, entre o
+// botão do tema e o da conta (Header.astro, button.hc-sino). Só aparece para quem entrou; a bolinha de novidade não vista fica nele
+// (antes ficava no botão da conta) e o clique abre a janela direto na tela das Novidades.
+//
 // Conta recém-criada (10/11/2026, pedido do autor): no PRIMEIRO login de uma conta (./boasVindas.ts), o perfil abre sozinho, uma vez,
 // para a pessoa escolher o nome e a foto antes de comentar. Vale para os quatro jeitos de criar conta (Google, Twitter, Discord e
 // e-mail) e em qualquer página, porque é este arquivo, o do botão do cabeçalho, que abre.
@@ -27,7 +31,11 @@ function outroCuidaDoLogin(): boolean {
   return Boolean(document.querySelector(".hc-comments[data-page]")) || "HC_FAV" in window;
 }
 
-export function ligarPainel(botao: HTMLButtonElement, cfg: ConfiguracaoDosComentarios): { clicar(): void } {
+export function ligarPainel(
+  botao: HTMLButtonElement,
+  cfg: ConfiguracaoDosComentarios,
+  sino: HTMLButtonElement | null = null,
+): { clicar(): void; novidades(): void } {
   const sozinho = !outroCuidaDoLogin();
   // o erro do login é lido ANTES de criar a conexão (o supabase-js limpa o endereço)
   const erroDoLogin = sozinho ? erroDoRetornoDoLogin(location.hash, location.search, cfg.lang) : null;
@@ -35,6 +43,7 @@ export function ligarPainel(botao: HTMLButtonElement, cfg: ConfiguracaoDosComent
   const silhueta = botao.querySelector(".hc-conta-silhueta");
   const rotuloDeFora = botao.getAttribute("aria-label") ?? "";
   const rotuloDeDentro = textosDaConta(cfg.lang).abrir;
+  const T = textosDaConta(cfg.lang);
 
   let quem: { id: string; email?: string | undefined } | null = null;
   let perfil: Perfil | null = null;
@@ -43,11 +52,11 @@ export function ligarPainel(botao: HTMLButtonElement, cfg: ConfiguracaoDosComent
     botao.querySelector(".c-foto")?.remove();
     if (quem) {
       if (silhueta instanceof HTMLElement) silhueta.hidden = true;
-      botao.insertBefore(circuloDaFoto(cfg.url, quem.id, perfil && perfil.avatar_path, "hc-conta-foto"), botao.querySelector(".hc-conta-ponto"));
-      const rotulo = botao.querySelector(".hc-conta-ponto") ? textosDaConta(cfg.lang).abrirComNovidades : rotuloDeDentro;
-      botao.setAttribute("aria-label", rotulo);
-      botao.title = rotulo;
+      botao.appendChild(circuloDaFoto(cfg.url, quem.id, perfil && perfil.avatar_path, "hc-conta-foto"));
+      botao.setAttribute("aria-label", rotuloDeDentro);
+      botao.title = rotuloDeDentro;
       botao.classList.add("hc-conta-dentro");
+      if (sino) sino.hidden = false;
     } else {
       mostrarPonto(false);
       contaDaBolinha = null;
@@ -55,6 +64,7 @@ export function ligarPainel(botao: HTMLButtonElement, cfg: ConfiguracaoDosComent
       botao.setAttribute("aria-label", rotuloDeFora);
       botao.title = rotuloDeFora;
       botao.classList.remove("hc-conta-dentro");
+      if (sino) sino.hidden = true;
     }
   }
 
@@ -74,22 +84,21 @@ export function ligarPainel(botao: HTMLButtonElement, cfg: ConfiguracaoDosComent
     void conferirNovidades(eu);
   }
 
-  // ── a bolinha (28/11/2026): há novidade no site que a pessoa ainda não viu (o sino da janela da conta, ../conta/novidades.ts) ──
+  // ── a bolinha (28/11/2026; no sino do cabeçalho desde 22/12): há novidade no site que a pessoa ainda não viu (../conta/novidades.ts) ──
   /** A conta para a qual a bolinha já foi conferida nesta página (uma consulta por conta, não a cada troca de nome ou foto). */
   let contaDaBolinha: string | null = null;
   function mostrarPonto(sim: boolean): void {
-    botao.querySelector(".hc-conta-ponto")?.remove();
+    if (!sino) return;
+    sino.querySelector(".hc-sino-ponto")?.remove();
     if (sim) {
       const ponto = document.createElement("span");
-      ponto.className = "hc-conta-ponto";
+      ponto.className = "hc-sino-ponto";
       ponto.setAttribute("aria-hidden", "true");
-      botao.appendChild(ponto);
+      sino.appendChild(ponto);
     }
-    if (quem) {
-      const rotulo = sim ? textosDaConta(cfg.lang).abrirComNovidades : rotuloDeDentro;
-      botao.setAttribute("aria-label", rotulo);
-      botao.title = rotulo;
-    }
+    const rotulo = sim ? T.sinoNovo : T.sino;
+    sino.setAttribute("aria-label", rotulo);
+    sino.title = rotulo;
   }
   async function conferirNovidades(eu: string): Promise<void> {
     if (contaDaBolinha === eu) return;
@@ -184,7 +193,7 @@ export function ligarPainel(botao: HTMLButtonElement, cfg: ConfiguracaoDosComent
 
   const avisar = () => document.dispatchEvent(new CustomEvent(EVENTO_DA_CONTA));
 
-  function abrirPerfil(): void {
+  function abrirPerfil(tela: "perfil" | "novidades" = "perfil"): void {
     if (!quem) return;
     const eu = quem;
     abrirJanelaDaConta({
@@ -195,6 +204,7 @@ export function ligarPainel(botao: HTMLButtonElement, cfg: ConfiguracaoDosComent
       nome: (perfil && perfil.display_name) || "",
       foto: perfil && perfil.avatar_path,
       admin: Boolean(perfil && perfil.is_admin),
+      tela,
       aoMudar: () => {
         void lerPerfil();
         avisar();
@@ -212,6 +222,13 @@ export function ligarPainel(botao: HTMLButtonElement, cfg: ConfiguracaoDosComent
     clicar(): void {
       void pronto.then(() => {
         if (quem) abrirPerfil();
+        else login.abrir();
+      });
+    },
+    /** O sino do cabeçalho: a janela abre direto nas Novidades (sem conta, o sino nem aparece; se aparecer, abre o login). */
+    novidades(): void {
+      void pronto.then(() => {
+        if (quem) abrirPerfil("novidades");
         else login.abrir();
       });
     },

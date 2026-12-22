@@ -452,5 +452,11 @@ describe("o botão da conta no cabeçalho (10/11)", () => {
     expect(semBotaoDaConta("<header></header>")).toEqual({ html: "<header></header>", botoes: 0 });
     expect(() => semBotaoDaConta(`${botao}${botao}`)).toThrow();
     expect(() => semBotaoDaConta('<button type="button" class="hc-conta">x</button>')).toThrow();
+    // 22/12: o sino, logo antes do botão da conta, sai junto; sino em outra forma (ou sem o botão da conta) = erro
+    const sino =
+      '<button type="button" class="hc-sino" hidden aria-label="Novidades" title="Novidades" data-astro-cid-x1><svg viewBox="0 0 24 24" data-astro-cid-x1><path d="M18" data-astro-cid-x1></path><path d="M9.9" data-astro-cid-x1></path></svg></button>';
+    expect(semBotaoDaConta(`<header><nav>a${sino}${botao}</nav></header>`)).toEqual({ html: "<header><nav>a</nav></header>", botoes: 1 });
+    expect(() => semBotaoDaConta(`<header>${sino}</header>`)).toThrow();
+    expect(() => semBotaoDaConta('<button type="button" class="hc-sino">x</button>' + botao)).toThrow();
   });
 });
