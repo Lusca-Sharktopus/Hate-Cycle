@@ -1,7 +1,7 @@
 ---
 title: Light & Blood Clip: The Opening Monologue
 date: 2026-12-21
-thumb: news/corte-monologo-luz-e-sangue.png
+thumb: news/corte-monologo-circo.jpg
 tags:
   - Clip
   - Light & Blood

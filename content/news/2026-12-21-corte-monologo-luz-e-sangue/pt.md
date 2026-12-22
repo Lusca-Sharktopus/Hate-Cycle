@@ -1,7 +1,7 @@
 ---
 title: Corte de Luz & Sangue: o Monólogo de Introdução
 date: 2026-12-21
-thumb: news/corte-monologo-luz-e-sangue.png
+thumb: news/corte-monologo-circo.jpg
 tags:
   - Corte
   - Luz & Sangue
