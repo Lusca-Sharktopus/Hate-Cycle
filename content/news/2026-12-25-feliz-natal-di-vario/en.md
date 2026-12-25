@@ -1,8 +1,6 @@
 ---
 title: Official Artwork: The di Varios wish everyone a Merry Christmas!
 date: 2026-12-25
-# rascunho até o Natal de 2026 (pedido do autor de 29/10): no dia, apague a linha "draft: true" aqui e no pt.md
-draft: true
 thumb: news/feliz-natal-di-vario.png
 tags:
   - Speedpaint

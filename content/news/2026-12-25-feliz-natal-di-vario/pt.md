@@ -1,8 +1,6 @@
 ---
 title: Arte Oficial: Os di Vario desejam um Feliz Natal a Todos!
 date: 2026-12-25
-# rascunho até o Natal de 2026 (pedido do autor de 29/10): no dia, apague a linha "draft: true" aqui e no en.md
-draft: true
 thumb: news/feliz-natal-di-vario.png
 tags:
   - Speedpaint
