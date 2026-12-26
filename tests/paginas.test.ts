@@ -114,12 +114,13 @@ function paginasDoDist(pasta: string): Map<string, string> {
 
 /**
  * T17h: o HTML do Astro com o href do ícone do YouTube do rodapé como o do Python (a única diferença aceita no rodapé). Exige EXATAMENTE 1
- * troca por página e o canal do idioma da URL (/en/ → @HateCycleEn, /pt/ → @HateCycleBR); senão, é erro.
+ * troca por página e o canal do idioma da URL (/en/ → @HateCycleEn, /pt/ → @HateCycleBR); senão, é erro. Desde 26/12/2026 (canal único
+ * @HateCycle, o mesmo do config.json) o rodapé do Astro já é igual ao do Python: a exceção não troca nada e exige 0 trocas.
  */
 function trocarCanalDoYoutube(url: string, html: string): string {
   const lang = /^\/(en|pt)\//.exec(url)?.[1] as "en" | "pt" | undefined;
   const r = canalDoYoutubeComoNoPython(html, lang);
-  if (r.trocados !== 1 || r.errados !== 0) throw new Error(`${url}: o rodapé devia ter 1 ícone do YouTube com o canal do idioma (trocou ${r.trocados}, de outro idioma ${r.errados})`);
+  if (r.trocados !== 0 || r.errados !== 0) throw new Error(`${url}: o rodapé devia levar ao canal único @HateCycle (trocou ${r.trocados}, de outro idioma ${r.errados})`);
   // 02/11: a linha nova do rodapé e a janela da política (tests/ajudantes/html.ts → rodapeComoNoPython)
   const lr = (lang ?? "en") as "en" | "pt";
   const f = rodapeComoNoPython(r.html, lr, t(lr, "rss"));
@@ -890,15 +891,15 @@ describe("T17h: o ícone do YouTube do rodapé leva ao canal do idioma em TODAS 
   const rodapeDe = (html: string) => /<footer\b[\s\S]*?<\/footer>/.exec(html)?.[0] ?? "";
   const doYoutube = (html: string) => [...rodapeDe(html).matchAll(/<a href="([^"]+)"[^>]*title="YouTube"/g)].map((m) => m[1]);
 
-  test("/en/… → @HateCycleEn e /pt/… → @HateCycleBR, uma vez por página, e nenhum link antigo (@HateCycle) sobra no site", () => {
+  test("/en/… e /pt/… → @HateCycle (canal único desde 26/12/2026), uma vez por página, e nenhum @HateCycleEn/@HateCycleBR sobra no site", () => {
     let n = 0;
     for (const [url, arquivo] of paginas()) {
       const html = readFileSync(arquivo, "utf8");
       const lang = /^\/(en|pt)\//.exec(url)?.[1];
       if (!lang) continue; // a raiz (redireciona) e os redirects antigos não têm rodapé
       if (ehRedirecionamentoDoSobre(html)) continue; // 05/11: /about/ também só redireciona (a Sobre mora na home)
-      expect(doYoutube(html), url).toEqual([lang === "en" ? "https://www.youtube.com/@HateCycleEn" : "https://www.youtube.com/@HateCycleBR"]);
-      expect(html, `${url}: link antigo do canal`).not.toMatch(/youtube\.com\/@HateCycle(?![A-Za-z])/);
+      expect(doYoutube(html), url).toEqual(["https://www.youtube.com/@HateCycle"]);
+      expect(html, `${url}: link antigo do canal`).not.toMatch(/youtube\.com\/@HateCycle(En|BR)\b/);
       n += 1;
     }
     expect(n).toBeGreaterThan(100);

@@ -1,5 +1,6 @@
-// Os CANAIS DO YOUTUBE por idioma (T17h, pedido do autor de 21/10): Hᴀᴛᴇ Cʏᴄʟᴇ agora tem um canal em inglês e um em português. As páginas em
-// inglês apontam para o canal anglófono; as em português, para o brasileiro. Hoje isso vale para o ícone de YouTube do rodapé (que está em
+// Os CANAIS DO YOUTUBE por idioma (T17h, pedido do autor de 21/10). Desde 26/12/2026 (pedido do autor) há UM canal só, bilíngue:
+// Hᴀᴛᴇ Cʏᴄʟᴇ, @HateCycle (o antigo Hᴀᴛᴇ Cʏᴄʟᴇ Brasil, @HateCycleBR; o Hᴀᴛᴇ Cʏᴄʟᴇ Official, @HateCycleEn, foi excluído). O mapa por
+// idioma continua, para um dia poder separar de novo. Hoje isso vale para o ícone de YouTube do rodapé (que está em
 // todas as páginas); qualquer lugar novo que precise do canal de Hᴀᴛᴇ Cʏᴄʟᴇ deve usar `canalDoYoutube(lang)`.
 //
 // Por que aqui e não no config.json: o config.json é do autor e o Claude não o edita; ele continua com o endereço antigo do canal
@@ -12,8 +13,8 @@ import { socialLinks, type Lang, type Social } from "./config";
 
 /** O canal de Hᴀᴛᴇ Cʏᴄʟᴇ no YouTube de cada idioma. Cada idioma do site tem de ter o seu (o TypeScript avisa). */
 export const CANAIS_DO_YOUTUBE: Readonly<Record<Lang, string>> = {
-  en: "https://www.youtube.com/@HateCycleEn",
-  pt: "https://www.youtube.com/@HateCycleBR",
+  en: "https://www.youtube.com/@HateCycle",
+  pt: "https://www.youtube.com/@HateCycle",
 };
 
 /** O canal de Hᴀᴛᴇ Cʏᴄʟᴇ no YouTube para as páginas de um idioma. */
